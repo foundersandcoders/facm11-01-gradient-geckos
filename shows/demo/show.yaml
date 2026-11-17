@@ -1,0 +1,23 @@
+title: The House Remembers
+actors:
+  - host
+  - stranger
+beats:
+  - id: arrival
+    required: true
+    deadline: 10
+    goal: Welcome the guests and establish that the house is listening.
+    default_cues:
+      - speak: "Welcome. The house has been expecting you."
+  - id: the_letter
+    required: true
+    deadline: 20
+    goal: Reveal that someone is carrying a letter that is not theirs.
+    default_cues:
+      - speak: "Someone here is carrying a letter that is not theirs."
+  - id: departure
+    required: true
+    deadline: 30
+    goal: Close the encounter and send the guests safely on their way.
+    default_cues:
+      - speak: "The house releases you. Take only what you brought."
