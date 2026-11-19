@@ -1,3 +1,3 @@
-{"t": 2, "source": "speech", "location": "room", "text": "Good evening."}
-{"t": 12, "source": "actor", "location": "host", "text": "The lights flicker."}
-{"t": 25, "source": "speech", "location": "room", "text": "We should go."}
+{"t": 30, "source": "speech", "location": "room", "text": "Do I have to wear the sticker?"}
+{"t": 505, "source": "actor", "location": "sales_assistant_1", "text": "Holds up a case card and starts the stopwatch."}
+{"t": 590, "source": "actor", "location": "stage_manager", "text": "Places the Data Labelling Workshop box in the inner circle."}

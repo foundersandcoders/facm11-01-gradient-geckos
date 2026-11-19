@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from pithos.events import Event
+from pithos.show import Beat
 
 
 class SimInput:
@@ -38,8 +39,29 @@ class SimInput:
 
 
 class SimOutput:
-    async def speak(self, text: str) -> None:
-        print(f"[speak] {text}")
+    def __init__(self, voice: bool = False):
+        self._tts = None
+        if voice:
+            import pyttsx3  # imported only when reading aloud
+
+            self._tts = pyttsx3
+
+    async def begin_beat(self, beat: Beat) -> None:
+        print(f"[beat:{beat.id}] deadline {beat.deadline:g}s")
+        print(f"[goal] {beat.goal}")
+
+    async def speak(self, text: str, by: str | None = None) -> None:
+        print(f"[speak:{by or 'pithos'}] {text}", flush=True)
+        if self._tts is not None:
+            # shortcut: blocks the event loop while talking; fine for scripted sim input,
+            # move to a worker thread once live input has to be read during speech
+            # pyttsx3 2.99 on Windows goes silent after the first runAndWait, so use
+            # a fresh engine per line
+            engine = self._tts.init()
+            engine.say(text)
+            engine.runAndWait()
+            engine.stop()
+            del engine
 
     async def fire_cue(self, sound: str, show_directory: Path) -> None:
         print(f"[sound] {show_directory / 'sounds' / sound}")

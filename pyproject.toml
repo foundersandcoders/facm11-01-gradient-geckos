@@ -9,6 +9,7 @@ description = "A game master that runs the room, not the screen"
 requires-python = ">=3.10"
 dependencies = [
     "PyYAML>=6.0",
+    "pyttsx3>=2.90",
 ]
 
 [project.optional-dependencies]

@@ -1,23 +1,71 @@
-title: The House Remembers
+# Deadlines are seconds from 15:50 (doors open after the coffee break).
+title: "Before the Start: In the FaustWorks Foyer"
 actors:
-  - host
-  - stranger
+  - sales_assistant_1
+  - sales_assistant_2
+  - commercial_director
+  - stage_manager
 beats:
-  - id: arrival
+  - id: welcome
     required: true
-    deadline: 10
-    goal: Welcome the guests and establish that the house is listening.
+    deadline: 480  # 15:58, almost everyone seated
+    goal: >-
+      Welcome each small group to FaustWorks, stick on sensor stickers, read the
+      terms and conditions, and show everyone to the segment of their colour.
     default_cues:
-      - speak: "Welcome. The house has been expecting you."
-  - id: the_letter
+      - speak: "Welcome to FaustWorks! May I stick this sensor sticker on your shoulder? Your colour shows your segment."
+        by: sales_assistant_1
+        at: 0
+      - speak: "During the role play we collect your data with our Faust-Bot. And we kindly ask you to accept our terms and conditions."
+        by: sales_assistant_2
+        at: 15
+      - speak: "Clause 3a: By taking part, you acknowledge that your avatar or electronic double may be more in demand on the labour market than you are."
+        by: sales_assistant_1
+        at: 35
+      - speak: "Clause 7c: By taking part, you agree that anything you say in supervision may be summarised for quality purposes – fully GDPR-compliant, of course."
+        by: sales_assistant_2
+        at: 55
+      - speak: "Clause 281a: If the contract is breached, you must write a sincere apology to your future self."
+        by: sales_assistant_1
+        at: 75
+      - speak: "By the way, by putting on the sticker you have already agreed. A small nod means you are only pretending to agree. Legally, either works. It's all fine."
+        by: sales_assistant_2
+        at: 95
+  - id: announcement
     required: true
-    deadline: 20
-    goal: Reveal that someone is carrying a letter that is not theirs.
+    deadline: 495
+    goal: Announce, suddenly businesslike, that more humans are being deployed today.
     default_cues:
-      - speak: "Someone here is carrying a letter that is not theirs."
-  - id: departure
+      - speak: "We would like to inform you that, owing to a shortage of AI agents, we are deploying more humans today. Please note: under pressure, humans may behave unpredictably."
+        by: sales_assistant_1
+        at: 0
+  - id: labelling_task
     required: true
-    deadline: 30
-    goal: Close the encounter and send the guests safely on their way.
+    deadline: 525
+    goal: Run the five-second case-card labelling task once for the whole hall.
     default_cues:
-      - speak: "The house releases you. Take only what you brought."
+      - speak: "And now a little job. You are in the FaustWorks Data Labelling Workshop. Please take the case card from your chair and a pen. Each card carries a case from social work. Make a cross: ten seconds to read, five seconds to decide. Thinking too long is expensive."
+        by: sales_assistant_2
+        at: 0
+      - speak: "Five. Four. Three. Two. One. Pens down. Thank you."
+        by: sales_assistant_1
+        at: 25
+  - id: refusal_question
+    required: true
+    deadline: 555
+    goal: Ask what participants would refuse to automate, and frame it as unpaid click work.
+    default_cues:
+      - speak: "On the back: what would you refuse to automate? You have until the bell rings."
+        by: sales_assistant_2
+        at: 0
+      - speak: "Payment: none. You are, after all, training the Faust-Bot. It's called click work."
+        by: sales_assistant_1
+        at: 15
+      - speak: "Keep smiling. Every card in this box is a satisfied customer."
+        by: commercial_director
+        at: 25
+  - id: collection
+    required: true
+    deadline: 600  # 16:00
+    goal: Collect the case cards in the Data Labelling Workshop box and place it in the inner circle.
+    default_cues: []

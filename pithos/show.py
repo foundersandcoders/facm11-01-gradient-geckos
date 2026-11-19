@@ -10,6 +10,8 @@ import yaml
 class Cue:
     speak: str | None = None
     sound: str | None = None
+    by: str | None = None  # actor who speaks the line; None means Pithos itself
+    at: float = 0.0  # seconds after the beat starts
 
 
 @dataclass(frozen=True)
@@ -75,9 +77,16 @@ def load_show(path: Path) -> Show:
         if not isinstance(cues_value, list):
             raise ValueError(f"{label} default_cues must be a list")
         cues = tuple(
-            _parse_cue(cue, directory, f"{label} default cue {cue_index + 1}")
+            _parse_cue(
+                cue, directory, f"{label} default cue {cue_index + 1}", actors_value
+            )
             for cue_index, cue in enumerate(cues_value)
         )
+        duration = float(deadline) - previous_deadline
+        if any(cue.at >= duration for cue in cues):
+            raise ValueError(f"{label} cue 'at' must be less than the beat length")
+        if any(left.at > right.at for left, right in zip(cues, cues[1:])):
+            raise ValueError(f"{label} cue 'at' values must be non-decreasing")
         beats.append(Beat(beat_id, float(deadline), required, goal, cues))
         previous_deadline = float(deadline)
 
@@ -95,14 +104,30 @@ def _required_string(data: dict[str, Any], key: str, label: str) -> str:
     return value
 
 
-def _parse_cue(value: Any, show_directory: Path, label: str) -> Cue:
-    if not isinstance(value, dict) or len(value) != 1:
+def _parse_cue(
+    value: Any, show_directory: Path, label: str, actors: list[str]
+) -> Cue:
+    if not isinstance(value, dict):
         raise ValueError(f"{label} must contain exactly one of 'speak' or 'sound'")
-    if "speak" in value:
+    value = dict(value)
+    at = value.pop("at", 0)
+    if (
+        not isinstance(at, (int, float))
+        or isinstance(at, bool)
+        or not math.isfinite(at)
+        or at < 0
+    ):
+        raise ValueError(f"{label} at must be a non-negative number")
+    if "speak" in value and set(value) <= {"speak", "by"}:
         text = value["speak"]
         if not isinstance(text, str) or not text.strip():
             raise ValueError(f"{label} speak must be a non-empty string")
-        return Cue(speak=text)
+        by = value.get("by")
+        if by is not None and by not in actors:
+            raise ValueError(f"{label} by must be one of show.actors, got {by!r}")
+        return Cue(speak=text, by=by, at=float(at))
+    if len(value) != 1:
+        raise ValueError(f"{label} must contain exactly one of 'speak' or 'sound'")
     if "sound" in value:
         filename = value["sound"]
         if not isinstance(filename, str) or not filename:
@@ -111,5 +136,5 @@ def _parse_cue(value: Any, show_directory: Path, label: str) -> Cue:
         sounds_directory = (show_directory / "sounds").resolve()
         if sounds_directory not in sound_path.parents or not sound_path.is_file():
             raise ValueError(f"{label} sound file does not exist: {filename}")
-        return Cue(sound=filename)
+        return Cue(sound=filename, at=float(at))
     raise ValueError(f"{label} must contain exactly one of 'speak' or 'sound'")
