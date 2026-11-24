@@ -34,7 +34,7 @@ class SimInput:
             raise ValueError("simulation events must be ordered by non-decreasing t")
         return cls(events)
 
-    async def next_event(self) -> Event | None:
+    async def next_event(self, timeout: float | None = None) -> Event | None:
         return next(self._events, None)
 
 

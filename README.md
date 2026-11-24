@@ -19,6 +19,27 @@ Each beat's goal and every default cue is printed with its speaker, and each
 event and deadline decision is written to `show.jsonl`. A run currently
 overwrites that log file.
 
+## Enter actor events interactively
+
+Run the show with a text prompt instead of the scripted simulation input:
+
+```sh
+python -m pithos run shows/demo --interactive
+```
+
+Enter one event per line as `actor_id: text`, using an actor ID from
+`show.yaml`, for example:
+
+```text
+sales_assistant_1: The audience is ready to begin.
+stage_manager: Place the workshop box in the circle.
+```
+
+Pasted lines use the same format. Events are timestamped, associated with the
+active beat in `show.jsonl`, and processed alongside the beat deadlines and
+default cues. Use `--speed` to change the show clock; interactive mode requires
+a positive speed. This mode does not use a microphone or speech recognition.
+
 Run the tests with:
 
 ```sh

@@ -28,10 +28,10 @@ class ShowRunner:
 
     async def run(self) -> None:
         self._clock_start = monotonic()
-        next_event = await self.event_input.next_event()
         self._cue_index = 0
         if not self.state.finished:
             await self.output.begin_beat(self._current_beat())
+        next_event = await self._next_event()
         while not self.state.finished:
             beat = self._current_beat()
             event_t = next_event.t if next_event is not None else math.inf
@@ -47,13 +47,25 @@ class ShowRunner:
             elif event_t < beat.deadline:
                 await self._advance_to(event_t)
                 self._record_event(next_event)
-                next_event = await self.event_input.next_event()
+                next_event = await self._next_event()
                 continue
             await self._finish_beat(beat)
-        while next_event is not None:
-            await self._advance_to(next_event.t)
-            self._record_event(next_event)
-            next_event = await self.event_input.next_event()
+        if getattr(self.event_input, "drain_after_finish", True):
+            while next_event is not None:
+                await self._advance_to(next_event.t)
+                self._record_event(next_event)
+                next_event = await self.event_input.next_event()
+
+    async def _next_event(self) -> Event | None:
+        timeout = None
+        if self.speed > 0 and not self.state.finished:
+            beat = self._current_beat()
+            next_time = beat.deadline
+            if self._cue_index < len(beat.default_cues):
+                cue_time = self._beat_start() + beat.default_cues[self._cue_index].at
+                next_time = min(next_time, cue_time)
+            timeout = max(0.0, (next_time - self.state.show_time) / self.speed)
+        return await self.event_input.next_event(timeout)
 
     async def _advance_to(self, t: float) -> None:
         # wait against a fixed start so time spent speaking doesn't push later cues late
@@ -64,7 +76,11 @@ class ShowRunner:
         self.state.show_time = t
 
     def _record_event(self, event: Event) -> None:
-        self.show_log.write("event", event=event.to_dict())
+        self.show_log.write(
+            "event",
+            event=event.to_dict(),
+            beat=self.state.current_beat_id,
+        )
 
     def _current_beat(self) -> Beat:
         return self.show.beats[self.state.beat_index]

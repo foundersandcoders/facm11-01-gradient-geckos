@@ -6,7 +6,7 @@ from pithos.show import Beat
 
 
 class EventInput(Protocol):
-    async def next_event(self) -> Event | None: ...
+    async def next_event(self, timeout: float | None = None) -> Event | None: ...
 
 
 class ShowOutput(Protocol):
