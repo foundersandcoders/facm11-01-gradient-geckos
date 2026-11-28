@@ -407,9 +407,9 @@ Pithos logs the consequences. Then the bell rings, and we move on.
 
 **TECHNO:** I was expecting something elegant, something with sex appeal. Machines humming away, no stoppages. No leaks.
 
-**PITHOS** (from the sound desk): From the archive of the Tavistock Institute. Fifteen seconds. Logged.
+**PITHOS** (from the sound desk): From the archive of the Tavistock Institute. Two minutes. Logged.
 
-***PX9*** *Pithos projects archive material for 15 seconds – diagrams, working notes, memos, reports.*
+***PX9*** *Pithos projects archive material for two minutes – diagrams, working notes, memos, reports.*
 
 **MEPHISTO** (speaking while the diagrams continue to run across the screen): Ah (gestures towards the circles), but people do disturb the rhythm after all. Everyone wants to blame everyone else. Whose work is this anyway?
 

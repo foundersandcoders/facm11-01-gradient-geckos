@@ -26,7 +26,7 @@ For Pithos (Markus Wenth, technical lead), the Theatre Director and the Stage Ma
 | 16:23 | Parameters of Freedom 1 | Commercial Director: 'Two minutes, please …' – after approx. 2 min | SX6 – Notification tone | SX02_Benachrichtigung | Pithos | Pithos steps into the inner circle, update |
 | 16:24 | Anchor 2 | Pithos: '… How can I help you?' | SX7 – Bell, live + PX8 – Anchor 2: The factory | Hand bell, slide 9 | Theatre Director / Pithos | Theatre Director rings 'before Pithos gets there'; Pithos only clicks the slide |
 | 16:24 | Anchor 2 | Mephisto: '… Shall we?' | SX8 – Factory noise, 10 sec | SX03_Fabrik | Pithos |  |
-| 16:26 | Anchor 2 | Pithos: 'From the archive … Fifteen seconds. Logged.' | PX9 – Archive material, approx. 2 min (1-min video, looped) | Slide 10 – PX09_Anchor_2_Archive_material.mp4 | Pithos | Video loops until Pithos clicks on; after approx. 2 min on to slide 11 (Anchor 2, continued) |
+| 16:26 | Anchor 2 | Pithos: 'From the archive … Two minutes. Logged.' | PX9 – Archive material, approx. 2 min (1-min video, looped) | Slide 10 – PX09_Anchor_2_Archive_material.mp4 | Pithos | Video loops until Pithos clicks on; after approx. 2 min on to slide 11 (Anchor 2, continued) |
 | 16:28 | Round 2 | Techno: '… I am still the human at the wheel.' | SX9 – Bell + PX10 – Round 2: Risk assessment | SX01_Glocke, slide 12 | Pithos |  |
 | 16:28 | Round 2 | Theatre Director reads the setting ('… two numbers.') | SX10 – Notification tone + PX11 – Risk score 71 / 28 | SX02_Benachrichtigung, slide 13 | Pithos |  |
 | 16:35 | Anchor 3 | Chorus: 'A number. A number. And who is looking?' | SX11 – Bell + PX12 – Anchor 3: The offer | SX01_Glocke, slide 14 | Pithos |  |
@@ -89,4 +89,4 @@ For Pithos (Markus Wenth, technical lead), the Theatre Director and the Stage Ma
 
 | 16:24 | Anchor 2 | Mephisto: '… Shall we?' | SX8 – Factory noise, 10 sec | SX03\_Fabrik | Pithos |  |
 
-| 16:26 | Anchor 2 | Pithos: 'From the archive … Fifteen seconds. Logged.' | PX9 – Archive material, approx. 2 min (1-min video, looped) | Slide 10 – PX09_Anchor_2_Archive_material.mp4 | Pithos | Video loops until Pithos clicks on; after approx. 2 min on to slide 11 (Anchor 2, continued) |
+| 16:26 | Anchor 2 | Pithos: 'From the archive … Two minutes. Logged.' | PX9 – Archive material, approx. 2 min (1-min video, looped) | Slide 10 – PX09_Anchor_2_Archive_material.mp4 | Pithos | Video loops until Pithos clicks on; after approx. 2 min on to slide 11 (Anchor 2, continued) |
