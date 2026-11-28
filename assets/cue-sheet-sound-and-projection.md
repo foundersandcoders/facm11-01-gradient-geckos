@@ -26,7 +26,7 @@ For Pithos (Markus Wenth, technical lead), the Theatre Director and the Stage Ma
 | 16:23 | Parameters of Freedom 1 | Commercial Director: 'Two minutes, please …' – after approx. 2 min | SX6 – Notification tone | SX02_Benachrichtigung | Pithos | Pithos steps into the inner circle, update |
 | 16:24 | Anchor 2 | Pithos: '… How can I help you?' | SX7 – Bell, live + PX8 – Anchor 2: The factory | Hand bell, slide 9 | Theatre Director / Pithos | Theatre Director rings 'before Pithos gets there'; Pithos only clicks the slide |
 | 16:24 | Anchor 2 | Mephisto: '… Shall we?' | SX8 – Factory noise, 10 sec | SX03_Fabrik | Pithos |  |
-| 16:26 | Anchor 2 | Pithos: 'From the archive … Fifteen seconds. Logged.' | PX9 – Archive material, 15 sec | Slide 10 (Annja to add) | Pithos | Then on to slide 11 (Anchor 2, continued) |
+| 16:26 | Anchor 2 | Pithos: 'From the archive … Fifteen seconds. Logged.' | PX9 – Archive material, approx. 2 min (1-min video, looped) | Slide 10 – PX09_Anchor_2_Archive_material.mp4 | Pithos | Video loops until Pithos clicks on; after approx. 2 min on to slide 11 (Anchor 2, continued) |
 | 16:28 | Round 2 | Techno: '… I am still the human at the wheel.' | SX9 – Bell + PX10 – Round 2: Risk assessment | SX01_Glocke, slide 12 | Pithos |  |
 | 16:28 | Round 2 | Theatre Director reads the setting ('… two numbers.') | SX10 – Notification tone + PX11 – Risk score 71 / 28 | SX02_Benachrichtigung, slide 13 | Pithos |  |
 | 16:35 | Anchor 3 | Chorus: 'A number. A number. And who is looking?' | SX11 – Bell + PX12 – Anchor 3: The offer | SX01_Glocke, slide 14 | Pithos |  |
@@ -43,7 +43,7 @@ For Pithos (Markus Wenth, technical lead), the Theatre Director and the Stage Ma
 | 16:57 | The Decision | Theatre Director reads the setting | SX21 – Bell | SX01_Glocke | Pithos | Duplicate of SX20? To clarify |
 | 17:02 | End | After Mephisto's and Techno's sentences | SX22 – Long notification tone + PX21 – End of the role play | SX05_Langer_Benachrichtigungston, slide 24 | Pithos | Then de-roling |
 
-Sound files: SX01_Glocke (bell), SX02_Benachrichtigung (notification tone), SX03_Fabrik (factory), SX04_Piepton (beep), SX05_Langer_Benachrichtigungston (long notification tone). File names are kept as in the original so they still match the sound files. Slides: 13_Projektionen.pptx (24 slides; the factory archive material on slide 10 is to be added by Annja).
+Sound files: SX01_Glocke (bell), SX02_Benachrichtigung (notification tone), SX03_Fabrik (factory), SX04_Piepton (beep), SX05_Langer_Benachrichtigungston (long notification tone). File names are kept as in the original so they still match the sound files. Slides: 13_Projektionen.pptx (24 slides; the factory archive material on slide 10 is PX09_Anchor_2_Archive_material.mp4 in Insert_Human_Here_Projection_Cues_PX – a 1-minute video set to loop, run time approx. 2 min).
 
 *Translator's note: the original cue sheet gives the SX6 cue line as 'Zwei Minuten, bitte …' ('Two minutes, please …'), while the final script has the Commercial Director say 'Eine Minute, bitte.' ('One minute, please.'). The translation keeps both as in the sources; one of them needs correcting before the next run.*
 
@@ -89,4 +89,4 @@ For Pithos (Markus Wenth, technical lead), the Theatre Director and the Stage Ma
 
 | 16:24 | Anchor 2 | Mephisto: '… Shall we?' | SX8 – Factory noise, 10 sec | SX03\_Fabrik | Pithos |  |
 
-| 16:26 | Anchor 2 | Pithos: 'From the archive … Fifteen seconds. Logged.' | PX9 – Archive material, 15 sec | Slide 10 (Annja to add) | Pithos | Then on to slide 11 (Anchor 2, continued) |
+| 16:26 | Anchor 2 | Pithos: 'From the archive … Fifteen seconds. Logged.' | PX9 – Archive material, approx. 2 min (1-min video, looped) | Slide 10 – PX09_Anchor_2_Archive_material.mp4 | Pithos | Video loops until Pithos clicks on; after approx. 2 min on to slide 11 (Anchor 2, continued) |
