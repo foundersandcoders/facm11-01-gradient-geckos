@@ -24,11 +24,11 @@ def _words(text: str) -> int:
 
 
 def build(script_md: Path = SCRIPT_MD) -> dict:
-    order = json.loads((DATA / "running_order.json").read_text())
+    order = json.loads((DATA / "running_order.json").read_text(encoding="utf-8"))
     scenes = order["scenes"]
-    meta = json.loads((DATA / "cue_meta.json").read_text())
+    meta = json.loads((DATA / "cue_meta.json").read_text(encoding="utf-8"))
 
-    lines = script_md.read_text().splitlines()
+    lines = script_md.read_text(encoding="utf-8").splitlines()
     start = next(i for i, l in enumerate(lines) if l.startswith("## Before the start"))
     rows: list[dict] = []
     scene = None
@@ -53,7 +53,7 @@ def build(script_md: Path = SCRIPT_MD) -> dict:
             if m:
                 attach([m.group(1)], prev_spoken())
             continue
-        if s.startswith("#") or s.startswith("|"):
+        if s.startswith(("#", "|")):
             continue
         assert scene is not None
 
@@ -77,12 +77,12 @@ def build(script_md: Path = SCRIPT_MD) -> dict:
                 left = SPEAKER.match(s[: first.start()].strip())
                 text = _clean(left["text"]) if left else before
                 after = _clean(MARKER.sub(" ", s[first.end():]))
-            row = dict(idx=len(rows), scene_id=scene["scene_id"], speaker=speaker, text=text,
-                       spoken=spoken, planned_t=0.0, cues=[])
+            row = {"idx": len(rows), "scene_id": scene["scene_id"], "speaker": speaker, "text": text,
+                   "spoken": spoken, "planned_t": 0.0, "cues": []}
             rows.append(row)
             if after:
-                rows.append(dict(idx=len(rows), scene_id=scene["scene_id"], speaker=None, text=after,
-                                 spoken=False, planned_t=0.0, cues=[]))
+                rows.append({"idx": len(rows), "scene_id": scene["scene_id"], "speaker": None, "text": after,
+                             "spoken": False, "planned_t": 0.0, "cues": []})
             if ids:
                 attach(ids, row if (spoken and words_before >= 3) else prev_spoken_excluding(rows, row))
             continue
@@ -95,8 +95,8 @@ def build(script_md: Path = SCRIPT_MD) -> dict:
                 attach(ids, prev_spoken())
             text = _clean(rest)
             if text:
-                rows.append(dict(idx=len(rows), scene_id=scene["scene_id"], speaker=None, text=text,
-                                 spoken=False, planned_t=0.0, cues=[]))
+                rows.append({"idx": len(rows), "scene_id": scene["scene_id"], "speaker": None, "text": text,
+                             "spoken": False, "planned_t": 0.0, "cues": []})
             continue
         text = _clean(rest)
         last = rows[-1] if rows else None
@@ -104,8 +104,8 @@ def build(script_md: Path = SCRIPT_MD) -> dict:
             last["text"] = (last["text"] + " " + text).strip()
             last["spoken"] = True
         elif text:
-            rows.append(dict(idx=len(rows), scene_id=scene["scene_id"], speaker=None, text=text,
-                             spoken=False, planned_t=0.0, cues=[]))
+            rows.append({"idx": len(rows), "scene_id": scene["scene_id"], "speaker": None, "text": text,
+                         "spoken": False, "planned_t": 0.0, "cues": []})
 
     def hm(t: str) -> float:
         h, m = t.split(":")
@@ -114,7 +114,7 @@ def build(script_md: Path = SCRIPT_MD) -> dict:
     scene_out = []
     for sc in scenes:
         t0, dur = hm(sc["start"]), sc["minutes"] * 60.0
-        scene_out.append(dict(scene_id=sc["scene_id"], start_t=t0, minutes=sc["minutes"], type=sc["type"]))
+        scene_out.append({"scene_id": sc["scene_id"], "start_t": t0, "minutes": sc["minutes"], "type": sc["type"]})
         srows = [r for r in rows if r["scene_id"] == sc["scene_id"]]
         total = sum(_words(r["text"]) for r in srows) or 1
         acc = 0
@@ -139,7 +139,7 @@ def build(script_md: Path = SCRIPT_MD) -> dict:
             c["row_idx"] = cue_rows.get(m["id"], -1)
         cues.append(c)
 
-    return dict(rows=rows, cues=cues, scenes=scene_out)
+    return {"rows": rows, "cues": cues, "scenes": scene_out}
 
 
 def prev_spoken_excluding(rows: list[dict], current: dict) -> dict | None:
@@ -149,7 +149,7 @@ def prev_spoken_excluding(rows: list[dict], current: dict) -> dict | None:
 def main() -> None:
     data = build()
     out = DATA / "script.json"
-    out.write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    out.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
     n_cued = sum(1 for c in data["cues"] if c["row_idx"] >= 0)
     print(f"wrote {out.name}: {len(data['rows'])} rows, {len(data['cues'])} cues ({n_cued} attached)")
     for c in data["cues"]:
