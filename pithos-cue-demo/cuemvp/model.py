@@ -58,7 +58,7 @@ class Script:
 
 
 def load_script(path: Path | None = None) -> Script:
-    raw = json.loads((path or DATA / "script.json").read_text())
+    raw = json.loads((path or DATA / "script.json").read_text(encoding="utf-8"))
     return Script(
         [Row(**r) for r in raw["rows"]],
         {c["id"]: Cue(**c) for c in raw["cues"]},
