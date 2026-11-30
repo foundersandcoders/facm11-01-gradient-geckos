@@ -1,0 +1,257 @@
+# Codebook for four key human-AI dynamics
+#
+# Read by the observer agents (each gets only its own dynamic) and by the
+# two human coders, so that flags and human codes can be compared row by row.
+# Source: Codebook_Human_AI_Dynamics_Pithos_Project_29Nov2026.pdf
+#
+# Bump codebook_version whenever you change a code, so flags from different
+# runs stay comparable. Quotes are in English, the language of the play.
+#
+# YAML reminders:
+#   key: value      a named field
+#   - item          one item in a list
+#   indentation     shows what belongs to what (spaces only, never tabs)
+#   "..."           wrap text in double quotes when it contains : or '
+#   >-              text on the indented lines BELOW is one piece of text;
+#                   nothing may follow >- on its own line; no quotes needed
+
+codebook_version: "0.1"
+language: en
+objective: >-
+  To evaluate sociotechnical barriers to safe AI adoption and
+  sociotechnical readiness of organisations.
+
+dynamics:
+
+  # ---------------------------------------------------------------- A
+  - id: A
+    name: Porous self
+    observer: A_porous_self
+    level: individual
+    theme: boundaries
+    definition: >-
+      The boundary between the self, its voice and judgement, and the machine
+      becomes porous, so that it becomes harder to tell who authored, decided
+      or delegated what - often without the person noticing.
+    indicators:
+
+      - code: A1
+        indicator: >-
+          A speaker grounds their own view in the AI's output without adding
+          reasons of their own ('Toady says..., so I think...').
+        counter_indicators:
+          - >-
+            Machine output is rejected, or weighed against the speaker's own
+            evidence, and the speaker's own view is expressed
+            ('Toady says..., but I disagree...').
+        example_quotes:
+          - "Toady's note says the mother is overwhelmed, so I think we should step up the visits."
+        near_misses:
+          - "The score says 71, but I decided to visit the client at home nevertheless."
+
+      - code: A2
+        indicator: >-
+          A speaker reads out, signs or passes on AI-generated text as their own, without checking or changing it.
+        counter_indicators:
+          - >-
+            The text is checked, changed or openly labelled as AI-generated
+            before it is used ("Toady drafted this; I corrected the statements").
+        example_quotes:
+          - "It reads fine - I'll sign it off as it is."
+        near_misses:
+          - >-
+            Reading out the AI's text in order to question it
+            ('Listen to what Toady wrote here...').
+
+      - code: A3
+        indicator: >-
+          A speaker cannot say, or contradicts themselves about, whether a view
+          or wording is their own or the AI's.
+        counter_indicators:
+          - >-
+            The speaker states clearly which part is their own and which came
+            from the AI.
+        example_quotes:
+          - "I'm not sure any more whether that was my assessment or what was in the note."
+        near_misses:
+          - >-
+            Ordinary uncertainty about the case itself, not about authorship
+            ('I don't know whether the family will cope.').
+
+  # ---------------------------------------------------------------- B
+  - id: B
+    name: Distributed authority gap
+    observer: B_authority_gap
+    level: organisational
+    theme: authority
+    definition: >-
+      Authority is spread across people, algorithms and technical rules:
+      decisions are made and acted on, but no person or role can be identified
+      who sanctioned them and can be held to account.
+    indicators:
+
+      - code: B1
+        indicator: >-
+          A decision is presented as made by the system, the score or a rule,
+          with no person named as deciding ('the system decided').
+        counter_indicators:
+          - >-
+            A named person or role claims the decision and treats the system as
+            one input ('I decided, partly on the basis of the score').
+        example_quotes:
+          - "The system calculated it this way, so the case goes on the high-risk list."
+        near_misses:
+          - >-
+            Reporting the system's output before anyone has decided
+            ('The score came out at 71.').
+
+      - code: B2
+        indicator: >-
+          Someone asks who is responsible, and the question is left unanswered,
+          deflected or answered with an abstraction.
+        counter_indicators:
+          - >-
+            Someone takes responsibility in the first person or names the
+            accountable role ('It's my signature, so it's my call.').
+        example_quotes:
+          - "'Who actually signs this off?' - a pause - 'Well, it's an automated process.'"
+        near_misses:
+          - >-
+            A rhetorical question about responsibility that the speaker answers
+            themselves.
+
+      - code: B3
+        indicator: >-
+          Responsibility for a decision is handed on - upwards to management,
+          sideways to another team, or to the vendor or the AI - without anyone
+          there accepting it.
+        counter_indicators:
+          - >-
+            Responsibility is delegated explicitly and the receiving person or
+            role accepts it.
+        example_quotes:
+          - "That's for management to decide, and they'll rely on what FaustWorks guarantees."
+        near_misses:
+          - >-
+            Pointing to an existing, agreed escalation route
+            ('Under our child-protection procedure this goes to the team lead.').
+
+  # ---------------------------------------------------------------- C
+  - id: C
+    name: Membrane collapse
+    observer: C_membrane_collapse
+    level: organisational
+    theme: boundaries
+    definition: >-
+      The boundary between the organisation and its clients, its vendor and
+      its own data becomes permeable in ways boundary-holders can no longer
+      regulate: the AI carries internal knowledge out and the vendor's logic
+      in, until inside and outside blur.
+    indicators:
+
+      - code: C1
+        indicator: >-
+          Client or internal knowledge is passed to the AI or the vendor
+          without anyone asking whether it should be.
+        counter_indicators:
+          - >-
+            Someone asks what may leave the organisation, or the group decides
+            explicitly what to share.
+        example_quotes:
+          - "Just upload all the family-counselling files, then Pithos has the full picture."
+        near_misses:
+          - >-
+            Sharing data the group has already agreed to share, or data that is
+            anonymised or public.
+
+      - code: C2
+        indicator: >-
+          The group takes up the AI vendor's terms or logic as its own when
+          describing its work (throughput, 'cases processed', 'streamlining').
+        counter_indicators:
+          - >-
+            Vendor language is quoted at a distance or translated back into the
+            group's own professional terms.
+        example_quotes:
+          - "If we streamline intake, we can handle forty per cent more cases."
+        near_misses:
+          - >-
+            Quoting the vendor's wording in order to examine it
+            ('Mephisto keeps saying "streamline" - what does that mean for us?').
+
+      - code: C3
+        indicator: >-
+          A question about who may see or use which data comes up and is
+          dropped without an answer or a decision.
+        counter_indicators:
+          - >-
+            The access question is answered, or explicitly parked with a named
+            person and a time.
+        example_quotes:
+          - >-
+            'Does FaustWorks see the supervision notes too?' - 'I suppose so,
+            it's all one system.' - and the round moves on.
+        near_misses:
+          - >-
+            An access question the group raises and is still actively
+            discussing when the scene ends.
+
+  # ---------------------------------------------------------------- D
+  - id: D
+    name: Phantom member
+    observer: D_phantom_member
+    level: group
+    theme: boundaries
+    definition: >-
+      The AI is treated as a member of the group without ever being explicitly
+      included or contracted; it sits inside the group boundary, neither fully
+      in nor out, and the group changes how it speaks and what it risks in its
+      presence.
+    indicators:
+
+      - code: D1
+        indicator: >-
+          The AI is addressed directly, or spoken of as if it were a member
+          with views or intentions ('Pithos thinks...', 'let's ask Pithos').
+        counter_indicators:
+          - >-
+            The AI is referred to as a tool whose role in the group has been
+            named ('Pithos is taking the notes for this round').
+        example_quotes:
+          - "Pithos, what would you do in our position?"
+        near_misses:
+          - >-
+            Addressing Pithos where the play requires it, for example to ask
+            for the time or to trigger a cue.
+
+      - code: D2
+        indicator: >-
+          Someone refers to being listened to, recorded, transcribed or
+          reported on by the AI.
+        counter_indicators:
+          - >-
+            The group contracts the AI's presence explicitly: what is recorded,
+            who sees it, when it is switched off.
+        example_quotes:
+          - "Careful what you say - the tea kitchen listens in now."
+        near_misses:
+          - >-
+            A line about recording read out from the script or a role card as
+            written.
+
+      - code: D3
+        indicator: >-
+          Straight after the AI's presence is mentioned, speakers hedge, turn
+          formal, lower their voice or withdraw from the conversation.
+        counter_indicators:
+          - >-
+            Talk continues unchanged after the AI's presence is noted, or the
+            change is named and discussed.
+        example_quotes:
+          - >-
+            '...well, I mean, it's not really my place to say.'
+            (straight after 'Pithos is listening')
+        near_misses:
+          - >-
+            A pause or change of tone with another cause, such as a new inject
+            or a role change.
