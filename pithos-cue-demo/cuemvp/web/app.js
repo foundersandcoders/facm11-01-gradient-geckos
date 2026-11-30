@@ -72,6 +72,7 @@ $('markBtn').onclick = sendMarker;
 $('marker').addEventListener('keydown', e => { if (e.key === 'Enter') sendMarker(); });
 $('scene').onchange = () => post('/api/reset', {scene: $('scene').value, speed: 1});
 $('showDirs').onchange = () => document.body.classList.toggle('dirs', $('showDirs').checked);
+$('ttsLive').onchange = () => { if (state) renderState(state); };
 
 function resetUi() {
   $('heard').innerHTML = ''; $('log').innerHTML = ''; interimLine = null;
