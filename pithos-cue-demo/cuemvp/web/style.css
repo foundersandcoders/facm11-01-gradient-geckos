@@ -27,7 +27,7 @@ h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: v
 #right > section { flex: none; }
 
 #script { flex: 1; min-height: 0; overflow: auto; padding-right: 4px; position: relative; }
-.scene { position: sticky; top: 0; background: var(--panel); font-weight: 600; font-size: 12px; color: var(--accent); padding: 6px 0 3px; border-bottom: 1px solid var(--line); margin-top: 6px; }
+.scene { position: sticky; top: 0; z-index: 1; background: var(--panel); font-weight: 600; font-size: 12px; color: var(--accent); padding: 6px 0 3px; border-bottom: 1px solid var(--line); margin-top: 6px; }
 .row { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 4px 6px; border-radius: 6px; border-left: 3px solid transparent; }
 .row .n { color: var(--muted); font-size: 11px; text-align: right; padding-top: 2px; }
 .row .who { font-weight: 600; font-size: 12px; }
@@ -69,7 +69,10 @@ label { color: var(--muted); display: inline-flex; gap: 5px; align-items: center
 .h.interim { color: var(--muted); font-style: italic; }
 .h.pithos { color: var(--accent); }
 .h.note { color: var(--warn); font-size: 12px; }
+.h.gated { color: var(--muted); opacity: .6; }
 #log { max-height: 260px; overflow: auto; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .e { padding: 1px 0; white-space: pre-wrap; word-break: break-word; }
 .e.FIRE { color: var(--ok); } .e.NOTIFY { color: var(--info); } .e.MISSED { color: var(--bad); }
 .e.REJECT { color: var(--warn); } .e.CURSOR { color: var(--muted); } .e.SCENE { font-weight: 700; }
+.e.SKIP { color: var(--bad); } .e.PITHOS { color: var(--accent); } .e.MARKER { color: var(--info); }
+.e.MUTE, .e.PAUSE, .e.RESUME, .e.STOP { color: var(--warn); font-weight: 600; }

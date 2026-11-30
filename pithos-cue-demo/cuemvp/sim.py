@@ -3,7 +3,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field
 
-from .events import DirectorEvent, Utterance
+from .events import DirectorEvent, PithosSpeech, Utterance
 from .matcher import speech
 from .model import Script
 
@@ -19,10 +19,10 @@ ADLIBS = [
 SUBS = ["the", "a", "and", "so", "well", "then", "uh", "this", "that", "very"]
 
 NOISE = {
-    "clean": dict(word_drop=0.0, word_sub=0.0, typo=0.0, line_drop=0.0, adlibs=0),
-    "low": dict(word_drop=0.03, word_sub=0.03, typo=0.02, line_drop=0.02, adlibs=1),
-    "med": dict(word_drop=0.08, word_sub=0.08, typo=0.05, line_drop=0.05, adlibs=2),
-    "high": dict(word_drop=0.15, word_sub=0.15, typo=0.10, line_drop=0.10, adlibs=3),
+    "clean": {"word_drop": 0.0, "word_sub": 0.0, "typo": 0.0, "line_drop": 0.0, "adlibs": 0},
+    "low": {"word_drop": 0.03, "word_sub": 0.03, "typo": 0.02, "line_drop": 0.02, "adlibs": 1},
+    "med": {"word_drop": 0.08, "word_sub": 0.08, "typo": 0.05, "line_drop": 0.05, "adlibs": 2},
+    "high": {"word_drop": 0.15, "word_sub": 0.15, "typo": 0.10, "line_drop": 0.10, "adlibs": 3},
 }
 
 
@@ -57,7 +57,8 @@ def _degrade(text: str, cfg: dict, rng: random.Random) -> str:
 
 
 def simulate(script: Script, *, noise: str = "low", seed: int = 0, rows: range | None = None,
-             asr_delay_s: float = 0.4, wps: float = 2.6, skip_speakers: frozenset = frozenset()) -> SimResult:
+             asr_delay_s: float = 0.4, wps: float = 2.6, skip_speakers: frozenset = frozenset(),
+             pithos_speaks: bool = False) -> SimResult:
     rng = random.Random(seed)
     cfg = NOISE[noise]
     rows = rows or range(len(script.rows))
@@ -97,6 +98,11 @@ def simulate(script: Script, *, noise: str = "low", seed: int = 0, rows: range |
             end = t + len(words) / wps * rng.uniform(0.85, 1.2)
             if row.speaker in skip_speakers:
                 skipped.append((round(t, 2), idx))
+            elif pithos_speaks and row.speaker == "Pithos":
+                events.append(PithosSpeech(round(t, 2), True, idx, row.text))
+                emit(_degrade(" ".join(words), NOISE["med"], rng), (t + end) / 2)
+                events.append(PithosSpeech(round(end, 2), False, idx, row.text))
+                row_t[idx] = round(end, 2)
             elif rng.random() >= cfg["line_drop"]:
                 chunks = [words] if len(words) < 24 or rng.random() > 0.3 else [words[: len(words) // 2], words[len(words) // 2:]]
                 for k, ch in enumerate(chunks):
@@ -112,6 +118,6 @@ def simulate(script: Script, *, noise: str = "low", seed: int = 0, rows: range |
             if script.cues[cid].trigger == "director":
                 director_t[cid] = round(max(t, row_t.get(idx, t)) + 1.0 if cid != "SL1" else 0.0, 2)
     for cid, dt in director_t.items():
-        events.append(DirectorEvent(dt, cid))
+        events.append(DirectorEvent(dt, cid, "fire"))
     events.sort(key=lambda e: e.t)
     return SimResult(events, row_t, director_t, skipped)

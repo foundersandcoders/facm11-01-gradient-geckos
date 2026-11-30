@@ -53,6 +53,22 @@
       </div>
     </section>
 
+    <section>
+      <h2>Director</h2>
+      <div class="ctl">
+        <button class="b" id="goBtn" title="Fire the next pending cue">Go</button>
+        <button class="b" id="skipBtn" title="Drop the next pending cue without firing it">Skip</button>
+        <button class="b" id="muteBtn" title="Stop all sound and speech now">Mute</button>
+        <button class="b" id="pauseBtn" title="Stop or restart automatic firing">Pause</button>
+        <button class="b" id="endBtn" title="End the show: nothing fires after this">End show</button>
+        <span class="hint" id="nextCue"></span>
+      </div>
+      <div class="ctl">
+        <input type="text" id="marker" placeholder="marker, for example case_note_signed" autocomplete="off">
+        <button class="b" id="markBtn">Mark</button>
+      </div>
+    </section>
+
     <section class="next">
       <h2>Say this next (read it into the microphone)</h2>
       <div id="next"><span class="hint">…</span></div>

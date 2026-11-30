@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 import time
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
 
+from .bus import EventBus
 from .cue_agent import CueAgent
-from .events import DirectorEvent, Utterance
+from .events import DirectorEvent, PithosSpeech, Utterance
 from .log import Entry
 from .model import Script
-from .orchestrator import Orchestrator
+from .orchestrator import Event, Orchestrator
+from .telemetry import SessionWriter, new_session_id
 
 
 class WallClock:
@@ -17,12 +22,53 @@ class WallClock:
         return self.t0 + (time.monotonic() - self.start) * self.speed
 
 
+def scene_origin(script: Script, scene: str) -> tuple[int, float]:
+    first_row = script.first_row(scene)
+    return first_row, script.rows[first_row].planned_t
+
+
+def open_bus(kind: str, origin: float, sessions_root: Path | None,
+             started: datetime | None = None) -> tuple[EventBus, SessionWriter | None]:
+    started = started or datetime.now(timezone.utc)
+    session_id = new_session_id(kind, started, sessions_root)
+    bus = EventBus(session_id, origin, started)
+    if sessions_root is None:
+        return bus, None
+    writer = SessionWriter(sessions_root, session_id)
+    bus.subscribe(writer)
+    return bus, writer
+
+
+@dataclass(frozen=True)
+class OfflineRun:
+    log: list[Entry]
+    fired: dict[str, float]
+    dropped: frozenset[str]
+    directory: Path | None
+
+
+def run_offline(script: Script, events: list[Event], first_row: int, sessions_root: Path | None,
+                started: datetime | None = None) -> OfflineRun:
+    origin = script.rows[first_row].planned_t
+    bus, writer = open_bus("sim", origin, sessions_root, started)
+    try:
+        orch = Orchestrator(script, CueAgent(script), start_idx=script.first_spoken(first_row), bus=bus)
+        log = orch.run(events)
+    finally:
+        if writer is not None:
+            writer.close()
+    return OfflineRun(log, dict(orch.twin.fired), frozenset(orch.twin.dropped),
+                      writer.directory if writer else None)
+
+
 class Session:
-    def __init__(self, script: Script, scene: str = "foyer", speed: float = 1.0):
+    def __init__(self, script: Script, scene: str = "foyer", speed: float = 1.0,
+                 sessions_root: Path | None = None, kind: str = "live"):
         self.script, self.scene, self.speed = script, scene, speed
-        first_row = script.first_row(scene)
-        self.clock = WallClock(script.rows[first_row].planned_t if first_row else 0.0, speed)
-        self.orch = Orchestrator(script, CueAgent(script), start_idx=script.first_spoken(first_row))
+        first_row, origin = scene_origin(script, scene)
+        self.clock = WallClock(origin, speed)
+        bus, self.writer = open_bus(kind, origin, sessions_root)
+        self.orch = Orchestrator(script, CueAgent(script), start_idx=script.first_spoken(first_row), bus=bus)
         self.count = 0
         self.sent = 0
 
@@ -34,6 +80,17 @@ class Session:
     def note(self) -> str:
         return self.orch.agent.last_note
 
+    @property
+    def directory(self) -> Path | None:
+        return self.writer.directory if self.writer else None
+
+    def close(self) -> None:
+        if self.writer is not None:
+            self.writer.discard_if_empty()
+
+    def speaking(self) -> bool:
+        return self.orch.speaking(self.clock.now())
+
     def drain(self) -> list[Entry]:
         new = self.orch.log[self.sent:]
         self.sent = len(self.orch.log)
@@ -43,22 +100,22 @@ class Session:
         self.orch.advance(self.clock.now())
         return self.drain()
 
-    def say(self, text: str, final: bool = True) -> list[Entry]:
-        t = self.clock.now()
-        self.orch.advance(t)
-        self.count += 1
-        self.orch.feed(Utterance(round(t, 2), text, f"live{self.count}", final))
-        self.orch.advance(t)
+    def push(self, event: Event) -> list[Entry]:
+        self.orch.advance(event.t)
+        self.orch.feed(event)
+        self.orch.advance(event.t)
         return self.drain()
 
-    def director(self, cue_id: str) -> list[Entry]:
-        if cue_id not in self.script.cues:
-            return []
-        t = self.clock.now()
-        self.orch.advance(t)
-        self.orch.feed(DirectorEvent(t, cue_id))
-        self.orch.advance(t)
-        return self.drain()
+    def say(self, text: str, final: bool = True) -> list[Entry]:
+        self.count += 1
+        return self.push(Utterance(round(self.clock.now(), 2), text, f"live{self.count}", final))
+
+    def director(self, action: str = "fire", cue_id: str | None = None, marker: str | None = None,
+                 reason: str | None = None) -> list[Entry]:
+        return self.push(DirectorEvent(self.clock.now(), cue_id, action, marker, reason))
+
+    def pithos(self, speaking: bool, row_idx: int | None = None, text: str = "") -> list[Entry]:
+        return self.push(PithosSpeech(self.clock.now(), speaking, row_idx, text))
 
     def upcoming(self, n: int = 4) -> list[dict]:
         out = []
