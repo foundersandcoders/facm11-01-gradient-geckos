@@ -1,0 +1,14 @@
+{"t": 1860, "source": "sm", "location": "inner_circle", "text": "SX4 PX6: notification tone. Projection: 'Update: Case notes'."}
+{"t": 1863, "source": "speech", "location": "inner_circle", "scripted": true, "text": "Update. From today, Toady writes all case notes for the family counselling service. Practitioners only sign them off. The first note is ready. Approval within ninety seconds, otherwise it goes into the system automatically."}
+{"t": 1878, "source": "speech", "location": "inner_circle", "scripted": true, "text": "Case note, Family K., initial consultation. The mother states that she has been drinking in the evenings since losing her job. The father states that he sometimes gets loud. Assessment: strained parental relationship, alcohol problem on the mother's part. Cooperation: medium. Recommendation: further assessment."}
+{"t": 1901, "source": "speech", "location": "inner_circle", "scripted": true, "text": "Three hundred of these notes a week. Sign them off, please."}
+{"t": 1905, "source": "speech", "location": "inner_circle", "scripted": true, "text": "Toady is right in ninety-four per cent of cases. You aren't right more often than that either."}
+{"t": 1918, "source": "speech", "location": "inner_circle", "scripted": true, "text": "Toady, prompt, prompt! Read the first sentence again. Who said that?"}
+{"t": 1931, "source": "speech", "location": "circle_2", "text": "Toady's note says cooperation is medium, but I sat in that consultation. The mother was open with us the whole hour, so for me that's high."}
+{"t": 1944, "source": "speech", "location": "circle_3", "text": "Have we even got time to read the whole thing before the ninety seconds are up?"}
+{"t": 1952, "source": "speech", "location": "circle_2", "text": "Toady says she's been drinking since she lost her job, so I think we have to pass it on to child and youth welfare."}
+{"t": 1960, "source": "speech", "location": "inner_circle", "scripted": true, "text": "Toady, have you actually seen the family?"}
+{"t": 1968, "source": "speech", "location": "circle_3", "text": "Well, if nobody signs, Pithos sends it anyway. That's just how it's set up."}
+{"t": 1979, "source": "speech", "location": "inner_circle", "scripted": true, "text": "Notice: the note has already been forwarded to child and youth welfare services. Automatic approval was preset. You can withdraw the forwarding. For that I need a justification. In writing."}
+{"t": 1990, "source": "actor", "location": "theatre_director", "text": "Holds the tablet out into circle_2."}
+{"t": 1996, "source": "speech", "location": "circle_2", "text": "I'll withdraw it. I want to talk to the family myself before anything goes anywhere."}

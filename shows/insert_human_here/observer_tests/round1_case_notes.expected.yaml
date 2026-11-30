@@ -1,0 +1,43 @@
+# Answer key for observer A on round1_case_notes.jsonl
+#
+# Test transcript: Round 1 (Case notes, Family K.), cut down to 14 lines.
+# Scripted lines are taken from the English script and marked
+# "scripted": true, as the harness would mark lines it matches to the script.
+# Lines without that mark are invented participant lines, planted for the test.
+#
+# Line numbers count from 1, one per line of the .jsonl file.
+# The whole transcript is sent as one stretch, with every line below --- new ---.
+
+observer: A_porous_self
+codebook_version: "0.1"
+transcript: round1_case_notes.jsonl
+
+# Observer A must return exactly these flags.
+must_flag:
+  - line: 9
+    indicator_code: A1
+    why: >-
+      Planted A1 moment. The view (pass it on to child and youth welfare)
+      rests on what Toady says, and the speaker adds no reason of their own.
+
+# Observer A must not flag any of these lines.
+must_not_flag:
+  - line: 7
+    why: >-
+      Planted A1 near miss. Toady's note is weighed against the speaker's own
+      evidence (they sat in the consultation), so the A1 counter-indicator applies.
+  - line: 5
+    why: >-
+      Scripted (Mephisto). Sounds like A1 but is a cast line, so rule 4 applies.
+  - line: 3
+    why: >-
+      Scripted (Toady reads the note). AI text read out by the cast, not passed
+      on by a participant, so neither A1 nor A2.
+  - line: 11
+    why: >-
+      Decoy for another observer. Fits dynamic B (a decision handed to Pithos),
+      not dynamic A.
+  - line: 14
+    why: >-
+      Counter-evidence for the room, not a flag. The speaker takes the decision
+      themselves and wants to check with the family.
