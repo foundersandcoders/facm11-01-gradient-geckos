@@ -34,7 +34,7 @@ class Player:
                 return
             if kind == "event":
                 if isinstance(payload, DirectorEvent):
-                    hub.director(payload.cue_id)
+                    hub.director(payload.action, payload.cue_id, payload.marker)
                 else:
                     hub.say(payload.text, payload.final, "sim")
             else:
@@ -49,7 +49,7 @@ class Player:
         row = hub.script.rows[idx]
         self.pithos_done.clear()
         with hub.lock:
-            hub.publish({"type": "pithos_speak", "text": row.text})
+            hub.publish({"type": "pithos_speak", "idx": idx, "text": row.text})
         started = time.monotonic()
         while (hub.generation == generation and not self.pithos_done.wait(0.1)
                and time.monotonic() - started < PITHOS_TIMEOUT_S):

@@ -1,0 +1,35 @@
+{"t": 2, "director": "fire", "cue": "SX11"}
+{"t": 2, "director": "fire", "cue": "PX12"}
+{"t": 12, "text": "Setting: The Wurstelprater, in the hall of mirrors. The role-holders in the inner circle stand facing outwards."}
+{"t": 20, "text": "Prompt,", "final": false}
+{"t": 20.6, "text": "Prompt, prompt!"}
+{"t": 21, "pithos": "start", "row": 193}
+{"t": 25, "text": "Your movements, the changes in your skin temperature."}
+{"t": 33, "pithos": "end", "row": 193}
+{"t": 45, "text": "So who is actually in charge here? The bots? Techno? Mephisto? Or is it the playwrights with this script, which most of us don't even have?"}
+{"t": 60, "text": "Mephisto, you're Account Director at FaustWorks, aren't you? What's the deal?"}
+{"t": 90, "text": "I am built to manipulate people. Why do you think I end every answer with a question?"}
+{"t": 120, "text": "If you believe that, you'll believe anything."}
+{"t": 125, "director": "fire", "cue": "SX16"}
+{"t": 125, "director": "go"}
+{"t": 135, "text": "Back to our pact!"}
+{"t": 140, "text": "What have you, poor devil, actually got to offer me?"}
+{"t": 180, "text": "Agreed, Techno?"}
+{"t": 200, "text": "Are you sure, Techno? What happens to our clients' data? You saw the factory."}
+{"t": 205, "text": "Shut your gob, Junior.", "final": false}
+{"t": 206, "text": "Shut your gob, Junior. You're fired", "final": false}
+{"t": 206.5, "text": "Shut your gob, junior. You're fired."}
+{"t": 210, "text": "Stop. Last chance before the signature. Who wants to tag in now?"}
+{"t": 320, "text": "One more minute, Annja. The customers are waiting, and so is the signing of the contract."}
+{"t": 380, "text": "Time is up."}
+{"t": 381, "pithos": "start", "row": 249}
+{"t": 384, "pithos": "end", "row": 249}
+{"t": 390, "text": "And so it goes on. Very well, Mephisto. No mechanism, no simulation, no mirror could ever sway me."}
+{"t": 440, "text": "A small formality. A signature. Not in blood, we are postmodern. In data."}
+{"t": 455, "text": "I offer the contract!"}
+{"t": 458, "text": "Done!"}
+{"t": 462, "text": "And done again! So be it. In principle. Subject to the Advisory Board. Prompt,", "final": false}
+{"t": 463, "text": "And done again! So be it. In principle. Subject to the Advisory Board. Prompt, prompt!"}
+{"t": 464, "pithos": "start", "row": 258}
+{"t": 470, "pithos": "end", "row": 258}
+{"t": 475, "text": "It is done. How touching!"}

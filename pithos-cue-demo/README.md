@@ -1,8 +1,8 @@
 # Pithos cue demo
 
 A small demo of what Pithos can do with the script using plain, deterministic code. There is no LLM
-and no external service. It reads `../assets/` and changes nothing else. Python 3.10+, standard
-library only.
+and no external service. It reads `../assets/` and writes telemetry to `sessions/` only. Python
+3.10+, standard library only. The tests need `pytest`.
 
 It follows the script from a transcript, moves a cursor through it, and fires the sound and slide
 cues when the matching line is heard. Cues are printed and shown in the browser; nothing controls
@@ -12,7 +12,10 @@ real equipment.
 cd pithos-cue-demo
 python3 -m cuemvp web                       # browser demo at http://127.0.0.1:8765/
 python3 -m cuemvp run --noise med --seed 3  # simulated show, printed cue by cue
+python3 -m cuemvp run --pithos-speaks       # the system speaks Pithos's lines; its echo is ignored
+python3 -m cuemvp run --from anchor_3 --to tagging_in --feed tests/fixtures/pact_missed_time_is_up.jsonl
 python3 -m cuemvp build                     # rebuild data/script.json from assets/
+python3 -m pytest                           # run the tests
 ```
 
 ## How it works
@@ -28,13 +31,26 @@ python3 -m cuemvp build                     # rebuild data/script.json from asse
   a cue badge in the script to fire it by hand.
 - **Lost cursor.** After three unmatched utterances it searches further ahead, but only accepts a
   very clean match.
+- **Speaking gate.** While Pithos speaks, and for 0.5 s after, heard speech is logged but never
+  matched, so Pithos cannot cue itself. When Pithos finishes a line, the cursor moves to that row.
+- **Director commands.** Go fires the next pending cue. Skip drops it. Mute stops all sound and
+  speech. Pause stops automatic firing; timers that come due wait for Resume. End show stops
+  everything. Mark records a behavioural moment, such as `case_note_signed`.
+- **Telemetry.** Every run writes `sessions/<session_id>/telemetry.jsonl` in the envelope from
+  `assets/telemetry-and-observation-log.md` (schema 0.1), and `transcript.jsonl` with the final
+  speech segments. A run never overwrites an earlier session. One `correlation_id` links a cue's
+  `cue.line_detected` and `cue.fired` records. `cue.dropped` is an addition to that schema.
+- **Feeds.** `run --feed` replays a JSONL file of `{"t", "text", "final"}`, `{"t", "director",
+  "cue", "marker", "reason"}` and `{"t", "pithos": "start" | "end", "row"}` items. `t` is in
+  seconds from the start of the `--from` scene.
 
 ## Browser demo
 
 - Speech in: the microphone button uses the browser's speech recognition (Chrome or Edge), or type a
   line. The "Say this next" box shows what to read.
 - Speech out: optionally Pithos reads its own scripted lines with the browser voice (nothing is
-  generated). The microphone is muted only while it speaks.
+  generated). Speech heard while it speaks is shown greyed out and ignored by the speaking gate.
+- Director: Go, Skip, Mute, Pause/Resume, End show and Mark buttons, next to the cue badges.
 - Projection and sound: the real slide PDFs and sound files from `assets/` appear and play on cues.
 - Simulated show: plays a noisy version of the script at 1x to 30x so you can watch it run.
 
@@ -49,16 +65,21 @@ cuemvp/
   matcher.py        text normalising and fuzzy score
   cue_agent.py      proposes where we are in the script
   twin.py           cursor, fired and dropped cues, drift
-  orchestrator.py   fires cues, applies skip rules and timers
-  session.py        clock and one live run
+  orchestrator.py   fires cues, applies skip rules, timers, the speaking gate and director commands
+  bus.py            telemetry envelope on every record
+  telemetry.py      session folder with telemetry.jsonl and transcript.jsonl
+  session.py        clock, one live run and offline runs
+  feed.py           JSONL feed of speech, director commands and Pithos speech
   sim.py            noisy transcript generator
+tests/              pytest suite; fixtures/ replays PX12, PX17 and PX18
   server/           HTTP and event stream for the browser
   web/              index.html, style.css, app.js
 ```
 
 ## Known limits
 
-- Very short cue lines ("Time is up.") are matched less reliably.
+- Very short cue lines ("Time is up.") are matched less reliably. The director's Go recovers them.
+- One room microphone: every speech segment has `zone_id` `room`.
 - The simulator replays the script with typos; real speech wanders more.
 - If the speaker jumps ahead, skipped sound cues are dropped.
 - Timer cues can fire before the director's line if the room runs long.

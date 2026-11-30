@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import queue
 import threading
+from pathlib import Path
 
 from ..events import fmt_t
 from ..log import Entry, format_entry
@@ -12,8 +13,9 @@ from .player import Player
 
 
 class Hub:
-    def __init__(self, script: Script):
+    def __init__(self, script: Script, sessions_root: Path | None = None):
         self.script = script
+        self.sessions_root = sessions_root
         self.lock = threading.RLock()
         self.subscribers: list[queue.Queue] = []
         self.media = index_media(script)
@@ -21,14 +23,16 @@ class Hub:
         self.mode = "idle"
         self.generation = 0
         self.player = Player(self)
-        self.session: Session
+        self.session: Session | None = None
         self.reset()
 
-    def reset(self, scene: str = "foyer", speed: float = 1.0) -> None:
+    def reset(self, scene: str = "foyer", speed: float = 1.0, kind: str = "live") -> None:
         with self.lock:
             self.generation += 1
             self.mode = "idle"
-            self.session = Session(self.script, scene, speed)
+            if self.session is not None:
+                self.session.close()
+            self.session = Session(self.script, scene, speed, self.sessions_root, kind)
             self.chat = []
             self.publish({"type": "reset"})
             self.publish(self.state())
@@ -66,7 +70,9 @@ class Hub:
         now = s.clock.now()
         return {"type": "state", "cursor": tw.cursor, "drift": None if drift is None else round(drift, 1),
                 "clock": fmt_t(now), "fired": sorted(tw.fired), "dropped": sorted(tw.dropped),
-                "scene": s.scene, "upcoming": s.upcoming(), "mode": self.mode}
+                "scene": s.scene, "upcoming": s.upcoming(), "mode": self.mode,
+                "paused": s.orch.paused, "stopped": s.orch.stopped, "speaking": s.speaking(),
+                "next_cue": s.orch.next_pending()}
 
     def publish_entries(self, entries: list[Entry]) -> None:
         for e in entries:
@@ -84,17 +90,28 @@ class Hub:
             return
         with self.lock:
             self.publish({"type": "heard", "text": text, "final": final, "source": source,
-                          "clock": fmt_t(self.session.clock.now())})
+                          "clock": fmt_t(self.session.clock.now()), "gated": self.session.speaking()})
             self.publish_entries(self.session.say(text, final))
             if final and self.session.note:
                 self.publish({"type": "note", "text": self.session.note})
 
-    def director(self, cue_id: str) -> None:
+    def director(self, action: str, cue_id: str | None = None, marker: str | None = None) -> None:
         with self.lock:
-            self.publish_entries(self.session.director(cue_id.upper()))
+            cue = cue_id.strip().upper() if cue_id and cue_id.strip() else None
+            self.publish_entries(self.session.director(action, cue, marker))
+
+    def pithos(self, speaking: bool, row_idx: int | None, text: str) -> None:
+        with self.lock:
+            if not speaking:
+                self.publish({"type": "heard", "text": text, "final": True, "source": "pithos",
+                              "clock": fmt_t(self.session.clock.now()), "gated": False})
+            self.publish_entries(self.session.pithos(speaking, row_idx, text))
+            self.publish(self.state())
+        if not speaking:
+            self.player.pithos_done.set()
 
     def play(self, noise: str, seed: int, speed: float, scene: str, tts: bool) -> None:
-        self.reset(scene, speed)
+        self.reset(scene, speed, "play")
         with self.lock:
             self.mode = "play"
             self.publish(self.state())

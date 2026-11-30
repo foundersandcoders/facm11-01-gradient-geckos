@@ -12,6 +12,8 @@ from .twin import Twin
 class Match:
     idx: int
     score: float
+    threshold: float = 0.0
+    matched_text: str = ""
 
 
 class CueAgent:
@@ -32,6 +34,10 @@ class CueAgent:
         if idx not in self.patterns:
             self.patterns[idx] = row_pattern(self.script.rows[idx])
         return self.patterns[idx]
+
+    def reset_stream(self) -> None:
+        self.committed, self.interim = [], []
+        self.misses = 0
 
     def observe(self, utt: Utterance, twin: Twin) -> Match | None:
         words = norm(utt.text).split()
@@ -61,7 +67,9 @@ class CueAgent:
         if score >= self.high or (score >= self.margin_floor and score - runner_up >= self.margin):
             self.misses = 0
             self.last_note = ""
-            return Match(idx, round(score, 3))
+            threshold = self.high if score >= self.high else self.margin_floor
+            heard = " ".join(stream.split()[-len(self.pattern(idx).split()):])
+            return Match(idx, round(score, 3), threshold, heard)
 
         self.misses += 1
         self.last_note = f"no match: best candidate idx {idx} scored {score:.2f}"

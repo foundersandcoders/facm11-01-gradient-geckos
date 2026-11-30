@@ -1,7 +1,8 @@
 const $ = id => document.getElementById(id);
 const post = (url, body) => fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {})}).catch(() => {});
-let SCRIPT = null, state = null, replaying = true, muted = false, micOn = false, rec = null;
+let SCRIPT = null, state = null, replaying = true, micOn = false, rec = null;
 const spokenByPithos = new Set();
+const playing = new Set();
 const SOUND_CAP_S = {SX8: 10};
 let speaking = false, lastInterim = 0, interimLine = null;
 
@@ -17,12 +18,21 @@ function speak(text, done) {
   const u = new SpeechSynthesisUtterance(spoken);
   const v = pickVoice(); if (v) u.voice = v;
   u.rate = 1.0; u.pitch = 0.9;
-  speaking = true; muted = true;
+  speaking = true;
   let finished = false;
-  const fin = () => { if (finished) return; finished = true; speaking = false; setTimeout(() => { muted = false; }, 500); done && done(spoken); };
+  const fin = () => { if (finished) return; finished = true; speaking = false; done && done(spoken); };
   u.onend = fin; u.onerror = fin;
   setTimeout(fin, 4000 + spoken.length * 90);
   synth.speak(u);
+}
+function speakRow(idx, text) {
+  post('/api/pithos', {speaking: true, row: idx, text: clean(text)})
+    .then(() => speak(text, spoken => post('/api/pithos', {speaking: false, row: idx, text: spoken})));
+}
+function stopAudio() {
+  synth && synth.cancel();
+  for (const a of playing) a.pause();
+  playing.clear();
 }
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -31,7 +41,6 @@ $('micBtn').onclick = () => {
   if (micOn) { micOn = false; rec && rec.stop(); $('micBtn').textContent = '🎙 Start microphone'; $('micBtn').classList.remove('on'); $('micStatus').textContent = ''; return; }
   rec = new SR(); rec.continuous = true; rec.interimResults = true; rec.lang = 'en-GB';
   rec.onresult = e => {
-    if (muted) return;
     for (let i = e.resultIndex; i < e.results.length; i++) {
       const r = e.results[i], text = r[0].transcript.trim();
       if (!text) continue;
@@ -51,7 +60,16 @@ $('sendBtn').onclick = sendTyped;
 $('typed').addEventListener('keydown', e => { if (e.key === 'Enter') sendTyped(); });
 
 $('playBtn').onclick = () => { resetUi(); post('/api/play', {noise: $('noise').value, speed: +$('speed').value, scene: $('scene').value, seed: Math.floor(Math.random() * 1000), tts: $('ttsPlay').checked}); };
-$('stopBtn').onclick = () => { synth && synth.cancel(); post('/api/stop', {scene: $('scene').value, speed: 1}); };
+$('stopBtn').onclick = () => { stopAudio(); post('/api/stop', {scene: $('scene').value, speed: 1}); };
+const director = (action, extra) => post('/api/director', Object.assign({action}, extra || {}));
+$('goBtn').onclick = () => director('go');
+$('skipBtn').onclick = () => director('skip');
+$('muteBtn').onclick = () => director('mute');
+$('pauseBtn').onclick = () => director(state && state.paused ? 'resume' : 'pause');
+$('endBtn').onclick = () => { if (confirm('End the show? Nothing fires after this.')) director('stop'); };
+const sendMarker = () => { const m = $('marker').value.trim(); if (m) { director('marker', {marker: m}); $('marker').value = ''; } };
+$('markBtn').onclick = sendMarker;
+$('marker').addEventListener('keydown', e => { if (e.key === 'Enter') sendMarker(); });
 $('scene').onchange = () => post('/api/reset', {scene: $('scene').value, speed: 1});
 $('showDirs').onchange = () => document.body.classList.toggle('dirs', $('showDirs').checked);
 
@@ -74,7 +92,7 @@ function buildScript() {
     for (const c of r.cues) {
       const b = document.createElement('button'); b.className = 'badge' + (SCRIPT.cues[c].operator === 'human' ? ' human' : '');
       b.id = 'b' + c; b.textContent = c; b.title = SCRIPT.cues[c].trigger + (SCRIPT.cues[c].operator === 'human' ? ' (live, director)' : '');
-      b.onclick = () => post('/api/director', {cue: c});
+      b.onclick = () => director('fire', {cue: c});
       bs.appendChild(b);
     }
     box.appendChild(d);
@@ -86,7 +104,12 @@ function renderState(s) {
   state = s;
   $('cClock').textContent = s.clock; $('cCursor').textContent = s.cursor;
   $('cDrift').textContent = s.drift == null ? 'n/a' : (s.drift >= 0 ? '+' : '') + Math.round(s.drift) + 's';
-  $('cFired').textContent = s.fired.length; $('cMode').textContent = s.mode;
+  $('cFired').textContent = s.fired.length;
+  $('cMode').textContent = s.stopped ? 'ended' : s.paused ? s.mode + ', paused' : s.mode;
+  $('nextCue').textContent = s.next_cue ? 'Go fires ' + s.next_cue : 'no pending cue';
+  $('pauseBtn').textContent = s.paused ? 'Resume' : 'Pause';
+  $('pauseBtn').classList.toggle('on', s.paused);
+  for (const id of ['goBtn', 'skipBtn', 'muteBtn', 'pauseBtn', 'endBtn', 'markBtn']) $(id).disabled = s.stopped;
   document.querySelectorAll('.row').forEach(el => {
     const i = +el.id.slice(1);
     el.classList.toggle('done', i < s.cursor); el.classList.toggle('cur', i === s.cursor);
@@ -95,7 +118,8 @@ function renderState(s) {
     b.classList.toggle('fired', s.fired.includes(b.id.slice(1)));
     b.classList.toggle('dropped', s.dropped.includes(b.id.slice(1)));
   });
-  const cur = $('r' + s.cursor), box = $('script');
+  let cur = $('r' + s.cursor); const box = $('script');
+  while (cur && !cur.offsetParent) cur = cur.nextElementSibling;
   if (cur) box.scrollTo({top: cur.offsetTop - box.clientHeight / 3, behavior: replaying ? 'auto' : 'smooth'});
   if (s.scene && $('scene').value !== s.scene && document.activeElement !== $('scene')) $('scene').value = s.scene;
   const nx = $('next'); nx.innerHTML = '';
@@ -110,7 +134,7 @@ function renderState(s) {
   const up = s.upcoming[0];
   if (!replaying && s.mode === 'idle' && $('ttsLive').checked && up && up.speaker === 'Pithos' && !spokenByPithos.has(up.idx) && !speaking) {
     spokenByPithos.add(up.idx);
-    speak(up.text, spoken => post('/api/say', {text: spoken, final: true, source: 'pithos'}));
+    speakRow(up.idx, up.text);
   }
 }
 function addHeard(m) {
@@ -120,15 +144,16 @@ function addHeard(m) {
     interimLine.textContent = '… ' + m.text; box.scrollTop = box.scrollHeight; return;
   }
   if (interimLine) { interimLine.remove(); interimLine = null; }
-  const d = document.createElement('div'); d.className = 'h ' + (m.source === 'pithos' ? 'pithos' : '');
+  const d = document.createElement('div'); d.className = 'h' + (m.source === 'pithos' ? ' pithos' : '') + (m.gated ? ' gated' : '');
   d.innerHTML = '<span class="src"></span><span></span>';
-  d.firstChild.textContent = m.clock + ' ' + m.source; d.lastChild.textContent = m.text;
+  d.firstChild.textContent = m.clock + ' ' + m.source + (m.gated ? ' (ignored: Pithos speaking)' : ''); d.lastChild.textContent = m.text;
   box.appendChild(d); box.scrollTop = box.scrollHeight;
 }
 function addNote(t) { const d = document.createElement('div'); d.className = 'h note'; d.textContent = '~ ' + t; $('heard').appendChild(d); $('heard').scrollTop = $('heard').scrollHeight; }
 function addLog(m) {
   const d = document.createElement('div'); d.className = 'e ' + m.kind; d.textContent = m.text;
   const box = $('log'); box.prepend(d); while (box.children.length > 250) box.lastChild.remove();
+  if ((m.kind === 'MUTE' || m.kind === 'STOP') && !replaying) stopAudio();
   const i = m.info;
   if ((m.kind === 'FIRE' || m.kind === 'NOTIFY') && i) {
     if (i.kind === 'slide' && i.media) showSlide(i, m);
@@ -136,6 +161,7 @@ function addLog(m) {
       $('sound').textContent = (m.kind === 'NOTIFY' ? '🔔 live (director): ' : '🔊 ') + m.cue + '  ' + (i.file || '');
       if (!replaying && m.kind === 'FIRE' && i.media && $('sounds').checked) {
         const a = new Audio(i.media);
+        playing.add(a); a.onended = () => playing.delete(a);
         a.play().catch(() => {});
         if (SOUND_CAP_S[m.cue]) setTimeout(() => a.pause(), SOUND_CAP_S[m.cue] * 1000);
       }
@@ -160,6 +186,6 @@ fetch('/api/script').then(r => r.json()).then(s => {
     else if (m.type === 'heard') addHeard(m);
     else if (m.type === 'note') addNote(m.text);
     else if (m.type === 'reset') { resetUi(); }
-    else if (m.type === 'pithos_speak') speak(m.text, spoken => post('/api/say', {text: spoken, final: true, source: 'pithos'}).then(() => post('/api/pithos_done')));
+    else if (m.type === 'pithos_speak') speakRow(m.idx, m.text);
   };
 });

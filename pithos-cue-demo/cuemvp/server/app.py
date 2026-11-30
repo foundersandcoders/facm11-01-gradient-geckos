@@ -7,8 +7,10 @@ import threading
 import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from ..events import DIRECTOR_ACTIONS
 from ..model import load_script
 from ..paths import ASSETS, WEB
 from .hub import Hub
@@ -114,14 +116,18 @@ def make_handler(hub: Hub):
             if path == "/api/say":
                 hub.say(str(body.get("text", "")), bool(body.get("final", True)), str(body.get("source", "mic")))
             elif path == "/api/director":
-                hub.director(str(body.get("cue", "")))
+                action = str(body.get("action", "fire"))
+                if action not in DIRECTOR_ACTIONS:
+                    return self.send(400, b'{"error":"unknown action"}', "application/json")
+                hub.director(action, body.get("cue") and str(body["cue"]), body.get("marker") and str(body["marker"]))
             elif path in ("/api/reset", "/api/stop"):
                 hub.reset(scene, float(body.get("speed", 1)))
             elif path == "/api/play":
                 hub.play(body.get("noise", "low"), int(body.get("seed", 0)), float(body.get("speed", 10)),
                          scene, bool(body.get("tts", False)))
-            elif path == "/api/pithos_done":
-                hub.player.pithos_done.set()
+            elif path == "/api/pithos":
+                row = body.get("row")
+                hub.pithos(bool(body.get("speaking")), row if isinstance(row, int) else None, str(body.get("text", "")))
             else:
                 return self.send(404, b'{"error":"unknown"}', "application/json")
             self.send(200, b'{"ok":true}', "application/json")
@@ -129,8 +135,8 @@ def make_handler(hub: Hub):
     return Handler
 
 
-def serve(port: int = 8765, open_browser: bool = True) -> None:
-    hub = Hub(load_script())
+def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | None = None) -> None:
+    hub = Hub(load_script(), sessions_root)
 
     def ticker() -> None:
         while True:
@@ -147,3 +153,6 @@ def serve(port: int = 8765, open_browser: bool = True) -> None:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        with hub.lock:
+            hub.session.close()
