@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pithos cue demo</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Pithos cue demo</h1>
+  <span class="chip">show <b id="cClock">--:--:--</b></span>
+  <span class="chip">drift <b id="cDrift">n/a</b></span>
+  <span class="chip">cursor <b id="cCursor">-</b></span>
+  <span class="chip">cues <b id="cFired">0</b> fired</span>
+  <span class="chip">mode <b id="cMode">idle</b></span>
+</header>
+
+<main>
+  <div class="col" id="left">
+    <section>
+      <h2>Script (the twin's cursor)</h2>
+      <div class="hint" style="margin-bottom:6px">Click a cue badge to fire it by hand as the director. <label><input type="checkbox" id="showDirs"> stage directions</label></div>
+      <div id="script"></div>
+    </section>
+  </div>
+
+  <div class="col" id="right">
+    <section>
+      <h2>Input</h2>
+      <div class="ctl">
+        <button class="b" id="micBtn">🎙 Start microphone</button>
+        <span class="hint" id="micStatus"></span>
+      </div>
+      <div class="ctl">
+        <input type="text" id="typed" placeholder="…or type what the microphone would hear, then Enter" autocomplete="off">
+        <button class="b" id="sendBtn">Send</button>
+      </div>
+      <div class="ctl">
+        <label><input type="checkbox" id="ttsLive"> Pithos speaks its own lines aloud (text-to-speech)</label>
+        <label><input type="checkbox" id="sounds" checked> play cue sounds</label>
+      </div>
+      <h2 style="margin-top:12px">Simulated show</h2>
+      <div class="ctl">
+        <label>start <select id="scene"></select></label>
+        <label>noise <select id="noise"><option>clean</option><option selected>low</option><option>med</option><option>high</option></select></label>
+        <label>speed <select id="speed"><option>1</option><option>3</option><option selected>10</option><option>30</option></select>×</label>
+      </div>
+      <div class="ctl">
+        <label><input type="checkbox" id="ttsPlay"> Pithos's lines spoken by TTS (use speed ≤ 3)</label>
+        <button class="b" id="playBtn">▶ Play</button>
+        <button class="b" id="stopBtn">■ Stop / reset</button>
+      </div>
+    </section>
+
+    <section class="next">
+      <h2>Say this next (read it into the microphone)</h2>
+      <div id="next"><span class="hint">…</span></div>
+    </section>
+
+    <section>
+      <h2>Projection &amp; sound</h2>
+      <div id="screen"><span>no slide yet</span><div id="screenLabel" hidden></div></div>
+      <div id="sound">no sound yet</div>
+    </section>
+
+    <section>
+      <h2>What the system heard</h2>
+      <div id="heard"></div>
+    </section>
+
+    <section>
+      <h2>Decisions</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

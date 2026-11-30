@@ -1,0 +1,363 @@
+[
+ {
+  "id": "SL1",
+  "kind": "slide",
+  "slide": 1,
+  "trigger": "director",
+  "attach": "start",
+  "desc": "Title slide",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX1",
+  "kind": "sound",
+  "file": "hand bell",
+  "trigger": "director",
+  "operator": "human",
+  "desc": "Hall quiet: live hand bell",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX1",
+  "kind": "slide",
+  "slide": 2,
+  "trigger": "director",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX2",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "SX3",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX2",
+  "kind": "slide",
+  "slide": 3,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "PX3",
+  "kind": "slide",
+  "slide": 4,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "PX4",
+  "kind": "slide",
+  "slide": 5,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "PX5",
+  "kind": "slide",
+  "slide": 6,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX4",
+  "kind": "sound",
+  "file": "SX02_Benachrichtigung",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX6",
+  "kind": "slide",
+  "slide": 7,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX5",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX7",
+  "kind": "slide",
+  "slide": 8,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX6",
+  "kind": "sound",
+  "file": "SX02_Benachrichtigung",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "SX7",
+  "kind": "sound",
+  "file": "hand bell",
+  "operator": "human",
+  "desc": "Theatre Director rings before Pithos arrives",
+  "trigger": "line",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX8",
+  "kind": "slide",
+  "slide": 9,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX8",
+  "kind": "sound",
+  "file": "SX03_Fabrik",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX9",
+  "kind": "slide",
+  "slide": 10,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX9",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX10",
+  "kind": "slide",
+  "slide": 12,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX10",
+  "kind": "sound",
+  "file": "SX02_Benachrichtigung",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX11",
+  "kind": "slide",
+  "slide": 13,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX11",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX12",
+  "kind": "slide",
+  "slide": 14,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX12",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "SX13",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX13",
+  "kind": "slide",
+  "slide": 15,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX14",
+  "kind": "sound",
+  "file": "SX02_Benachrichtigung",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX14",
+  "kind": "slide",
+  "slide": 16,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "PX15",
+  "kind": "slide",
+  "slide": 17,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX15",
+  "kind": "sound",
+  "file": "SX04_Piepton",
+  "trigger": "timer",
+  "after_cue": "PX15",
+  "seconds": 180,
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX16",
+  "kind": "slide",
+  "slide": 18,
+  "trigger": "timer",
+  "after_cue": "PX15",
+  "seconds": 180,
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX16",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX17",
+  "kind": "slide",
+  "slide": 19,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX17",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX18",
+  "kind": "slide",
+  "slide": 20,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX18",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "SX19",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX19",
+  "kind": "slide",
+  "slide": 22,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX20",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX20",
+  "kind": "slide",
+  "slide": 23,
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ },
+ {
+  "id": "SX21",
+  "kind": "sound",
+  "file": "SX01_Glocke",
+  "trigger": "line",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "SX22",
+  "kind": "sound",
+  "file": "SX05_Langer_Benachrichtigungston",
+  "trigger": "director",
+  "desc": "After Mephisto's and Techno's improvised sentences",
+  "operator": "pithos",
+  "on_skip": "drop"
+ },
+ {
+  "id": "PX21",
+  "kind": "slide",
+  "slide": 24,
+  "trigger": "director",
+  "operator": "pithos",
+  "on_skip": "catch_up"
+ }
+]

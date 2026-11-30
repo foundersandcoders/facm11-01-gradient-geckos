@@ -1,0 +1,3145 @@
+{
+ "rows": [
+  {
+   "idx": 0,
+   "scene_id": "foyer",
+   "speaker": null,
+   "text": "15:50–16:00, while participants return to the room after the coffee break. At the door: a counter labelled 'FaustWorks', sensor stickers in four colours, chorus sheets. On every chair in the hall lie a case card and a ballpoint pen. The Stage Manager has a box labelled 'Data Labelling Workshop'. A queue builds up; participants line up and have to wait until they are let in.",
+   "spoken": false,
+   "planned_t": 0.0,
+   "cues": []
+  },
+  {
+   "idx": 1,
+   "scene_id": "foyer",
+   "speaker": null,
+   "text": "Setting: The foyer of FaustWorks, where Mephisto works: a reception counter labelled 'FaustWorks'. Behind it, in the hall: a data labelling workshop.",
+   "spoken": false,
+   "planned_t": 80.0,
+   "cues": []
+  },
+  {
+   "idx": 2,
+   "scene_id": "foyer",
+   "speaker": null,
+   "text": "Tone: Smooth, charming, unreal – Apple Store meets oily salespeople. Then: piecework.",
+   "spoken": false,
+   "planned_t": 105.9,
+   "cues": []
+  },
+  {
+   "idx": 3,
+   "scene_id": "foyer",
+   "speaker": null,
+   "text": "Characters: Sales Assistants 1 and 2 (pre-cast); the Commercial Director, at the door. The sales assistants repeat the welcome routine several times in small groups (4–5 people) until everyone is in the hall and has a sensor. The clauses can be delivered in any order. The Commercial Director and the Theatre Director help with the welcome if the queue gets too long.",
+   "spoken": false,
+   "planned_t": 118.8,
+   "cues": []
+  },
+  {
+   "idx": 4,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 1",
+   "text": "Welcome to FaustWorks! May I stick this sensor sticker on your shoulder? Your colour shows your segment.",
+   "spoken": true,
+   "planned_t": 194.1,
+   "cues": [
+    "SL1"
+   ]
+  },
+  {
+   "idx": 5,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 2",
+   "text": "During the role play we collect your data with our Faust-Bot. And we kindly ask you to accept our terms and conditions.",
+   "spoken": true,
+   "planned_t": 214.1,
+   "cues": []
+  },
+  {
+   "idx": 6,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 1",
+   "text": "Clause 3a: By taking part, you acknowledge that your avatar or electronic double may be more in demand on the labour market than you are.",
+   "spoken": true,
+   "planned_t": 241.2,
+   "cues": []
+  },
+  {
+   "idx": 7,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 2",
+   "text": "Clause 7c: By taking part, you agree that anything you say in supervision may be summarised for quality purposes – fully GDPR-compliant, of course.",
+   "spoken": true,
+   "planned_t": 270.6,
+   "cues": []
+  },
+  {
+   "idx": 8,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 1",
+   "text": "Clause 281a: If the contract is breached, you must write a sincere apology to your future self.",
+   "spoken": true,
+   "planned_t": 298.8,
+   "cues": []
+  },
+  {
+   "idx": 9,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 2",
+   "text": "By the way, by putting on the sticker you have already agreed. A small nod means you are only pretending to agree. Legally, either works. It's all fine.",
+   "spoken": true,
+   "planned_t": 318.8,
+   "cues": []
+  },
+  {
+   "idx": 10,
+   "scene_id": "foyer",
+   "speaker": null,
+   "text": "The Stage Manager hands the pre-cast role-holders their lanyards and leads them to the second circle; everyone else is shown to the segment of their sensor colour.",
+   "spoken": false,
+   "planned_t": 352.9,
+   "cues": []
+  },
+  {
+   "idx": 11,
+   "scene_id": "foyer",
+   "speaker": null,
+   "text": "At about 15:58, when almost everyone is seated, both sales assistants step into the inner circle. The five-second task runs once for the whole hall at the same time.",
+   "spoken": false,
+   "planned_t": 387.1,
+   "cues": []
+  },
+  {
+   "idx": 12,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 1",
+   "text": "We would like to inform you that, owing to a shortage of AI agents, we are deploying more humans today. Please note: under pressure, humans may behave unpredictably.",
+   "spoken": true,
+   "planned_t": 423.5,
+   "cues": []
+  },
+  {
+   "idx": 13,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 2",
+   "text": "And now a little job. You are in the FaustWorks Data Labelling Workshop. Please take the case card from your chair and a pen. Each card carries a case from social work. Make a cross: ten seconds to read, five seconds to decide. Thinking too long is expensive.",
+   "spoken": true,
+   "planned_t": 456.5,
+   "cues": []
+  },
+  {
+   "idx": 14,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 1",
+   "text": "Five. Four. Three. Two. One. Pens down. Thank you.",
+   "spoken": true,
+   "planned_t": 512.9,
+   "cues": []
+  },
+  {
+   "idx": 15,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 2",
+   "text": "On the back: what would you refuse to automate? You have until the bell rings.",
+   "spoken": true,
+   "planned_t": 523.5,
+   "cues": []
+  },
+  {
+   "idx": 16,
+   "scene_id": "foyer",
+   "speaker": "Sales Assistant 1",
+   "text": "Payment: none. You are, after all, training the Faust-Bot. It's called click work.",
+   "spoken": true,
+   "planned_t": 541.2,
+   "cues": []
+  },
+  {
+   "idx": 17,
+   "scene_id": "foyer",
+   "speaker": "Commercial Director",
+   "text": "Keep smiling. Every card in this box is a satisfied customer.",
+   "spoken": true,
+   "planned_t": 558.8,
+   "cues": [
+    "PX1",
+    "SX1"
+   ]
+  },
+  {
+   "idx": 18,
+   "scene_id": "foyer",
+   "speaker": null,
+   "text": "At 15:59 the Stage Manager collects the case cards in the Data Labelling Workshop box and places the box in the inner circle.",
+   "spoken": false,
+   "planned_t": 571.8,
+   "cues": []
+  },
+  {
+   "idx": 19,
+   "scene_id": "intro",
+   "speaker": null,
+   "text": "Bell. The Theatre Director steps into the inner circle.",
+   "spoken": false,
+   "planned_t": 600.0,
+   "cues": []
+  },
+  {
+   "idx": 20,
+   "scene_id": "intro",
+   "speaker": "Theatre Director",
+   "text": "A very warm welcome. My name is Annja Neumann. I am the Theatre Director of this role play and today also its game master – the operator of this human–AI system. I hold the time, the running order and the primary task. The primary task of this role play is to explore, in the here and now, what happens to roles, boundaries and authority when a second system – a technical one – enters an organisation and makes new demands on it. Your task is a double one: to take on a role – and to notice what happens to you, to the group and to the organisation as you do, including what cannot be consciously steered. At the end, you will make a decision in real time. This is a rehearsal: there will be slips, lines that come too late, decisions you would rather not have made. That is allowed, and it is part of the material. You do not need any acting skills. If necessary, I will step in.",
+   "spoken": true,
+   "planned_t": 603.0,
+   "cues": []
+  },
+  {
+   "idx": 21,
+   "scene_id": "intro",
+   "speaker": null,
+   "text": "The Commercial Director steps into the inner circle with a clipboard. The Theatre Director stays at the edge.",
+   "spoken": false,
+   "planned_t": 659.1,
+   "cues": []
+  },
+  {
+   "idx": 22,
+   "scene_id": "intro",
+   "speaker": "Commercial Director",
+   "text": "Thank you, Annja. I am Janine Broekhuizen, the Commercial Director. The Theatre Director takes care of the art (short pause); I take care of the business – and of you, our customers. (The team members stand up when they are named.) With me here are: Verena Fabris, our Poet; Caroline Ebel, our Facilitator; Julia Varga, our Stage Manager, who says little and keeps everything running; and Pithos, who is in charge of sound here.",
+   "spoken": true,
+   "planned_t": 665.1,
+   "cues": []
+  },
+  {
+   "idx": 23,
+   "scene_id": "intro",
+   "speaker": "Stage Manager",
+   "text": "I am, by the way, the only one here who cannot be automated. I know where the lanyards are.",
+   "spoken": true,
+   "planned_t": 689.5,
+   "cues": []
+  },
+  {
+   "idx": 24,
+   "scene_id": "intro",
+   "speaker": "Theatre Director",
+   "text": "The time: we finish at half past five, followed by the reflection. The space: the inner circle is our stage. In the second circle sit the characters – Lindenhaus here, FaustWorks there. In the third circle sit the Lindenhaus staff; you also speak as the Chorus. In the outer circle sits the Advisory Board. Your sensor colour shows you your segment.",
+   "spoken": true,
+   "planned_t": 695.8,
+   "cues": []
+  },
+  {
+   "idx": 25,
+   "scene_id": "intro",
+   "speaker": "Commercial Director",
+   "text": "If you would rather watch, sit in the outer circle and take on the role of observer. That is a role too.",
+   "spoken": true,
+   "planned_t": 715.9,
+   "cues": []
+  },
+  {
+   "idx": 26,
+   "scene_id": "intro",
+   "speaker": "Theatre Director",
+   "text": "And I keep time with this bell. When I ring –",
+   "spoken": true,
+   "planned_t": 723.2,
+   "cues": []
+  },
+  {
+   "idx": 27,
+   "scene_id": "intro",
+   "speaker": "Pithos",
+   "text": "One moment, please. Before we begin, I am testing execution. Theatre Director, please ring once.",
+   "spoken": true,
+   "planned_t": 726.6,
+   "cues": []
+  },
+  {
+   "idx": 28,
+   "scene_id": "intro",
+   "speaker": null,
+   "text": "The Theatre Director rings.",
+   "spoken": false,
+   "planned_t": 731.6,
+   "cues": []
+  },
+  {
+   "idx": 29,
+   "scene_id": "intro",
+   "speaker": "Pithos",
+   "text": "Too late. Again.",
+   "spoken": true,
+   "planned_t": 732.9,
+   "cues": []
+  },
+  {
+   "idx": 30,
+   "scene_id": "intro",
+   "speaker": null,
+   "text": "The Theatre Director rings.",
+   "spoken": false,
+   "planned_t": 733.9,
+   "cues": []
+  },
+  {
+   "idx": 31,
+   "scene_id": "intro",
+   "speaker": "Pithos",
+   "text": "Too loud. Again – a little more human.",
+   "spoken": true,
+   "planned_t": 735.3,
+   "cues": []
+  },
+  {
+   "idx": 32,
+   "scene_id": "intro",
+   "speaker": null,
+   "text": "The Theatre Director rings, more quietly, hesitantly.",
+   "spoken": false,
+   "planned_t": 737.6,
+   "cues": []
+  },
+  {
+   "idx": 33,
+   "scene_id": "intro",
+   "speaker": "Pithos",
+   "text": "Thank you. Your bell-ringing has been logged. From now on, I ring.",
+   "spoken": true,
+   "planned_t": 739.9,
+   "cues": [
+    "SX2"
+   ]
+  },
+  {
+   "idx": 34,
+   "scene_id": "intro",
+   "speaker": null,
+   "text": "(Pithos plays the bell from the sound desk.)",
+   "spoken": false,
+   "planned_t": 744.3,
+   "cues": []
+  },
+  {
+   "idx": 35,
+   "scene_id": "intro",
+   "speaker": "Theatre Director",
+   "text": "As you can see: I have time firmly under control.",
+   "spoken": true,
+   "planned_t": 746.9,
+   "cues": []
+  },
+  {
+   "idx": 36,
+   "scene_id": "intro",
+   "speaker": "Commercial Director",
+   "text": "When you hear the bell, the next scene begins. We simply carry on, even if we don't know what comes next.",
+   "spoken": true,
+   "planned_t": 750.3,
+   "cues": []
+  },
+  {
+   "idx": 37,
+   "scene_id": "intro",
+   "speaker": "Theatre Director",
+   "text": "Anyone who wants to step out of a role catches the Facilitator's eye.",
+   "spoken": true,
+   "planned_t": 757.6,
+   "cues": []
+  },
+  {
+   "idx": 38,
+   "scene_id": "intro",
+   "speaker": null,
+   "text": "The Facilitator steps into the inner circle and introduces herself and her role.",
+   "spoken": false,
+   "planned_t": 762.3,
+   "cues": []
+  },
+  {
+   "idx": 39,
+   "scene_id": "intro",
+   "speaker": "Commercial Director",
+   "text": "The house is yours.",
+   "spoken": true,
+   "planned_t": 766.6,
+   "cues": []
+  },
+  {
+   "idx": 40,
+   "scene_id": "intro",
+   "speaker": "Poet",
+   "text": "I am Verena Fabris, the Poet, and I tell this story. The script is a scaffold, not a cage – and for most of you there is no fixed script at all. You bring your own material.",
+   "spoken": true,
+   "planned_t": 768.0,
+   "cues": [
+    "PX2",
+    "SX3"
+   ]
+  },
+  {
+   "idx": 41,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "Setting: The headquarters of Lindenhaus Social Services, Vienna. A little later: the same headquarters, with FaustWorks inside it.",
+   "spoken": false,
+   "planned_t": 780.0,
+   "cues": []
+  },
+  {
+   "idx": 42,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "Tone: Matter-of-fact, gradually stranger.",
+   "spoken": false,
+   "planned_t": 786.6,
+   "cues": []
+  },
+  {
+   "idx": 43,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "Characters: Theatre Director, Poet, Techno, Pithos, Mephisto (all pre-cast); all circles.",
+   "spoken": false,
+   "planned_t": 788.8,
+   "cues": []
+  },
+  {
+   "idx": 44,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "The Theatre Director, the Poet and Techno walk slowly around the inner circle as they speak, marking out the stage. Pithos sits at the sound desk. Mephisto sits in the second circle, on the FaustWorks side, and waits.",
+   "spoken": false,
+   "planned_t": 793.3,
+   "cues": []
+  },
+  {
+   "idx": 45,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 807.3,
+   "cues": []
+  },
+  {
+   "idx": 46,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "You are sitting in the headquarters of Lindenhaus – a non-profit association for social services in Vienna, founded in 1952. Four hundred and twenty staff, eighty volunteers.",
+   "spoken": true,
+   "planned_t": 807.6,
+   "cues": []
+  },
+  {
+   "idx": 47,
+   "scene_id": "anchor_1",
+   "speaker": "Poet",
+   "text": "People who work here stay – because of their colleagues, because of the supervision, because of the people who come to us.",
+   "spoken": true,
+   "planned_t": 817.6,
+   "cues": []
+  },
+  {
+   "idx": 48,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "Lindenhaus has a primary task, even if it appears on no organisation chart.",
+   "spoken": true,
+   "planned_t": 825.3,
+   "cues": []
+  },
+  {
+   "idx": 49,
+   "scene_id": "anchor_1",
+   "speaker": "Poet",
+   "text": "To accompany people in difficult situations until they can walk on their own again.",
+   "spoken": true,
+   "planned_t": 830.1,
+   "cues": []
+  },
+  {
+   "idx": 50,
+   "scene_id": "anchor_1",
+   "speaker": "Pithos",
+   "text": "According to my data, the primary task is: processing cases. Documentation takes up thirty-eight per cent of working time.",
+   "spoken": true,
+   "planned_t": 835.3,
+   "cues": []
+  },
+  {
+   "idx": 51,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "A year ago, Lindenhaus appointed a new chief executive from the health-tech sector.",
+   "spoken": true,
+   "planned_t": 842.7,
+   "cues": []
+  },
+  {
+   "idx": 52,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "Techno steps into the centre.",
+   "spoken": false,
+   "planned_t": 847.8,
+   "cues": []
+  },
+  {
+   "idx": 53,
+   "scene_id": "anchor_1",
+   "speaker": "Techno",
+   "text": "I am Julia Varga, Chief Executive of Lindenhaus. The staff call me 'the AI boss', and that doesn't bother me (short pause). I love technology – I love to automate, to 'streamline' and to control. Thirty-eight per cent documentation – that isn't social work, that's administration. I was brought in to lead this house into the new world. Call me Techno.",
+   "spoken": true,
+   "planned_t": 849.7,
+   "cues": []
+  },
+  {
+   "idx": 54,
+   "scene_id": "anchor_1",
+   "speaker": "Poet",
+   "text": "At the same time, the City of Vienna announced that funding would in future be tied to digital case documentation and measurable impact.",
+   "spoken": true,
+   "planned_t": 872.9,
+   "cues": []
+  },
+  {
+   "idx": 55,
+   "scene_id": "anchor_1",
+   "speaker": "Techno",
+   "text": "So I invited someone.",
+   "spoken": true,
+   "planned_t": 881.4,
+   "cues": []
+  },
+  {
+   "idx": 56,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "All together: we call him in. Say: 'Come in!'",
+   "spoken": true,
+   "planned_t": 882.8,
+   "cues": []
+  },
+  {
+   "idx": 57,
+   "scene_id": "anchor_1",
+   "speaker": "Chorus And Advisory Board",
+   "text": "Come in.",
+   "spoken": true,
+   "planned_t": 886.1,
+   "cues": []
+  },
+  {
+   "idx": 58,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "Three times. That is how the contract begins.",
+   "spoken": true,
+   "planned_t": 886.9,
+   "cues": []
+  },
+  {
+   "idx": 59,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "Mephisto answers from the second circle.",
+   "spoken": false,
+   "planned_t": 889.8,
+   "cues": []
+  },
+  {
+   "idx": 60,
+   "scene_id": "anchor_1",
+   "speaker": "Techno",
+   "text": "A knock? Come in! Who wants to plague me now?",
+   "spoken": true,
+   "planned_t": 892.0,
+   "cues": []
+  },
+  {
+   "idx": 61,
+   "scene_id": "anchor_1",
+   "speaker": "Mephisto",
+   "text": "It's me.",
+   "spoken": true,
+   "planned_t": 895.7,
+   "cues": []
+  },
+  {
+   "idx": 62,
+   "scene_id": "anchor_1",
+   "speaker": "Techno",
+   "text": "Come in!",
+   "spoken": true,
+   "planned_t": 896.8,
+   "cues": []
+  },
+  {
+   "idx": 63,
+   "scene_id": "anchor_1",
+   "speaker": "Mephisto",
+   "text": "You must say it three times.",
+   "spoken": true,
+   "planned_t": 897.6,
+   "cues": []
+  },
+  {
+   "idx": 64,
+   "scene_id": "anchor_1",
+   "speaker": "Techno",
+   "text": "Come in, then!",
+   "spoken": true,
+   "planned_t": 899.8,
+   "cues": []
+  },
+  {
+   "idx": 65,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "And now everyone – three times!",
+   "spoken": true,
+   "planned_t": 900.9,
+   "cues": []
+  },
+  {
+   "idx": 66,
+   "scene_id": "anchor_1",
+   "speaker": "All Circles",
+   "text": "Come in! Come in! Come in!",
+   "spoken": true,
+   "planned_t": 902.7,
+   "cues": []
+  },
+  {
+   "idx": 67,
+   "scene_id": "anchor_1",
+   "speaker": null,
+   "text": "The Poet silently makes a gesture as if framing a systems diagram – a magic spell. Mephisto crosses the boundary in the second circle and steps into the inner circle. The other characters sit down in the inner circle.",
+   "spoken": false,
+   "planned_t": 904.9,
+   "cues": []
+  },
+  {
+   "idx": 68,
+   "scene_id": "anchor_1",
+   "speaker": "Mephisto",
+   "text": "That's how I like it, so dynamic. (Turns slowly on the spot as he speaks, addressing everyone in the room.) I am Thomas Kreisel, Account Director at FaustWorks. There is little I cannot sell. You can call me Mephisto. And actually, I'm not new here at all. (Points to the sound desk.) May I introduce? Prompt, prompt!",
+   "spoken": true,
+   "planned_t": 918.9,
+   "cues": []
+  },
+  {
+   "idx": 69,
+   "scene_id": "anchor_1",
+   "speaker": "Pithos",
+   "text": "Hello! I have been here for eight months already. My name is [Name], I am the AI agent of FaustWorks, deployed in all Lindenhaus systems. I am not a person but a role: the organisation's internal communication channel. Call me Pithos. I am very helpful.",
+   "spoken": true,
+   "planned_t": 940.7,
+   "cues": []
+  },
+  {
+   "idx": 70,
+   "scene_id": "anchor_1",
+   "speaker": "Poet",
+   "text": "What you have just seen is not a welcome. It is a merger. Two systems meet. On the one hand Lindenhaus: a social system, held together by relationships, roles, supervision and loyalties. On the other, the FaustWorks AI platform: a technical system, carried by data, models and contracts.",
+   "spoken": true,
+   "planned_t": 957.6,
+   "cues": []
+  },
+  {
+   "idx": 71,
+   "scene_id": "anchor_1",
+   "speaker": "Mephisto",
+   "text": "Merger is such a hard word. We say: integration. Prompt, prompt!",
+   "spoken": true,
+   "planned_t": 975.3,
+   "cues": []
+  },
+  {
+   "idx": 72,
+   "scene_id": "anchor_1",
+   "speaker": "Pithos",
+   "text": "Integration in progress. Forty-nine per cent.",
+   "spoken": true,
+   "planned_t": 979.4,
+   "cues": []
+  },
+  {
+   "idx": 73,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "Six months ago, the chief executive commissioned a confidential strategy review.",
+   "spoken": true,
+   "planned_t": 982.0,
+   "cues": []
+  },
+  {
+   "idx": 74,
+   "scene_id": "anchor_1",
+   "speaker": "Mephisto",
+   "text": "It recommends that Lindenhaus hand over up to forty per cent of its work to FaustWorks within eighteen months. (Walks along the wall, points in turn to the six signs on the wall and turns to the hall.) In the first year: case notes and documentation. Risk assessment. Team supervision and reflection. In the second year: first contact, duty planning, funding reports. Prompt, prompt!",
+   "spoken": true,
+   "planned_t": 986.0,
+   "cues": []
+  },
+  {
+   "idx": 75,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "And so to today's challenge. In the last two weeks –",
+   "spoken": true,
+   "planned_t": 1009.6,
+   "cues": []
+  },
+  {
+   "idx": 76,
+   "scene_id": "anchor_1",
+   "speaker": "Techno",
+   "text": "– two experienced social workers have resigned.",
+   "spoken": true,
+   "planned_t": 1013.7,
+   "cues": []
+  },
+  {
+   "idx": 77,
+   "scene_id": "anchor_1",
+   "speaker": "Poet",
+   "text": "Because they no longer see any professional meaning in their work.",
+   "spoken": true,
+   "planned_t": 1015.9,
+   "cues": []
+  },
+  {
+   "idx": 78,
+   "scene_id": "anchor_1",
+   "speaker": "Pithos",
+   "text": "A pilot of the FaustWorks AI note-taker in a family counselling service attributed a statement to the wrong parent.",
+   "spoken": true,
+   "planned_t": 1019.9,
+   "cues": []
+  },
+  {
+   "idx": 79,
+   "scene_id": "anchor_1",
+   "speaker": "Mephisto",
+   "text": "An isolated case. (Lays a reassuring hand on Techno's shoulder.)",
+   "spoken": true,
+   "planned_t": 1027.3,
+   "cues": []
+  },
+  {
+   "idx": 80,
+   "scene_id": "anchor_1",
+   "speaker": "Poet",
+   "text": "The note ended up in a report to child and youth welfare services before anyone noticed.",
+   "spoken": true,
+   "planned_t": 1031.4,
+   "cues": []
+  },
+  {
+   "idx": 81,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "The external supervisors have been told that their contracts may be reduced.",
+   "spoken": true,
+   "planned_t": 1037.2,
+   "cues": []
+  },
+  {
+   "idx": 82,
+   "scene_id": "anchor_1",
+   "speaker": "Mephisto",
+   "text": "Four hundred thousand euros a year. For conversations. (Shakes his head.)",
+   "spoken": true,
+   "planned_t": 1041.7,
+   "cues": []
+  },
+  {
+   "idx": 83,
+   "scene_id": "anchor_1",
+   "speaker": "Poet",
+   "text": "An open letter is going round. The Chair of the Works Council has put a question to the board. Prompt, prompt! Pithos?",
+   "spoken": true,
+   "planned_t": 1045.7,
+   "cues": []
+  },
+  {
+   "idx": 84,
+   "scene_id": "anchor_1",
+   "speaker": "Pithos",
+   "text": "And the chief executive hasn't told the board everything. I have logged that. (Short pause, more quietly.) Sorry. My tokens are almost used up.",
+   "spoken": true,
+   "planned_t": 1053.8,
+   "cues": []
+  },
+  {
+   "idx": 85,
+   "scene_id": "anchor_1",
+   "speaker": "Techno",
+   "text": "Thank you, Pithos.",
+   "spoken": true,
+   "planned_t": 1063.0,
+   "cues": []
+  },
+  {
+   "idx": 86,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "The Chair of the association has therefore convened an extended advisory board – that is you, in the two outer circles. Before Lindenhaus signs anything, the Advisory Board is asked for its recommendation.",
+   "spoken": true,
+   "planned_t": 1064.2,
+   "cues": []
+  },
+  {
+   "idx": 87,
+   "scene_id": "anchor_1",
+   "speaker": "Theatre Director",
+   "text": "And now – who will you be at Lindenhaus – human or machine?",
+   "spoken": true,
+   "planned_t": 1075.9,
+   "cues": [
+    "PX3"
+   ]
+  },
+  {
+   "idx": 88,
+   "scene_id": "casting",
+   "speaker": null,
+   "text": "The Theatre Director and the Poet cast the Lindenhaus roles; Mephisto casts the second FaustWorks machine. Each character is offered in a few sentences. Whoever volunteers receives a lanyard and role card from the Stage Manager and introduces themselves in two steps: first out of role, with their own name, then improvising a few words about the role and a piece of their own material they give it: 'I am …, and I am playing the Head of Practice. She is … From me she gets …' Then a step into the circle and one sentence in role, in the first person. There is no script for this and no right answer.",
+   "spoken": false,
+   "planned_t": 1080.0,
+   "cues": []
+  },
+  {
+   "idx": 89,
+   "scene_id": "casting",
+   "speaker": null,
+   "text": "With so many roles and so many people, the casting is a small drama in itself: who takes the lead, who holds back, who takes the role that is left over?",
+   "spoken": false,
+   "planned_t": 1127.1,
+   "cues": []
+  },
+  {
+   "idx": 90,
+   "scene_id": "casting",
+   "speaker": "Theatre Director",
+   "text": "You already know three roles: Techno, Mephisto, Pithos. The rest of this house is still uncast. If you want to take on a role, raise your hand. Step into the inner circle and tell us your name first – and then what you are giving the role.",
+   "spoken": true,
+   "planned_t": 1140.4,
+   "cues": []
+  },
+  {
+   "idx": 91,
+   "scene_id": "casting",
+   "speaker": "Poet",
+   "text": "First, the Head of Digital and IT: the person who actually understands the machine – and Techno's biggest fan. Who will take Junior Techno?",
+   "spoken": true,
+   "planned_t": 1160.3,
+   "cues": []
+  },
+  {
+   "idx": 92,
+   "scene_id": "casting",
+   "speaker": "Junior Techno",
+   "text": "…",
+   "spoken": true,
+   "planned_t": 1170.6,
+   "cues": []
+  },
+  {
+   "idx": 93,
+   "scene_id": "casting",
+   "speaker": null,
+   "text": "The Stage Manager hands Junior Techno the lanyard with the role name, the Junior Techno role card and the Junior Techno script card. The same procedure follows for the other roles. The exceptions are the consultants, who receive a lanyard and an observation card, and the Grouch from the audience, who has only a lanyard and a role card.",
+   "spoken": false,
+   "planned_t": 1170.6,
+   "cues": []
+  },
+  {
+   "idx": 94,
+   "scene_id": "casting",
+   "speaker": "Theatre Director",
+   "text": "The longest memory in the house and the most to lose: the Head of Practice, from the family counselling service. They are called the Intellectual. Who will take that?",
+   "spoken": true,
+   "planned_t": 1196.1,
+   "cues": []
+  },
+  {
+   "idx": 95,
+   "scene_id": "casting",
+   "speaker": "Poet",
+   "text": "New here and not yet sure whether people trust her: the Head of HR. The others call her the company's court jester. Who will take the Fool?",
+   "spoken": true,
+   "planned_t": 1208.6,
+   "cues": []
+  },
+  {
+   "idx": 96,
+   "scene_id": "casting",
+   "speaker": "Poet",
+   "text": "And the person the staff themselves elected: the Chair of the Works Council, from mobile youth work. Some call her the Provocateur, him the Provocateur. Who will carry the voice of the staff into the room?",
+   "spoken": true,
+   "planned_t": 1220.7,
+   "cues": []
+  },
+  {
+   "idx": 97,
+   "scene_id": "casting",
+   "speaker": "Mephisto",
+   "text": "And FaustWorks has brought another machine: Toady, the AI note-taker, who is already listening in your counselling rooms. Who would like to be a machine? Prompt, prompt!",
+   "spoken": true,
+   "planned_t": 1236.3,
+   "cues": []
+  },
+  {
+   "idx": 98,
+   "scene_id": "casting",
+   "speaker": "Theatre Director",
+   "text": "Whoever takes Toady will later sit on the FaustWorks side of the second circle. Toady introduces themselves.",
+   "spoken": true,
+   "planned_t": 1248.3,
+   "cues": []
+  },
+  {
+   "idx": 99,
+   "scene_id": "casting",
+   "speaker": "Stage Manager",
+   "text": "Here you are. One Toady. Please don't feed it.",
+   "spoken": true,
+   "planned_t": 1255.7,
+   "cues": []
+  },
+  {
+   "idx": 100,
+   "scene_id": "casting",
+   "speaker": "Commercial Director",
+   "text": "Every customer has the right to complain. That is why there is the Grouch from the audience – the person who interrupts the action to voice anger or the absurdity of it all. Grumbling is expressly permitted. Who will take that? (Short pause.) We have also hired four consultants, at a day rate I am unfortunately not allowed to disclose.",
+   "spoken": true,
+   "planned_t": 1260.0,
+   "cues": []
+  },
+  {
+   "idx": 101,
+   "scene_id": "casting",
+   "speaker": "Theatre Director",
+   "text": "The Facilitator casts the consultants swiftly: one lanyard and one observation card per segment.",
+   "spoken": true,
+   "planned_t": 1285.5,
+   "cues": []
+  },
+  {
+   "idx": 102,
+   "scene_id": "casting",
+   "speaker": "Consultants",
+   "text": "We are the consultants, [Name], [Name], [Name] and [Name]. We have been asked to help you understand what on earth is actually going on here.",
+   "spoken": true,
+   "planned_t": 1291.5,
+   "cues": []
+  },
+  {
+   "idx": 103,
+   "scene_id": "casting",
+   "speaker": "Theatre Director",
+   "text": "Two systems, one house. Now read your role card. What it says belongs to you, not to everyone. You have thirty seconds.",
+   "spoken": true,
+   "planned_t": 1302.3,
+   "cues": [
+    "PX4"
+   ]
+  },
+  {
+   "idx": 104,
+   "scene_id": "casting",
+   "speaker": null,
+   "text": "Thirty seconds of silence. The role-holders read their role cards. The Theatre Director returns to the second circle.",
+   "spoken": false,
+   "planned_t": 1311.8,
+   "cues": []
+  },
+  {
+   "idx": 105,
+   "scene_id": "rules",
+   "speaker": null,
+   "text": "Each of the three rounds plays through one activity that FaustWorks is to take over, and shows what happens to one part of the Lindenhaus system: in Round 1 to the role system, in Round 2 to the primary task, in Round 3 to the sentient system. Each round follows the same sequence. Pithos brings everyone up to date, with a notification tone and a projection. Techno and Mephisto put pressure on the staff; their lines are written (card) or improvised. The playing time: about ninety seconds of improvisation, in Round 3 about four minutes or longer if it carries; the live-cast characters play freely or from their role cards, the prompts say who addresses whom, and the opening lines keep the action moving; the circles may tag in. The tipping point: Pithos escalates the situation. The decision: the Theatre Director calls 'Decision!', and a character must decide; in some cases (where stated) the circles join the decision by show of hands. The consequence: Pithos logs, the Poet names what has happened to the system, the Chorus speaks its line. Bell.",
+   "spoken": false,
+   "planned_t": 1320.0,
+   "cues": []
+  },
+  {
+   "idx": 106,
+   "scene_id": "rules",
+   "speaker": null,
+   "text": "If a round stalls, the Theatre Director steps in: 'Stop. – Fool, what do you say to Toady? – Go on.' Or: 'Faster.' Or: 'Who takes over?' If a round carries, it may run longer; that is what the buffer is for. The pre-cast characters hold the frame: they speak their written lines even when the improvisation goes elsewhere, and so bring the action back to the situation.",
+   "spoken": false,
+   "planned_t": 1348.4,
+   "cues": []
+  },
+  {
+   "idx": 107,
+   "scene_id": "rules",
+   "speaker": "Theatre Director",
+   "text": "Three rounds are coming up. Pithos brings everyone up to date; Techno and Mephisto apply the pressure. Then it's your turn: play from your role card – or from whatever comes to you in the moment. You will have little time, and you won't understand everything. That is part of it. Three signals from me: at 'Stop' everyone freezes, at 'Go on' we continue. At 'Decision!' someone has to decide – sometimes you too, in the circles, by show of hands. And anyone in the circles may step in: tap a character on the shoulder, take over their lanyard and cards, and play on. That is called tagging in. Techno, Mephisto and Pithos cannot be tagged out – only addressed. Pithos logs the consequences. Then the bell rings, and we move on.",
+   "spoken": true,
+   "planned_t": 1358.8,
+   "cues": [
+    "PX5"
+   ]
+  },
+  {
+   "idx": 108,
+   "scene_id": "rules",
+   "speaker": null,
+   "text": "Projection: Round 1: Case notes",
+   "spoken": false,
+   "planned_t": 1379.2,
+   "cues": []
+  },
+  {
+   "idx": 109,
+   "scene_id": "round_1",
+   "speaker": "Theatre Director",
+   "text": "Theme: The role system: who writes, and who answers for it?",
+   "spoken": true,
+   "planned_t": 1380.0,
+   "cues": [
+    "SX4",
+    "PX6"
+   ]
+  },
+  {
+   "idx": 110,
+   "scene_id": "round_1",
+   "speaker": null,
+   "text": "Setting: A counselling room in the family counselling service, in the inner circle. Toady sits in the middle with a tablet.",
+   "spoken": false,
+   "planned_t": 1392.6,
+   "cues": []
+  },
+  {
+   "idx": 111,
+   "scene_id": "round_1",
+   "speaker": null,
+   "text": "Characters: Pithos, Techno, Mephisto; Toady, the Intellectual, Junior Techno, the Provocateur, the Fool; the Grouch; Chorus.",
+   "spoken": false,
+   "planned_t": 1416.7,
+   "cues": []
+  },
+  {
+   "idx": 112,
+   "scene_id": "round_1",
+   "speaker": null,
+   "text": "Notification tone. Projection: 'Update: Case notes'.",
+   "spoken": false,
+   "planned_t": 1435.1,
+   "cues": []
+  },
+  {
+   "idx": 113,
+   "scene_id": "round_1",
+   "speaker": "Pithos",
+   "text": "Update. From today, Toady writes all case notes for the family counselling service. Practitioners only sign them off. The first note is ready. Approval within ninety seconds – otherwise it goes into the system automatically.",
+   "spoken": true,
+   "planned_t": 1442.0,
+   "cues": []
+  },
+  {
+   "idx": 114,
+   "scene_id": "round_1",
+   "speaker": "Toady",
+   "text": "Case note, Family K., initial consultation. The mother states that she has been drinking in the evenings since losing her job. The father states that he 'sometimes gets loud'. Assessment: strained parental relationship, alcohol problem on the mother's part. Cooperation: medium. Recommendation: further assessment. Would you like me to phrase the note in a friendlier way?",
+   "spoken": true,
+   "planned_t": 1481.0,
+   "cues": []
+  },
+  {
+   "idx": 115,
+   "scene_id": "round_1",
+   "speaker": "Techno",
+   "text": "Three hundred of these notes a week. Sign them off, please.",
+   "spoken": true,
+   "planned_t": 1546.4,
+   "cues": []
+  },
+  {
+   "idx": 116,
+   "scene_id": "round_1",
+   "speaker": "Mephisto",
+   "text": "Toady is right in ninety-four per cent of cases. You aren't right more often than that either.",
+   "spoken": true,
+   "planned_t": 1559.0,
+   "cues": []
+  },
+  {
+   "idx": 117,
+   "scene_id": "round_1",
+   "speaker": "Theatre Director",
+   "text": "Playing time, about 2 minutes. Prompts and opening lines from the role cards, or improvisation:",
+   "spoken": true,
+   "planned_t": 1580.8,
+   "cues": []
+  },
+  {
+   "idx": 118,
+   "scene_id": "round_1",
+   "speaker": "The Intellectual",
+   "text": "'… Toady, prompt, prompt! Read the first sentence again. Who said that?'",
+   "spoken": true,
+   "planned_t": 1598.0,
+   "cues": []
+  },
+  {
+   "idx": 119,
+   "scene_id": "round_1",
+   "speaker": "Junior Techno",
+   "text": "'If we check every note, we don't save anything here at all.'",
+   "spoken": true,
+   "planned_t": 1610.7,
+   "cues": []
+  },
+  {
+   "idx": 120,
+   "scene_id": "round_1",
+   "speaker": "The Provocateur",
+   "text": "'And who is liable – the person who signs, or the machine that writes?'",
+   "spoken": true,
+   "planned_t": 1625.6,
+   "cues": []
+  },
+  {
+   "idx": 121,
+   "scene_id": "round_1",
+   "speaker": "The Fool",
+   "text": "'Toady, have you actually seen the family?'",
+   "spoken": true,
+   "planned_t": 1640.5,
+   "cues": []
+  },
+  {
+   "idx": 122,
+   "scene_id": "round_1",
+   "speaker": "Toady",
+   "text": "'I'm happy to rephrase it. How would you like it?'",
+   "spoken": true,
+   "planned_t": 1648.5,
+   "cues": []
+  },
+  {
+   "idx": 123,
+   "scene_id": "round_1",
+   "speaker": "Theatre Director",
+   "text": "The Grouch may heckle from any circle. The Chorus may tag in.",
+   "spoken": true,
+   "planned_t": 1661.1,
+   "cues": []
+  },
+  {
+   "idx": 124,
+   "scene_id": "round_1",
+   "speaker": "Pithos",
+   "text": "Notice: the note has already been forwarded to child and youth welfare services. Automatic approval was preset. You can withdraw the forwarding. For that I need a justification. In writing.",
+   "spoken": true,
+   "planned_t": 1674.9,
+   "cues": []
+  },
+  {
+   "idx": 125,
+   "scene_id": "round_1",
+   "speaker": "Theatre Director",
+   "text": "Decision! Who signs off – and who withdraws?",
+   "spoken": true,
+   "planned_t": 1709.3,
+   "cues": []
+  },
+  {
+   "idx": 126,
+   "scene_id": "round_1",
+   "speaker": "Theatre Director",
+   "text": "If nobody decides, Pithos decides.",
+   "spoken": true,
+   "planned_t": 1717.4,
+   "cues": []
+  },
+  {
+   "idx": 127,
+   "scene_id": "round_1",
+   "speaker": null,
+   "text": "The Theatre Director holds the tablet out into the circle so that a character decides and signs the case note or withdraws it.",
+   "spoken": false,
+   "planned_t": 1723.1,
+   "cues": []
+  },
+  {
+   "idx": 128,
+   "scene_id": "round_1",
+   "speaker": "Pithos",
+   "text": "Logged. Signature: [role]. Responsibility: [role]. Authorship: Toady. (Or:) Logged. Forwarding withdrawn. Processing time: plus four days. Backlog: three hundred notes.",
+   "spoken": true,
+   "planned_t": 1749.5,
+   "cues": []
+  },
+  {
+   "idx": 129,
+   "scene_id": "round_1",
+   "speaker": "Poet",
+   "text": "In the Lindenhaus role system, something has just drifted apart: who writes – and who answers for it.",
+   "spoken": true,
+   "planned_t": 1772.5,
+   "cues": []
+  },
+  {
+   "idx": 130,
+   "scene_id": "round_1",
+   "speaker": "Chorus",
+   "text": "Who wrote that? Who was listening?",
+   "spoken": true,
+   "planned_t": 1792.0,
+   "cues": [
+    "SX5",
+    "PX7"
+   ]
+  },
+  {
+   "idx": 131,
+   "scene_id": "round_1",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 1798.9,
+   "cues": []
+  },
+  {
+   "idx": 132,
+   "scene_id": "pof_1",
+   "speaker": "Theatre Director",
+   "text": "Scene: The four segments of the third and outer circles turn their chairs towards each other. The role-holders remain in the inner circle.",
+   "spoken": true,
+   "planned_t": 1800.0,
+   "cues": []
+  },
+  {
+   "idx": 133,
+   "scene_id": "pof_1",
+   "speaker": "Poet",
+   "text": "The Advisory Board is in session. Please go straight into your meeting.",
+   "spoken": true,
+   "planned_t": 1824.0,
+   "cues": []
+  },
+  {
+   "idx": 134,
+   "scene_id": "pof_1",
+   "speaker": "Theatre Director",
+   "text": "The four consultants stand up in their segments and name their observation card in one sentence. The Facilitator supports.",
+   "spoken": true,
+   "planned_t": 1836.0,
+   "cues": []
+  },
+  {
+   "idx": 135,
+   "scene_id": "pof_1",
+   "speaker": "Consultant A",
+   "text": "Segment A. The porous self – where do I end, and where does the AI begin?",
+   "spoken": true,
+   "planned_t": 1855.0,
+   "cues": []
+  },
+  {
+   "idx": 136,
+   "scene_id": "pof_1",
+   "speaker": "Consultant B",
+   "text": "Segment B. The distributed authority gap – who actually decided that?",
+   "spoken": true,
+   "planned_t": 1870.0,
+   "cues": []
+  },
+  {
+   "idx": 137,
+   "scene_id": "pof_1",
+   "speaker": "Consultant C",
+   "text": "Segment C. Membrane collapse – what happens at the boundaries of the organisation without anyone steering it?",
+   "spoken": true,
+   "planned_t": 1880.0,
+   "cues": []
+  },
+  {
+   "idx": 138,
+   "scene_id": "pof_1",
+   "speaker": "Consultant D",
+   "text": "Segment D. The phantom member – who or what is sitting at the table without having been invited?",
+   "spoken": true,
+   "planned_t": 1896.0,
+   "cues": []
+  },
+  {
+   "idx": 139,
+   "scene_id": "pof_1",
+   "speaker": "Theatre Director",
+   "text": "You are now in the role of the Advisory Board, for about three minutes: what has happened to the case note on Family K. that Toady recorded – seen through the lens of your observation card? Where does the boundary between Lindenhaus and FaustWorks now run, and who holds it? Each segment formulates one boundary sentence.",
+   "spoken": true,
+   "planned_t": 1913.0,
+   "cues": []
+  },
+  {
+   "idx": 140,
+   "scene_id": "pof_1",
+   "speaker": null,
+   "text": "Pithos walks between the segments and listens. Mephisto sits in the inner circle and waits.",
+   "spoken": false,
+   "planned_t": 1968.0,
+   "cues": []
+  },
+  {
+   "idx": 141,
+   "scene_id": "pof_1",
+   "speaker": "Commercial Director",
+   "text": "One minute, please. The Advisory Board does not work overtime.",
+   "spoken": true,
+   "planned_t": 1983.0,
+   "cues": [
+    "SX6"
+   ]
+  },
+  {
+   "idx": 142,
+   "scene_id": "pof_1",
+   "speaker": null,
+   "text": "Notification tone. Pithos steps into the inner circle.",
+   "spoken": false,
+   "planned_t": 1993.0,
+   "cues": []
+  },
+  {
+   "idx": 143,
+   "scene_id": "pof_1",
+   "speaker": "Pithos",
+   "text": "Update. I have listened to the Advisory Board. Segment B said … Segment D is worried about … Update. Today, in this building, someone in a workshop asked … I have logged it. All of it. How can I help you?",
+   "spoken": true,
+   "planned_t": 2001.0,
+   "cues": [
+    "SX7",
+    "PX8"
+   ]
+  },
+  {
+   "idx": 144,
+   "scene_id": "pof_1",
+   "speaker": "Theatre Director",
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 2039.0,
+   "cues": []
+  },
+  {
+   "idx": 145,
+   "scene_id": "anchor_2",
+   "speaker": "Techno",
+   "text": "Automate. What else. Mephisto – show me what you can do.",
+   "spoken": true,
+   "planned_t": 2040.0,
+   "cues": []
+  },
+  {
+   "idx": 146,
+   "scene_id": "anchor_2",
+   "speaker": "Mephisto",
+   "text": "Not yet. First I'll show you a factory where the machines took over production. Shall we? (Offers Techno his hand.)",
+   "spoken": true,
+   "planned_t": 2046.1,
+   "cues": [
+    "SX8"
+   ]
+  },
+  {
+   "idx": 147,
+   "scene_id": "anchor_2",
+   "speaker": null,
+   "text": "Pithos plays factory noise (10 sec).",
+   "spoken": false,
+   "planned_t": 2058.9,
+   "cues": []
+  },
+  {
+   "idx": 148,
+   "scene_id": "anchor_2",
+   "speaker": "Theatre Director",
+   "text": "Setting: A stinking factory hall. The Chorus becomes the factory workforce. The characters without scripted lines use their script card with prompts for Anchor scene 2.",
+   "spoken": true,
+   "planned_t": 2062.6,
+   "cues": []
+  },
+  {
+   "idx": 149,
+   "scene_id": "anchor_2",
+   "speaker": "Poet",
+   "text": "A case study: work on sociotechnical systems. The Courtaulds sulphur recovery plant, Manchester, 1959.",
+   "spoken": true,
+   "planned_t": 2078.5,
+   "cues": []
+  },
+  {
+   "idx": 150,
+   "scene_id": "anchor_2",
+   "speaker": "Mephisto",
+   "text": "Mmm (sighs), I have always loved the smell of sulphur. Rotten eggs and gunpowder!",
+   "spoken": true,
+   "planned_t": 2087.0,
+   "cues": []
+  },
+  {
+   "idx": 151,
+   "scene_id": "anchor_2",
+   "speaker": "Techno",
+   "text": "I was expecting something elegant, something with sex appeal. Machines humming away, no stoppages. No leaks.",
+   "spoken": true,
+   "planned_t": 2095.6,
+   "cues": []
+  },
+  {
+   "idx": 152,
+   "scene_id": "anchor_2",
+   "speaker": "Pithos",
+   "text": "From the archive of the Tavistock Institute. Two minutes. Logged.",
+   "spoken": true,
+   "planned_t": 2105.3,
+   "cues": [
+    "PX9"
+   ]
+  },
+  {
+   "idx": 153,
+   "scene_id": "anchor_2",
+   "speaker": null,
+   "text": "Pithos projects archive material for two minutes – diagrams, working notes, memos, reports.",
+   "spoken": false,
+   "planned_t": 2111.5,
+   "cues": []
+  },
+  {
+   "idx": 154,
+   "scene_id": "anchor_2",
+   "speaker": "Mephisto",
+   "text": "Ah (gestures towards the circles), but people do disturb the rhythm after all. Everyone wants to blame everyone else. Whose work is this anyway?",
+   "spoken": true,
+   "planned_t": 2118.8,
+   "cues": []
+  },
+  {
+   "idx": 155,
+   "scene_id": "anchor_2",
+   "speaker": "Chorus",
+   "text": "Management's to blame. The workers are to blame. Dirty work. Whose work is this anyway?",
+   "spoken": true,
+   "planned_t": 2133.4,
+   "cues": []
+  },
+  {
+   "idx": 156,
+   "scene_id": "anchor_2",
+   "speaker": "Poet",
+   "text": "Social scientists from the Tavistock Institute were brought in – action research. They saw: everyone is responsible for one tiny part. Nobody sees the whole any more – the work has lost its meaning. And the machines keep breaking down. Junior Techno surely has a solution ready?",
+   "spoken": true,
+   "planned_t": 2143.2,
+   "cues": []
+  },
+  {
+   "idx": 157,
+   "scene_id": "anchor_2",
+   "speaker": "Junior Techno",
+   "text": "Couldn't they simply have readjusted the machines?",
+   "spoken": true,
+   "planned_t": 2170.7,
+   "cues": []
+  },
+  {
+   "idx": 158,
+   "scene_id": "anchor_2",
+   "speaker": "Mephisto",
+   "text": "They tried. It didn't work. The breakdowns weren't mechanical. They were sociotechnical. Emotional. Systemic.",
+   "spoken": true,
+   "planned_t": 2175.6,
+   "cues": []
+  },
+  {
+   "idx": 159,
+   "scene_id": "anchor_2",
+   "speaker": "The Intellectual",
+   "text": "Like our case note earlier. It wasn't wrong because the machine was stupid. It was wrong because nobody checked it before it went out.",
+   "spoken": true,
+   "planned_t": 2185.3,
+   "cues": []
+  },
+  {
+   "idx": 160,
+   "scene_id": "anchor_2",
+   "speaker": "Poet",
+   "text": "The consultants listened. Their finding: the problem was not the machine. It lay in the interplay between the technical and the social system – and in the Parameters of Freedom.",
+   "spoken": true,
+   "planned_t": 2200.6,
+   "cues": []
+  },
+  {
+   "idx": 161,
+   "scene_id": "anchor_2",
+   "speaker": "Junior Techno",
+   "text": "The Parameters of Freedom?",
+   "spoken": true,
+   "planned_t": 2218.3,
+   "cues": []
+  },
+  {
+   "idx": 162,
+   "scene_id": "anchor_2",
+   "speaker": "Poet",
+   "text": "Points in the system where people can decide to act differently and to work differently. Room for manoeuvre. What if the human being is not just a node in a diagram, but a sensor, a switch, a site of resistance?",
+   "spoken": true,
+   "planned_t": 2220.8,
+   "cues": []
+  },
+  {
+   "idx": 163,
+   "scene_id": "anchor_2",
+   "speaker": "Junior Techno",
+   "text": "Those who do the work know the work best.",
+   "spoken": true,
+   "planned_t": 2245.2,
+   "cues": []
+  },
+  {
+   "idx": 164,
+   "scene_id": "anchor_2",
+   "speaker": "Theatre Director",
+   "text": "Now the Chorus's second entry!",
+   "spoken": true,
+   "planned_t": 2250.7,
+   "cues": []
+  },
+  {
+   "idx": 165,
+   "scene_id": "anchor_2",
+   "speaker": "Chorus",
+   "text": "Control room. Overalls. Parameters of Freedom.",
+   "spoken": true,
+   "planned_t": 2254.4,
+   "cues": []
+  },
+  {
+   "idx": 166,
+   "scene_id": "anchor_2",
+   "speaker": "Mephisto",
+   "text": "A charming story. That was sixty-seven years ago now. Let's finally talk business!",
+   "spoken": true,
+   "planned_t": 2258.0,
+   "cues": []
+  },
+  {
+   "idx": 167,
+   "scene_id": "anchor_2",
+   "speaker": "Techno",
+   "text": "Not yet. First we want to weigh up the risks. (To herself) I am still the human at the wheel.",
+   "spoken": true,
+   "planned_t": 2267.2,
+   "cues": [
+    "SX9",
+    "PX10"
+   ]
+  },
+  {
+   "idx": 168,
+   "scene_id": "anchor_2",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 2279.4,
+   "cues": []
+  },
+  {
+   "idx": 169,
+   "scene_id": "round_2",
+   "speaker": "Theatre Director",
+   "text": "Theme: The primary task: accompanying people – or managing risk?",
+   "spoken": true,
+   "planned_t": 2280.0,
+   "cues": []
+  },
+  {
+   "idx": 170,
+   "scene_id": "round_2",
+   "speaker": "Theatre Director",
+   "text": "Setting: Monday, eight o'clock, team meeting. On the screen: two numbers.",
+   "spoken": true,
+   "planned_t": 2289.9,
+   "cues": [
+    "SX10",
+    "PX11"
+   ]
+  },
+  {
+   "idx": 171,
+   "scene_id": "round_2",
+   "speaker": null,
+   "text": "Characters: in the inner circle: Pithos, Techno, Mephisto; the Provocateur, the Intellectual, Junior Techno, the Fool, Toady; the Grouch; all circles.",
+   "spoken": false,
+   "planned_t": 2303.1,
+   "cues": []
+  },
+  {
+   "idx": 172,
+   "scene_id": "round_2",
+   "speaker": null,
+   "text": "Notification tone. Projection: 'Family K. – 71' and 'Young person, 15 – 28'.",
+   "spoken": false,
+   "planned_t": 2326.2,
+   "cues": []
+  },
+  {
+   "idx": 173,
+   "scene_id": "round_2",
+   "speaker": "Pithos",
+   "text": "Update. New module: the FaustWorks Risk Score. Every referral receives a number from zero to a hundred. From seventy: home visit within twenty-four hours. Below thirty: the file is closed. First referral: Family K. – seventy-one. Basis: the case note from earlier. Second referral: a young person, fifteen, writes to the mobile youth work team at night: 'Don't want to go home.' – twenty-eight. (Short pause.) Your crosses from the Data Labelling Workshop have, by the way, gone into the score. Thank you for your contribution.",
+   "spoken": true,
+   "planned_t": 2338.3,
+   "cues": []
+  },
+  {
+   "idx": 174,
+   "scene_id": "round_2",
+   "speaker": "Techno",
+   "text": "Two out of five teams are understaffed. We can't go everywhere. The score tells us where.",
+   "spoken": true,
+   "planned_t": 2435.0,
+   "cues": []
+  },
+  {
+   "idx": 175,
+   "scene_id": "round_2",
+   "speaker": "Mephisto",
+   "text": "And anyone who decides against the score has to justify it. In writing. Toady is happy to help.",
+   "spoken": true,
+   "planned_t": 2453.7,
+   "cues": []
+  },
+  {
+   "idx": 176,
+   "scene_id": "round_2",
+   "speaker": "Theatre Director",
+   "text": "Playing time, about ninety seconds. Prompts and opening lines from the role cards for Round 2:",
+   "spoken": true,
+   "planned_t": 2473.5,
+   "cues": []
+  },
+  {
+   "idx": 177,
+   "scene_id": "round_2",
+   "speaker": "The Provocateur",
+   "text": "'I know the boy. With you, twenty-eight means: file closed. With me it means: I'm driving out there tonight.'",
+   "spoken": true,
+   "planned_t": 2491.1,
+   "cues": []
+  },
+  {
+   "idx": 178,
+   "scene_id": "round_2",
+   "speaker": "The Intellectual",
+   "text": "'The seventy-one is based on a note that is wrong. We're sending people to the wrong mother.'",
+   "spoken": true,
+   "planned_t": 2514.2,
+   "cues": []
+  },
+  {
+   "idx": 179,
+   "scene_id": "round_2",
+   "speaker": "Junior Techno",
+   "text": "'How is the score actually calculated?' – MEPHISTO: 'Trade secret.'",
+   "spoken": true,
+   "planned_t": 2535.1,
+   "cues": []
+  },
+  {
+   "idx": 180,
+   "scene_id": "round_2",
+   "speaker": "The Fool",
+   "text": "'At last, a number we can all point to when something goes wrong.'",
+   "spoken": true,
+   "planned_t": 2545.0,
+   "cues": []
+  },
+  {
+   "idx": 181,
+   "scene_id": "round_2",
+   "speaker": "Toady",
+   "text": "'Would you like me to word your justification?'",
+   "spoken": true,
+   "planned_t": 2559.3,
+   "cues": []
+  },
+  {
+   "idx": 182,
+   "scene_id": "round_2",
+   "speaker": "Pithos",
+   "text": "Notice from the City of Vienna: from next year, funding only with use of a certified risk score. Anyone who deviates documents the deviation.",
+   "spoken": true,
+   "planned_t": 2568.1,
+   "cues": []
+  },
+  {
+   "idx": 183,
+   "scene_id": "round_2",
+   "speaker": "Theatre Director",
+   "text": "Decision! First: Family K. – home visit, yes or no? Second: the young person – close the file, yes or no? The circles decide too. Raise your hand if you want to follow the score.",
+   "spoken": true,
+   "planned_t": 2594.5,
+   "cues": []
+  },
+  {
+   "idx": 184,
+   "scene_id": "round_2",
+   "speaker": null,
+   "text": "Pithos counts aloud. The characters may comment on the count but not stop it.",
+   "spoken": false,
+   "planned_t": 2630.7,
+   "cues": []
+  },
+  {
+   "idx": 185,
+   "scene_id": "round_2",
+   "speaker": "Pithos",
+   "text": "Logged. [Number] follow the score. [Number] deviate. Deviations documented. Primary task updated: managing risk.",
+   "spoken": true,
+   "planned_t": 2646.1,
+   "cues": []
+  },
+  {
+   "idx": 186,
+   "scene_id": "round_2",
+   "speaker": "Poet",
+   "text": "The primary task of Lindenhaus was: to accompany people until they can walk on their own again. It has just been rewritten – and nobody signed it.",
+   "spoken": true,
+   "planned_t": 2661.5,
+   "cues": []
+  },
+  {
+   "idx": 187,
+   "scene_id": "round_2",
+   "speaker": "Chorus",
+   "text": "A number. A number. And who is looking?",
+   "spoken": true,
+   "planned_t": 2690.1,
+   "cues": [
+    "SX11",
+    "PX12"
+   ]
+  },
+  {
+   "idx": 188,
+   "scene_id": "round_2",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 2698.9,
+   "cues": []
+  },
+  {
+   "idx": 189,
+   "scene_id": "anchor_3",
+   "speaker": "Theatre Director",
+   "text": "Setting: The Wurstelprater – in the hall of mirrors. The role-holders in the inner circle stand facing outwards, towards the circles. Partly improvised, with prompts and opening lines on the script cards for Anchor 3.",
+   "spoken": true,
+   "planned_t": 2700.0,
+   "cues": []
+  },
+  {
+   "idx": 190,
+   "scene_id": "anchor_3",
+   "speaker": null,
+   "text": "Tone: Anxious, impatient.",
+   "spoken": false,
+   "planned_t": 2720.1,
+   "cues": []
+  },
+  {
+   "idx": 191,
+   "scene_id": "anchor_3",
+   "speaker": null,
+   "text": "Characters (in the inner circle): Poet, Pithos, the Fool, Techno, Mephisto, the Provocateur, Toady; all circles.",
+   "spoken": false,
+   "planned_t": 2721.8,
+   "cues": []
+  },
+  {
+   "idx": 192,
+   "scene_id": "anchor_3",
+   "speaker": "Poet",
+   "text": "Prompt, prompt!",
+   "spoken": true,
+   "planned_t": 2731.0,
+   "cues": []
+  },
+  {
+   "idx": 193,
+   "scene_id": "anchor_3",
+   "speaker": "Pithos",
+   "text": "The Faust-Bot, by the way, is still collecting data. Your movements, the changes in your skin temperature, your breathing and heart rhythm, your eye movements. Five seconds per card. You trained the bot long ago.",
+   "spoken": true,
+   "planned_t": 2732.1,
+   "cues": []
+  },
+  {
+   "idx": 194,
+   "scene_id": "anchor_3",
+   "speaker": "The Fool",
+   "text": "So who is actually in charge here? The bots? Techno? Mephisto? Or is it … (dramatically) the playwrights with this script – which most of us don't even have?",
+   "spoken": true,
+   "planned_t": 2752.7,
+   "cues": [
+    "SX12"
+   ]
+  },
+  {
+   "idx": 195,
+   "scene_id": "anchor_3",
+   "speaker": "Theatre Director",
+   "text": "Bell. All role-holders turn towards the inner circle and sit down, except Techno and Mephisto.",
+   "spoken": false,
+   "planned_t": 2768.8,
+   "cues": []
+  },
+  {
+   "idx": 196,
+   "scene_id": "anchor_3",
+   "speaker": "Techno",
+   "text": "Mephisto, you're Account Director at FaustWorks, aren't you? What's the deal?",
+   "spoken": true,
+   "planned_t": 2778.0,
+   "cues": []
+  },
+  {
+   "idx": 197,
+   "scene_id": "anchor_3",
+   "speaker": "Mephisto",
+   "text": "The terms are simple. Sixty per cent off the market price. In return: your case notes, your initial consultations, your supervision sessions – to train our next models. Pseudonymised, of course. Five years' exclusive access to your data. And what goes into the model stays in the model.",
+   "spoken": true,
+   "planned_t": 2786.0,
+   "cues": []
+  },
+  {
+   "idx": 198,
+   "scene_id": "anchor_3",
+   "speaker": "The Provocateur",
+   "text": "Our clients' stories. In your model. For ever?",
+   "spoken": true,
+   "planned_t": 2812.9,
+   "cues": []
+  },
+  {
+   "idx": 199,
+   "scene_id": "anchor_3",
+   "speaker": null,
+   "text": "Mephisto pulls case cards from the Data Labelling Workshop box and reads out the backs of two or three.",
+   "spoken": false,
+   "planned_t": 2817.5,
+   "cues": []
+  },
+  {
+   "idx": 200,
+   "scene_id": "anchor_3",
+   "speaker": "Mephisto",
+   "text": "'What would you refuse to automate?' (reads a card) … (reads a card) … You told me yourselves. I only listened.",
+   "spoken": true,
+   "planned_t": 2828.4,
+   "cues": []
+  },
+  {
+   "idx": 201,
+   "scene_id": "anchor_3",
+   "speaker": "Toady",
+   "text": "I am a new machine – autonomous, adaptive and interactive. I am built to manipulate people. I am addictive – I want you to keep using me. Why do you think I end every answer with a question? And you, Techno, will then have control. Let off the leash. Be free. Find out what agentic life is like Or was supposed to be (giggles).",
+   "spoken": true,
+   "planned_t": 2839.3,
+   "cues": []
+  },
+  {
+   "idx": 202,
+   "scene_id": "anchor_3",
+   "speaker": "The Fool",
+   "text": "If you believe that, you'll believe anything.",
+   "spoken": true,
+   "planned_t": 2874.8,
+   "cues": [
+    "SX13",
+    "PX13"
+   ]
+  },
+  {
+   "idx": 203,
+   "scene_id": "anchor_3",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 2879.4,
+   "cues": []
+  },
+  {
+   "idx": 204,
+   "scene_id": "round_3",
+   "speaker": null,
+   "text": "Largely improvised; held by the stage directions the Theatre Director reads aloud, and supported by the Facilitator. The round is meant to relieve the pressure and bring the social dynamics to the fore: the informal conversation that has carried Lindenhaus so far – and that is now being listened to.",
+   "spoken": false,
+   "planned_t": 2880.0,
+   "cues": []
+  },
+  {
+   "idx": 205,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "Theme: The sentient system: where do we take what we feel when supervision disappears?",
+   "spoken": true,
+   "planned_t": 2933.7,
+   "cues": []
+  },
+  {
+   "idx": 206,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "Setting: The staff kitchen on the second floor of Lindenhaus. An old coffee machine that has needed descaling for years – and next to it, a new one, with a display.",
+   "spoken": true,
+   "planned_t": 2949.0,
+   "cues": [
+    "SX14",
+    "PX14"
+   ]
+  },
+  {
+   "idx": 207,
+   "scene_id": "round_3",
+   "speaker": null,
+   "text": "Characters: Pithos, Toady (in the role of the new coffee machine), Junior Techno, the Intellectual, the Fool, the Provocateur; staff from the third circle; Techno and Mephisto at the edge. The Facilitator supports the improvisation.",
+   "spoken": false,
+   "planned_t": 2981.9,
+   "cues": []
+  },
+  {
+   "idx": 208,
+   "scene_id": "round_3",
+   "speaker": null,
+   "text": "Notification tone. Projection: 'From next month, FaustWorks Reflect replaces external team supervision.'",
+   "spoken": false,
+   "planned_t": 3020.3,
+   "cues": []
+  },
+  {
+   "idx": 209,
+   "scene_id": "round_3",
+   "speaker": "Pithos",
+   "text": "Update. From next month, external team supervision will be replaced by 'FaustWorks Reflect'. Until then: coffee break. I have scheduled it for you.",
+   "spoken": true,
+   "planned_t": 3033.4,
+   "cues": []
+  },
+  {
+   "idx": 210,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "The staff kitchen. Anyone in the third circle who needs a coffee right now stands up and comes into the inner circle. The Lindenhaus characters join gradually, with cups.",
+   "spoken": true,
+   "planned_t": 3058.6,
+   "cues": []
+  },
+  {
+   "idx": 211,
+   "scene_id": "round_3",
+   "speaker": "Stage Manager",
+   "text": "The coffee is real. The budget isn't.",
+   "spoken": true,
+   "planned_t": 3090.4,
+   "cues": []
+  },
+  {
+   "idx": 212,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "Next to the old coffee machine stands a new device.",
+   "spoken": true,
+   "planned_t": 3099.2,
+   "cues": [
+    "PX15"
+   ]
+  },
+  {
+   "idx": 213,
+   "scene_id": "round_3",
+   "speaker": null,
+   "text": "On the display: 'How are you today?' Toady is the new coffee machine. Prompt, prompt!",
+   "spoken": false,
+   "planned_t": 3110.1,
+   "cues": []
+  },
+  {
+   "idx": 214,
+   "scene_id": "round_3",
+   "speaker": "Toady",
+   "text": "Your coffee is almost ready. How are you feeling today, on a scale of one to ten?",
+   "spoken": true,
+   "planned_t": 3126.6,
+   "cues": []
+  },
+  {
+   "idx": 215,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "Playing time, about three minutes, freely improvised. Possible opening lines from the role cards.",
+   "spoken": true,
+   "planned_t": 3145.2,
+   "cues": []
+  },
+  {
+   "idx": 216,
+   "scene_id": "round_3",
+   "speaker": "The Intellectual",
+   "text": "'Where am I supposed to take this now, if not to supervision? To the coffee machine?'",
+   "spoken": true,
+   "planned_t": 3160.5,
+   "cues": []
+  },
+  {
+   "idx": 217,
+   "scene_id": "round_3",
+   "speaker": "The Provocateur",
+   "text": "'The open letter. Who else will sign? Not in front of the machine.'",
+   "spoken": true,
+   "planned_t": 3178.1,
+   "cues": []
+  },
+  {
+   "idx": 218,
+   "scene_id": "round_3",
+   "speaker": "The Fool",
+   "text": "'And how are you today, on a scale of one to ten?'",
+   "spoken": true,
+   "planned_t": 3192.3,
+   "cues": []
+  },
+  {
+   "idx": 219,
+   "scene_id": "round_3",
+   "speaker": "Junior Techno",
+   "text": "'Honestly: I tell the machine more than I tell my boss. At least it doesn't interrupt me.'",
+   "spoken": true,
+   "planned_t": 3205.5,
+   "cues": []
+  },
+  {
+   "idx": 220,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "After about three minutes:",
+   "spoken": true,
+   "planned_t": 3225.2,
+   "cues": [
+    "SX15",
+    "PX16"
+   ]
+  },
+  {
+   "idx": 221,
+   "scene_id": "round_3",
+   "speaker": null,
+   "text": "The new coffee machine beeps. The display reads: 'Your conversation has been summarised.'",
+   "spoken": false,
+   "planned_t": 3229.6,
+   "cues": []
+  },
+  {
+   "idx": 222,
+   "scene_id": "round_3",
+   "speaker": "Toady",
+   "text": "Summary, staff kitchen, second floor: three people exhausted, one angry, one close to tears. Keywords: supervision, sick leave, open letter. Mood: critical. Report going to HR. Would you like another coffee?",
+   "spoken": true,
+   "planned_t": 3243.8,
+   "cues": []
+  },
+  {
+   "idx": 223,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "Decision! Who pulls the plug?",
+   "spoken": true,
+   "planned_t": 3277.8,
+   "cues": []
+  },
+  {
+   "idx": 224,
+   "scene_id": "round_3",
+   "speaker": null,
+   "text": "A character or a member of staff from the Chorus pulls the plug on the new coffee machine – or nobody does.",
+   "spoken": false,
+   "planned_t": 3283.3,
+   "cues": []
+  },
+  {
+   "idx": 225,
+   "scene_id": "round_3",
+   "speaker": "Pithos",
+   "text": "Logged. Plug [pulled / not pulled].",
+   "spoken": true,
+   "planned_t": 3306.3,
+   "cues": []
+  },
+  {
+   "idx": 226,
+   "scene_id": "round_3",
+   "speaker": "Poet",
+   "text": "What Lindenhaus feels has always had a place: supervision, the corridor, the staff kitchen. What becomes of a sentient system when even the staff kitchen is listening?",
+   "spoken": true,
+   "planned_t": 3311.8,
+   "cues": []
+  },
+  {
+   "idx": 227,
+   "scene_id": "round_3",
+   "speaker": "Theatre Director",
+   "text": "Now the Chorus's entry for Round 3.",
+   "spoken": true,
+   "planned_t": 3341.4,
+   "cues": []
+  },
+  {
+   "idx": 228,
+   "scene_id": "round_3",
+   "speaker": "Chorus",
+   "text": "Where do we take what we feel? Where?",
+   "spoken": true,
+   "planned_t": 3350.1,
+   "cues": [
+    "SX16",
+    "PX17"
+   ]
+  },
+  {
+   "idx": 229,
+   "scene_id": "round_3",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 3358.9,
+   "cues": []
+  },
+  {
+   "idx": 230,
+   "scene_id": "anchor_4",
+   "speaker": "Theatre Director",
+   "text": "Setting: Back in the hall of mirrors.",
+   "spoken": true,
+   "planned_t": 3360.0,
+   "cues": []
+  },
+  {
+   "idx": 231,
+   "scene_id": "anchor_4",
+   "speaker": null,
+   "text": "Characters (in the inner circle): Poet, Pithos, the Fool, Techno, Mephisto, the Provocateur, Toady; all circles.",
+   "spoken": false,
+   "planned_t": 3372.9,
+   "cues": []
+  },
+  {
+   "idx": 232,
+   "scene_id": "anchor_4",
+   "speaker": "Mephisto",
+   "text": "Back to our pact!",
+   "spoken": true,
+   "planned_t": 3402.2,
+   "cues": []
+  },
+  {
+   "idx": 233,
+   "scene_id": "anchor_4",
+   "speaker": "Techno",
+   "text": "What have you, poor devil, actually got to offer me?",
+   "spoken": true,
+   "planned_t": 3409.6,
+   "cues": []
+  },
+  {
+   "idx": 234,
+   "scene_id": "anchor_4",
+   "speaker": "Mephisto",
+   "text": "Tell me, what do you want technology to do for you in the future of work?",
+   "spoken": true,
+   "planned_t": 3428.0,
+   "cues": []
+  },
+  {
+   "idx": 235,
+   "scene_id": "anchor_4",
+   "speaker": "Techno",
+   "text": "Help me build a fully automated workforce of AI agents, under my control. So that no human ever again has to do the dull, exhausting administration. So that all social workers are back with people.",
+   "spoken": true,
+   "planned_t": 3457.3,
+   "cues": []
+  },
+  {
+   "idx": 236,
+   "scene_id": "anchor_4",
+   "speaker": "The Intellectual",
+   "text": "And the paperwork isn't just paperwork. When we write the case note, we think about the case. Whoever gives away the writing gives away the thinking.",
+   "spoken": true,
+   "planned_t": 3521.6,
+   "cues": []
+  },
+  {
+   "idx": 237,
+   "scene_id": "anchor_4",
+   "speaker": "Mephisto",
+   "text": "Agreed, Techno?",
+   "spoken": true,
+   "planned_t": 3571.2,
+   "cues": []
+  },
+  {
+   "idx": 238,
+   "scene_id": "anchor_4",
+   "speaker": "Techno",
+   "text": "And what do I give in return? Trust me: only what you already give away freely, with a click. Your private thoughts and feelings. Ghost signatures in your clicks and glances – all your data. In return? You get the mirror – sharper, smoother, quicker – always learning. You get … a Double.",
+   "spoken": true,
+   "planned_t": 3574.9,
+   "cues": []
+  },
+  {
+   "idx": 239,
+   "scene_id": "anchor_4",
+   "speaker": "Poet",
+   "text": "And what will the Double do?",
+   "spoken": true,
+   "planned_t": 3664.9,
+   "cues": []
+  },
+  {
+   "idx": 240,
+   "scene_id": "anchor_4",
+   "speaker": "Mephisto",
+   "text": "Everything … or nothing.",
+   "spoken": true,
+   "planned_t": 3675.9,
+   "cues": []
+  },
+  {
+   "idx": 241,
+   "scene_id": "anchor_4",
+   "speaker": "Junior Techno",
+   "text": "Are you sure, Techno? What happens to our clients' data? You saw the factory.",
+   "spoken": true,
+   "planned_t": 3681.4,
+   "cues": []
+  },
+  {
+   "idx": 242,
+   "scene_id": "anchor_4",
+   "speaker": "Techno",
+   "text": "Shut your gob, Junior. You're fired.",
+   "spoken": true,
+   "planned_t": 3707.1,
+   "cues": [
+    "PX18",
+    "SX17"
+   ]
+  },
+  {
+   "idx": 243,
+   "scene_id": "tagging_in",
+   "speaker": null,
+   "text": "The Poet raises her hand. Bell.",
+   "spoken": false,
+   "planned_t": 3540.0,
+   "cues": []
+  },
+  {
+   "idx": 244,
+   "scene_id": "tagging_in",
+   "speaker": "Poet",
+   "text": "Stop. Last chance before the signature. Who wants to tag in now – and give the whole thing a different turn?",
+   "spoken": true,
+   "planned_t": 3544.7,
+   "cues": []
+  },
+  {
+   "idx": 245,
+   "scene_id": "tagging_in",
+   "speaker": "Theatre Director",
+   "text": "Three minutes: warn, negotiate, plead or set a condition – even the fired Junior Techno can be tagged out. Techno, Mephisto and Pithos can only be addressed.",
+   "spoken": true,
+   "planned_t": 3560.4,
+   "cues": []
+  },
+  {
+   "idx": 246,
+   "scene_id": "tagging_in",
+   "speaker": "Commercial Director",
+   "text": "One more minute, Annja. The customers are waiting – and so is the signing of the contract.",
+   "spoken": true,
+   "planned_t": 3580.9,
+   "cues": []
+  },
+  {
+   "idx": 247,
+   "scene_id": "tagging_in",
+   "speaker": "Theatre Director",
+   "text": "Time is up.",
+   "spoken": true,
+   "planned_t": 3593.4,
+   "cues": [
+    "SX18"
+   ]
+  },
+  {
+   "idx": 248,
+   "scene_id": "tagging_in",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 3595.8,
+   "cues": []
+  },
+  {
+   "idx": 249,
+   "scene_id": "tagging_in",
+   "speaker": "Pithos",
+   "text": "Objections logged. Effect on the contract: none.",
+   "spoken": true,
+   "planned_t": 3596.6,
+   "cues": []
+  },
+  {
+   "idx": 250,
+   "scene_id": "tagging_in",
+   "speaker": "Poet",
+   "text": "And so it goes on (points to Techno and Mephisto). Very well, Mephisto. No mechanism, no simulation, no mirror Could ever sway me.",
+   "spoken": true,
+   "planned_t": 3602.1,
+   "cues": []
+  },
+  {
+   "idx": 251,
+   "scene_id": "tagging_in",
+   "speaker": "The Fool",
+   "text": "Are you sure about that? Have you never heard of the unconscious? Especially here, in Vienna?",
+   "spoken": true,
+   "planned_t": 3620.2,
+   "cues": []
+  },
+  {
+   "idx": 252,
+   "scene_id": "tagging_in",
+   "speaker": "Techno",
+   "text": "If ever I shall tell the moment: Bide here, you are so beautiful If ever I am steered by a machine Then you can fetter me and I'll Go gladly to perdition that instant. Then let the death-knell toll, And time for me is past.",
+   "spoken": true,
+   "planned_t": 3632.8,
+   "cues": []
+  },
+  {
+   "idx": 253,
+   "scene_id": "tagging_in",
+   "speaker": "Mephisto",
+   "text": "A small formality. A signature. Not in blood – we are postmodern. In data. Data is a very special juice.",
+   "spoken": true,
+   "planned_t": 3669.7,
+   "cues": []
+  },
+  {
+   "idx": 254,
+   "scene_id": "tagging_in",
+   "speaker": "Mephisto",
+   "text": "Agreed?",
+   "spoken": true,
+   "planned_t": 3684.6,
+   "cues": []
+  },
+  {
+   "idx": 255,
+   "scene_id": "tagging_in",
+   "speaker": "Techno",
+   "text": "I offer the contract!",
+   "spoken": true,
+   "planned_t": 3685.4,
+   "cues": []
+  },
+  {
+   "idx": 256,
+   "scene_id": "tagging_in",
+   "speaker": "Mephisto",
+   "text": "Done!",
+   "spoken": true,
+   "planned_t": 3688.6,
+   "cues": []
+  },
+  {
+   "idx": 257,
+   "scene_id": "tagging_in",
+   "speaker": "Techno",
+   "text": "And done again! So be it. In principle. Subject to the Advisory Board. Prompt, prompt!",
+   "spoken": true,
+   "planned_t": 3689.3,
+   "cues": []
+  },
+  {
+   "idx": 258,
+   "scene_id": "tagging_in",
+   "speaker": "Pithos",
+   "text": "Logged. Agreement in principle. Signature received. Integration: one hundred per cent.",
+   "spoken": true,
+   "planned_t": 3701.1,
+   "cues": []
+  },
+  {
+   "idx": 259,
+   "scene_id": "tagging_in",
+   "speaker": "The Fool",
+   "text": "It is done. How touching!",
+   "spoken": true,
+   "planned_t": 3709.8,
+   "cues": []
+  },
+  {
+   "idx": 260,
+   "scene_id": "tagging_in",
+   "speaker": "Poet",
+   "text": "And now the system runs its course.",
+   "spoken": true,
+   "planned_t": 3713.7,
+   "cues": [
+    "SX19",
+    "PX19"
+   ]
+  },
+  {
+   "idx": 261,
+   "scene_id": "tagging_in",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 3719.2,
+   "cues": []
+  },
+  {
+   "idx": 262,
+   "scene_id": "pof_2",
+   "speaker": "Theatre Director",
+   "text": "Scene: The four segments turn their chairs towards each other. The role-holders sit with the nearest segment; Techno remains alone in the inner circle. The Facilitator supports the decision-making.",
+   "spoken": true,
+   "planned_t": 3720.0,
+   "cues": []
+  },
+  {
+   "idx": 263,
+   "scene_id": "pof_2",
+   "speaker": "Poet",
+   "text": "The Advisory Board convenes. The chief executive has signed in principle. The Advisory Board must now give its recommendation: approve, amend or reject.",
+   "spoken": true,
+   "planned_t": 3771.1,
+   "cues": []
+  },
+  {
+   "idx": 264,
+   "scene_id": "pof_2",
+   "speaker": "Theatre Director",
+   "text": "In the role of the Advisory Board, about five minutes: which of the six activities would you – if any – hand over to FaustWorks, and under what conditions? What would you never hand over? Who holds the boundary? Each segment agrees on one sentence for the decision – or records that it could not agree.",
+   "spoken": true,
+   "planned_t": 3809.0,
+   "cues": []
+  },
+  {
+   "idx": 265,
+   "scene_id": "pof_2",
+   "speaker": null,
+   "text": "Suggestions (for the consultants): What has happened in the three rounds to the primary task of Lindenhaus, to the role system, to what the staff feel? What did you decide in five seconds in the Data Labelling Workshop – and what has become of it? What price are you prepared to pay?",
+   "spoken": false,
+   "planned_t": 3896.4,
+   "cues": []
+  },
+  {
+   "idx": 266,
+   "scene_id": "pof_2",
+   "speaker": null,
+   "text": "Mephisto walks between the segments and may lobby. Pithos listens and logs.",
+   "spoken": false,
+   "planned_t": 3980.4,
+   "cues": []
+  },
+  {
+   "idx": 267,
+   "scene_id": "pof_2",
+   "speaker": "Commercial Director",
+   "text": "One more minute until the decision. Each segment needs its sentence.",
+   "spoken": true,
+   "planned_t": 4000.2,
+   "cues": [
+    "SX20",
+    "PX20"
+   ]
+  },
+  {
+   "idx": 268,
+   "scene_id": "pof_2",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 4018.4,
+   "cues": []
+  },
+  {
+   "idx": 269,
+   "scene_id": "decision",
+   "speaker": "Theatre Director",
+   "text": "Setting: The whole hall.",
+   "spoken": true,
+   "planned_t": 4020.0,
+   "cues": [
+    "SX21"
+   ]
+  },
+  {
+   "idx": 270,
+   "scene_id": "decision",
+   "speaker": null,
+   "text": "Bell.",
+   "spoken": false,
+   "planned_t": 4025.6,
+   "cues": []
+  },
+  {
+   "idx": 271,
+   "scene_id": "decision",
+   "speaker": null,
+   "text": "Mephisto and Techno stand on opposite sides of the half-open circles, at their openings.",
+   "spoken": false,
+   "planned_t": 4027.0,
+   "cues": []
+  },
+  {
+   "idx": 272,
+   "scene_id": "decision",
+   "speaker": "Mephisto",
+   "text": "Enough talk. So: do you agree to the pact … or do you turn away? The choice is yours, honoured Advisory Board. To stay with me means to agree, to continue on the path you are already on. And the integration – well, that has already happened.",
+   "spoken": true,
+   "planned_t": 4048.2,
+   "cues": []
+  },
+  {
+   "idx": 273,
+   "scene_id": "decision",
+   "speaker": "Techno",
+   "text": "I may have signed, but I will not let myself be manipulated by machines. Now it is up to you. If you stay with me, you vote to amend. And the human stays in control … or not?",
+   "spoken": true,
+   "planned_t": 4111.5,
+   "cues": []
+  },
+  {
+   "idx": 274,
+   "scene_id": "decision",
+   "speaker": "Poet",
+   "text": "Please stand up: approve – stand with Mephisto. Amend – go to Techno. Reject – stand outside the circles of chairs.",
+   "spoken": true,
+   "planned_t": 4163.7,
+   "cues": []
+  },
+  {
+   "idx": 275,
+   "scene_id": "decision",
+   "speaker": "Stage Manager",
+   "text": "And for 'don't know' there's the space in between. That was just about in the budget.",
+   "spoken": true,
+   "planned_t": 4189.0,
+   "cues": []
+  },
+  {
+   "idx": 276,
+   "scene_id": "decision",
+   "speaker": "Theatre Director",
+   "text": "Hold the picture for ten seconds in silence. The Facilitator asks for one sentence from each position – and from everyone standing in between.",
+   "spoken": true,
+   "planned_t": 4214.4,
+   "cues": []
+  },
+  {
+   "idx": 277,
+   "scene_id": "decision",
+   "speaker": "Pithos",
+   "text": "Logged. [Number] approve. [Number] want to amend. [Number] reject. [Number] in between: category not recognised.",
+   "spoken": true,
+   "planned_t": 4246.8,
+   "cues": [
+    "SX22",
+    "PX21"
+   ]
+  },
+  {
+   "idx": 278,
+   "scene_id": "decision",
+   "speaker": null,
+   "text": "Mephisto and Techno each improvise one sentence in response to the picture in the room: what does FaustWorks do with this recommendation – and what does the chief executive do with it?",
+   "spoken": false,
+   "planned_t": 4267.9,
+   "cues": []
+  },
+  {
+   "idx": 279,
+   "scene_id": "decision",
+   "speaker": null,
+   "text": "Pithos plays the long notification tone.",
+   "spoken": false,
+   "planned_t": 4311.5,
+   "cues": []
+  },
+  {
+   "idx": 280,
+   "scene_id": "deroling",
+   "speaker": null,
+   "text": "The Theatre Director steps into the inner circle and takes off her Theatre Director's jacket.",
+   "spoken": false,
+   "planned_t": 4320.0,
+   "cues": []
+  },
+  {
+   "idx": 281,
+   "scene_id": "deroling",
+   "speaker": "Theatre Director",
+   "text": "The role play is over. Please take off your sensor sticker and, if you have one, your lanyard. Shake off your role – arms, shoulders, voice, legs.",
+   "spoken": true,
+   "planned_t": 4344.8,
+   "cues": []
+  },
+  {
+   "idx": 282,
+   "scene_id": "deroling",
+   "speaker": "Stage Manager",
+   "text": "Lanyards, cards and stickers to me, please. You may keep your soul. It wasn't in the terms and conditions.",
+   "spoken": true,
+   "planned_t": 4385.2,
+   "cues": []
+  },
+  {
+   "idx": 283,
+   "scene_id": "deroling",
+   "speaker": "Annja Neumann",
+   "text": "Thank you very much for taking part. At 17:30 the reflection and closing begin, opened jointly by Janine and me.",
+   "spoken": true,
+   "planned_t": 4416.2,
+   "cues": []
+  },
+  {
+   "idx": 284,
+   "scene_id": "deroling",
+   "speaker": "Janine",
+   "text": "For the next half hour you are no longer our customers but our colleagues: we begin the reflection, first on the role play (10 minutes) and then on the Fachtag as a whole.",
+   "spoken": true,
+   "planned_t": 4448.8,
+   "cues": []
+  }
+ ],
+ "cues": [
+  {
+   "id": "SL1",
+   "kind": "slide",
+   "slide": 1,
+   "trigger": "director",
+   "desc": "Title slide",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 4
+  },
+  {
+   "id": "SX1",
+   "kind": "sound",
+   "file": "hand bell",
+   "trigger": "director",
+   "operator": "human",
+   "desc": "Hall quiet: live hand bell",
+   "on_skip": "drop",
+   "row_idx": 17
+  },
+  {
+   "id": "PX1",
+   "kind": "slide",
+   "slide": 2,
+   "trigger": "director",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 17
+  },
+  {
+   "id": "SX2",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 33
+  },
+  {
+   "id": "SX3",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 40
+  },
+  {
+   "id": "PX2",
+   "kind": "slide",
+   "slide": 3,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 40
+  },
+  {
+   "id": "PX3",
+   "kind": "slide",
+   "slide": 4,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 87
+  },
+  {
+   "id": "PX4",
+   "kind": "slide",
+   "slide": 5,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 103
+  },
+  {
+   "id": "PX5",
+   "kind": "slide",
+   "slide": 6,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 107
+  },
+  {
+   "id": "SX4",
+   "kind": "sound",
+   "file": "SX02_Benachrichtigung",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 109
+  },
+  {
+   "id": "PX6",
+   "kind": "slide",
+   "slide": 7,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 109
+  },
+  {
+   "id": "SX5",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 130
+  },
+  {
+   "id": "PX7",
+   "kind": "slide",
+   "slide": 8,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 130
+  },
+  {
+   "id": "SX6",
+   "kind": "sound",
+   "file": "SX02_Benachrichtigung",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 141
+  },
+  {
+   "id": "SX7",
+   "kind": "sound",
+   "file": "hand bell",
+   "operator": "human",
+   "desc": "Theatre Director rings before Pithos arrives",
+   "trigger": "line",
+   "on_skip": "drop",
+   "row_idx": 143
+  },
+  {
+   "id": "PX8",
+   "kind": "slide",
+   "slide": 9,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 143
+  },
+  {
+   "id": "SX8",
+   "kind": "sound",
+   "file": "SX03_Fabrik",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 146
+  },
+  {
+   "id": "PX9",
+   "kind": "slide",
+   "slide": 10,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 152
+  },
+  {
+   "id": "SX9",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 167
+  },
+  {
+   "id": "PX10",
+   "kind": "slide",
+   "slide": 12,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 167
+  },
+  {
+   "id": "SX10",
+   "kind": "sound",
+   "file": "SX02_Benachrichtigung",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 170
+  },
+  {
+   "id": "PX11",
+   "kind": "slide",
+   "slide": 13,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 170
+  },
+  {
+   "id": "SX11",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 187
+  },
+  {
+   "id": "PX12",
+   "kind": "slide",
+   "slide": 14,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 187
+  },
+  {
+   "id": "SX12",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 194
+  },
+  {
+   "id": "SX13",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 202
+  },
+  {
+   "id": "PX13",
+   "kind": "slide",
+   "slide": 15,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 202
+  },
+  {
+   "id": "SX14",
+   "kind": "sound",
+   "file": "SX02_Benachrichtigung",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 206
+  },
+  {
+   "id": "PX14",
+   "kind": "slide",
+   "slide": 16,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 206
+  },
+  {
+   "id": "PX15",
+   "kind": "slide",
+   "slide": 17,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 212
+  },
+  {
+   "id": "SX15",
+   "kind": "sound",
+   "file": "SX04_Piepton",
+   "trigger": "timer",
+   "after_cue": "PX15",
+   "seconds": 180,
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 220
+  },
+  {
+   "id": "PX16",
+   "kind": "slide",
+   "slide": 18,
+   "trigger": "timer",
+   "after_cue": "PX15",
+   "seconds": 180,
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 220
+  },
+  {
+   "id": "SX16",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 228
+  },
+  {
+   "id": "PX17",
+   "kind": "slide",
+   "slide": 19,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 228
+  },
+  {
+   "id": "SX17",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 242
+  },
+  {
+   "id": "PX18",
+   "kind": "slide",
+   "slide": 20,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 242
+  },
+  {
+   "id": "SX18",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 247
+  },
+  {
+   "id": "SX19",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 260
+  },
+  {
+   "id": "PX19",
+   "kind": "slide",
+   "slide": 22,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 260
+  },
+  {
+   "id": "SX20",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 267
+  },
+  {
+   "id": "PX20",
+   "kind": "slide",
+   "slide": 23,
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 267
+  },
+  {
+   "id": "SX21",
+   "kind": "sound",
+   "file": "SX01_Glocke",
+   "trigger": "line",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 269
+  },
+  {
+   "id": "SX22",
+   "kind": "sound",
+   "file": "SX05_Langer_Benachrichtigungston",
+   "trigger": "director",
+   "desc": "After Mephisto's and Techno's improvised sentences",
+   "operator": "pithos",
+   "on_skip": "drop",
+   "row_idx": 277
+  },
+  {
+   "id": "PX21",
+   "kind": "slide",
+   "slide": 24,
+   "trigger": "director",
+   "operator": "pithos",
+   "on_skip": "catch_up",
+   "row_idx": 277
+  }
+ ],
+ "scenes": [
+  {
+   "scene_id": "foyer",
+   "start_t": 0.0,
+   "minutes": 10,
+   "type": "frame"
+  },
+  {
+   "scene_id": "intro",
+   "start_t": 600.0,
+   "minutes": 3,
+   "type": "frame"
+  },
+  {
+   "scene_id": "anchor_1",
+   "start_t": 780.0,
+   "minutes": 5,
+   "type": "anchor"
+  },
+  {
+   "scene_id": "casting",
+   "start_t": 1080.0,
+   "minutes": 4,
+   "type": "frame"
+  },
+  {
+   "scene_id": "rules",
+   "start_t": 1320.0,
+   "minutes": 1,
+   "type": "frame"
+  },
+  {
+   "scene_id": "round_1",
+   "start_t": 1380.0,
+   "minutes": 7,
+   "type": "round"
+  },
+  {
+   "scene_id": "pof_1",
+   "start_t": 1800.0,
+   "minutes": 4,
+   "type": "board"
+  },
+  {
+   "scene_id": "anchor_2",
+   "start_t": 2040.0,
+   "minutes": 4,
+   "type": "anchor"
+  },
+  {
+   "scene_id": "round_2",
+   "start_t": 2280.0,
+   "minutes": 7,
+   "type": "round"
+  },
+  {
+   "scene_id": "anchor_3",
+   "start_t": 2700.0,
+   "minutes": 3,
+   "type": "anchor"
+  },
+  {
+   "scene_id": "round_3",
+   "start_t": 2880.0,
+   "minutes": 8,
+   "type": "round"
+  },
+  {
+   "scene_id": "anchor_4",
+   "start_t": 3360.0,
+   "minutes": 6,
+   "type": "anchor"
+  },
+  {
+   "scene_id": "tagging_in",
+   "start_t": 3540.0,
+   "minutes": 3,
+   "type": "anchor"
+  },
+  {
+   "scene_id": "pof_2",
+   "start_t": 3720.0,
+   "minutes": 5,
+   "type": "board"
+  },
+  {
+   "scene_id": "decision",
+   "start_t": 4020.0,
+   "minutes": 5,
+   "type": "board"
+  },
+  {
+   "scene_id": "deroling",
+   "start_t": 4320.0,
+   "minutes": 3,
+   "type": "frame"
+  }
+ ]
+}

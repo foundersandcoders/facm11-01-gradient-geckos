@@ -1,0 +1,117 @@
+{
+ "origin": "15:50",
+ "scenes": [
+  {
+   "scene_id": "foyer",
+   "start": "15:50",
+   "minutes": 10,
+   "type": "frame",
+   "heading_prefix": "Before the start"
+  },
+  {
+   "scene_id": "intro",
+   "start": "16:00",
+   "minutes": 3,
+   "type": "frame",
+   "heading_prefix": "PX1 "
+  },
+  {
+   "scene_id": "anchor_1",
+   "start": "16:03",
+   "minutes": 5,
+   "type": "anchor",
+   "heading_prefix": "PX2 "
+  },
+  {
+   "scene_id": "casting",
+   "start": "16:08",
+   "minutes": 4,
+   "type": "frame",
+   "heading_prefix": "PX3 "
+  },
+  {
+   "scene_id": "rules",
+   "start": "16:12",
+   "minutes": 1,
+   "type": "frame",
+   "heading_prefix": "PX4 "
+  },
+  {
+   "scene_id": "round_1",
+   "start": "16:13",
+   "minutes": 7,
+   "type": "round",
+   "heading_prefix": "Round 1"
+  },
+  {
+   "scene_id": "pof_1",
+   "start": "16:20",
+   "minutes": 4,
+   "type": "board",
+   "heading_prefix": "PX7 "
+  },
+  {
+   "scene_id": "anchor_2",
+   "start": "16:24",
+   "minutes": 4,
+   "type": "anchor",
+   "heading_prefix": "PX8 "
+  },
+  {
+   "scene_id": "round_2",
+   "start": "16:28",
+   "minutes": 7,
+   "type": "round",
+   "heading_prefix": "PX10 "
+  },
+  {
+   "scene_id": "anchor_3",
+   "start": "16:35",
+   "minutes": 3,
+   "type": "anchor",
+   "heading_prefix": "PX12 "
+  },
+  {
+   "scene_id": "round_3",
+   "start": "16:38",
+   "minutes": 8,
+   "type": "round",
+   "heading_prefix": "PX13 "
+  },
+  {
+   "scene_id": "anchor_4",
+   "start": "16:46",
+   "minutes": 6,
+   "type": "anchor",
+   "heading_prefix": "PX17 "
+  },
+  {
+   "scene_id": "tagging_in",
+   "start": "16:49",
+   "minutes": 3,
+   "type": "anchor",
+   "heading_prefix": "PX18 "
+  },
+  {
+   "scene_id": "pof_2",
+   "start": "16:52",
+   "minutes": 5,
+   "type": "board",
+   "heading_prefix": "PX19 "
+  },
+  {
+   "scene_id": "decision",
+   "start": "16:57",
+   "minutes": 5,
+   "type": "board",
+   "heading_prefix": "PX20 "
+  },
+  {
+   "scene_id": "deroling",
+   "start": "17:02",
+   "minutes": 3,
+   "type": "frame",
+   "heading_prefix": "De-roling"
+  }
+ ]
+}
