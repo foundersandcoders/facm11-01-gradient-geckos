@@ -57,7 +57,6 @@ def voice_hub() -> tuple[Hub, FakeRig, list]:
     hub, rig = Hub(SCRIPT), FakeRig()
     hub.reset("tagging_in")
     hub.attach_voice(rig)
-    hub.set_voice_auto(True)
     records: list = []
     hub.session.orch.bus.subscribe(records.append)
     return hub, rig, records
@@ -89,6 +88,12 @@ def test_pithos_also_speaks_after_a_quiet_spell_without_an_utterance_end(clock: 
     hub.tick()
 
     assert rig.said == [OBJECTIONS_ROW]
+
+
+def test_voice_mode_starts_with_pithos_speaking_its_own_lines(clock: Clock) -> None:
+    hub, _, _ = voice_hub()
+
+    assert hub.voice_state()["auto"] is True
 
 
 def test_each_line_is_spoken_once_and_only_when_auto_is_on(clock: Clock) -> None:

@@ -63,6 +63,11 @@ label { color: var(--muted); display: inline-flex; gap: 5px; align-items: center
 .next .l { padding: 5px 8px; border-radius: 6px; background: var(--chip); margin-bottom: 4px; }
 .next .l:first-child { border-left: 3px solid var(--accent); }
 .next .l small { color: var(--muted); }
+.next .l.machine { background: transparent; border: 1px dashed var(--accent); }
+.next .l.machine small { color: var(--accent); font-weight: 600; }
+.next .l.machine > div { color: var(--muted); }
+.next .l.machine.off { border-color: var(--warn); }
+.next .l.machine.off small { color: var(--warn); }
 
 #screen { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; position: relative; display: grid; place-items: center; color: #888; }
 #screen embed, #screen video, #screen iframe { width: 100%; height: 100%; border: 0; }

@@ -22,6 +22,10 @@ def test_stage_directions_are_not_spoken() -> None:
                                  "Sorry. My tokens are almost used up.")
 
 
+def test_removing_a_stage_direction_leaves_no_space_before_punctuation() -> None:
+    assert spoken_text(SCRIPT.rows[250].text).startswith("And so it goes on. Very well, Mephisto.")
+
+
 def test_slots_are_filled_in_order_and_alternatives_take_the_first_option() -> None:
     assert spoken_text(SCRIPT.rows[185].text) == ("Logged. Twelve follow the score. Seven deviate. "
                                                   "Deviations documented. Primary task updated: managing risk.")

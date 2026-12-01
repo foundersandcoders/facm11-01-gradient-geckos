@@ -40,6 +40,7 @@ class Hub:
     def attach_voice(self, rig) -> None:
         with self.lock:
             self.rig = rig
+            self.voice_auto = True
             self.publish(self.state())
 
     def reset(self, scene: str = "foyer", speed: float = 1.0, kind: str = "live") -> None:

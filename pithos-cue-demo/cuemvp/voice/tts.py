@@ -44,7 +44,8 @@ def spoken_text(text: str, slots: Mapping[str, Sequence[str]] = DEMO_SLOTS) -> s
     text = SLOT.sub(fill, text)
     text = STAGE_DIRECTION.sub(" ", text)
     text = re.sub(r"[*_]", "", text)
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text)
+    return re.sub(r" ([.,!?;:])", r"\1", text).strip()
 
 
 def to_float(pcm: bytes) -> np.ndarray:
