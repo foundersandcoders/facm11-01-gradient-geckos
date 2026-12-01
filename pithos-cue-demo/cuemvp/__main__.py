@@ -10,6 +10,7 @@ from .model import load_script
 from .paths import SESSIONS
 from .session import run_offline
 from .sim import NOISE, simulate
+from .voice import DEFAULT_VOICE as DEFAULT_TTS_VOICE
 
 
 def scene_rows(script, first: str | None, last: str | None) -> range:
@@ -39,6 +40,27 @@ def run(args, parser: argparse.ArgumentParser) -> None:
     print(f"Session written to {result.directory}")
 
 
+def voice_options(args, parser: argparse.ArgumentParser):
+    if not args.voice:
+        return None
+    from .voice.rig import VoiceOptions
+
+    if args.stt_file and not args.stt_file.is_file():
+        parser.error(f"audio file not found: {args.stt_file}")
+    return VoiceOptions(mic=args.mic, speaker=args.speaker, stt_file=args.stt_file, tts_voice=args.tts_voice)
+
+
+def prepare(args) -> None:
+    from .paths import VOICE_CACHE
+    from .voice.keys import deepgram_key
+    from .voice.speaker import prepare as render_all
+    from .voice.tts import Aura, Cache
+
+    print(f"Rendering Pithos's fixed lines with {args.tts_voice} into {VOICE_CACHE}")
+    counts = render_all(load_script(), Aura(deepgram_key(), args.tts_voice), Cache(VOICE_CACHE, args.tts_voice))
+    print(f"{counts['rendered']} rendered, {counts['cached']} already cached, {counts['live']} rendered live in the show")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="cuemvp")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -56,16 +78,31 @@ def main() -> None:
     web.add_argument("--port", type=int, default=8765)
     web.add_argument("--no-open", action="store_true")
     web.add_argument("--sessions", type=Path, default=SESSIONS, help="folder for session telemetry")
+    web.add_argument("--voice", action="store_true",
+                     help="server-side voice: Deepgram speech to text and Aura-2 speech out")
+    web.add_argument("--mic", help="part of the input device name, for example 'Microphone Array'")
+    web.add_argument("--speaker", help="part of the output device name, for example 'Speakers'")
+    web.add_argument("--stt-file", type=Path, help="stream a 16-bit WAV file instead of the microphone")
+    web.add_argument("--tts-voice", default=DEFAULT_TTS_VOICE, help="Aura-2 voice model")
+    prep = sub.add_parser("prepare", help="render Pithos's fixed lines with Aura-2 into the voice cache")
+    prep.add_argument("--tts-voice", default=DEFAULT_TTS_VOICE)
+    sub.add_parser("devices", help="list audio devices")
     args = parser.parse_args()
 
     if args.cmd == "build":
         build_script.main()
     elif args.cmd == "run":
         run(args, parser)
+    elif args.cmd == "prepare":
+        prepare(args)
+    elif args.cmd == "devices":
+        from .voice.devices import describe
+
+        print(describe())
     else:
         from .server import serve
 
-        serve(args.port, not args.no_open, args.sessions)
+        serve(args.port, not args.no_open, args.sessions, voice_options(args, parser))
 
 
 if __name__ == "__main__":

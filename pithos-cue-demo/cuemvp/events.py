@@ -11,6 +11,9 @@ class Utterance:
     text: str
     event_id: str
     final: bool = True
+    source: str = "mic"
+    lag_ms: int | None = None
+    confidence: float | None = None
 
 
 @dataclass(frozen=True)
@@ -28,6 +31,8 @@ class PithosSpeech:
     speaking: bool
     row_idx: int | None = None
     text: str = ""
+    tts_ms: int | None = None
+    cache_hit: bool | None = None
 
 
 def fmt_t(t: float) -> str:

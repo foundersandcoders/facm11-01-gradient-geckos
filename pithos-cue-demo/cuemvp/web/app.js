@@ -37,7 +37,9 @@ function stopAudio() {
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!SR) { $('micBtn').disabled = true; $('micStatus').textContent = 'No speech recognition in this browser. Use Chrome or Edge, or type below.'; }
+const voiceOn = () => !!(state && state.voice);
 $('micBtn').onclick = () => {
+  if (voiceOn()) { post('/api/listen', {on: !state.voice.listening}); return; }
   if (micOn) { micOn = false; rec && rec.stop(); $('micBtn').textContent = '🎙 Start microphone'; $('micBtn').classList.remove('on'); $('micStatus').textContent = ''; return; }
   rec = new SR(); rec.continuous = true; rec.interimResults = true; rec.lang = 'en-GB';
   rec.onresult = e => {
@@ -72,7 +74,7 @@ $('markBtn').onclick = sendMarker;
 $('marker').addEventListener('keydown', e => { if (e.key === 'Enter') sendMarker(); });
 $('scene').onchange = () => post('/api/reset', {scene: $('scene').value, speed: 1});
 $('showDirs').onchange = () => document.body.classList.toggle('dirs', $('showDirs').checked);
-$('ttsLive').onchange = () => { if (state) renderState(state); };
+$('ttsLive').onchange = () => { if (voiceOn()) post('/api/voice', {auto: $('ttsLive').checked}); else if (state) renderState(state); };
 
 function resetUi() {
   $('heard').innerHTML = ''; $('log').innerHTML = ''; interimLine = null;
@@ -132,22 +134,43 @@ function renderState(s) {
     nx.appendChild(d);
   }
   if (!nx.children.length) nx.innerHTML = '<span class="hint">end of script</span>';
+  renderVoice(s.voice);
   const up = s.upcoming[0];
-  if (!replaying && s.mode === 'idle' && $('ttsLive').checked && up && up.speaker === 'Pithos' && !spokenByPithos.has(up.idx) && !speaking) {
+  if (!s.voice && !replaying && s.mode === 'idle' && $('ttsLive').checked && up && up.speaker === 'Pithos' && !spokenByPithos.has(up.idx) && !speaking) {
     spokenByPithos.add(up.idx);
     speakRow(up.idx, up.text);
   }
 }
+const STT_DOT = {live: 'ok', connecting: 'warn', reconnecting: 'warn', error: 'bad'};
+const TTS_DOT = {speaking: 'speaking', rendering: 'warn', error: 'bad'};
+function renderVoice(v) {
+  $('sttChip').hidden = $('ttsChip').hidden = !v;
+  if (!v) return;
+  $('cStt').textContent = v.stt.state;
+  $('sttDot').className = 'dot ' + (STT_DOT[v.stt.state] || '');
+  $('cLag').textContent = v.stt.state === 'live' && v.stt.lag_ms != null ? v.stt.lag_ms + ' ms' : '';
+  $('sttChip').title = ['input: ' + v.input, v.stt.detail].filter(Boolean).join('\n');
+  $('cTts').textContent = v.tts.state;
+  $('ttsDot').className = 'dot ' + (TTS_DOT[v.tts.state] || '');
+  $('cTtsMs').textContent = v.tts.state === 'speaking' && v.tts.tts_ms != null ? v.tts.tts_ms + ' ms ' + (v.tts.cache_hit ? 'cached' : 'live') : '';
+  $('ttsChip').title = ['output: ' + v.output, 'voice: ' + v.tts_voice, v.tts.detail].filter(Boolean).join('\n');
+  $('micBtn').disabled = false;
+  $('micBtn').textContent = v.listening ? '■ Stop Deepgram' : '🎙 Start Deepgram';
+  $('micBtn').classList.toggle('on', v.listening);
+  $('micStatus').textContent = (v.listening ? 'listening on ' : 'input: ') + v.input + (v.stt.detail ? ' (' + v.stt.detail + ')' : '');
+  $('ttsLive').checked = v.auto;
+  $('ttsLiveText').textContent = 'Pithos speaks its own lines with Aura-2 (' + v.tts_voice + ') on ' + v.output;
+}
 function addHeard(m) {
   const box = $('heard');
-  if (!m.final && m.source === 'mic') {
+  if (!m.final && (m.source === 'mic' || m.source === 'deepgram')) {
     if (!interimLine) { interimLine = document.createElement('div'); interimLine.className = 'h interim'; box.appendChild(interimLine); }
     interimLine.textContent = '… ' + m.text; box.scrollTop = box.scrollHeight; return;
   }
   if (interimLine) { interimLine.remove(); interimLine = null; }
   const d = document.createElement('div'); d.className = 'h' + (m.source === 'pithos' ? ' pithos' : '') + (m.gated ? ' gated' : '');
   d.innerHTML = '<span class="src"></span><span></span>';
-  d.firstChild.textContent = m.clock + ' ' + m.source + (m.gated ? ' (ignored: Pithos speaking)' : ''); d.lastChild.textContent = m.text;
+  d.firstChild.textContent = m.clock + ' ' + m.source + (m.lag_ms != null ? ' ' + m.lag_ms + ' ms' : '') + (m.interrupted ? ' (interrupted)' : '') + (m.gated ? ' (ignored: Pithos speaking)' : ''); d.lastChild.textContent = m.text;
   box.appendChild(d); box.scrollTop = box.scrollHeight;
 }
 function addNote(t) { const d = document.createElement('div'); d.className = 'h note'; d.textContent = '~ ' + t; $('heard').appendChild(d); $('heard').scrollTop = $('heard').scrollHeight; }

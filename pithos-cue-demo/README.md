@@ -1,8 +1,9 @@
 # Pithos cue demo
 
-A small demo of what Pithos can do with the script using plain, deterministic code. There is no LLM
-and no external service. It reads `../assets/` and writes telemetry to `sessions/` only. Python
-3.10+, standard library only. The tests need `pytest`.
+A small demo of what Pithos can do with the script using plain, deterministic code. There is no LLM.
+It reads `../assets/` and writes telemetry to `sessions/` only. Python 3.10+. The core uses the
+standard library only. The tests need `pytest`. The optional voice mode (see "Voice demo") uses
+Deepgram and the packages in `requirements-voice.txt`.
 
 It follows the script from a transcript, moves a cursor through it, and fires the sound and slide
 cues when the matching line is heard. Cues are printed and shown in the browser; nothing controls
@@ -56,6 +57,68 @@ python3 -m pytest                           # run the tests
 
 Chrome sends microphone audio to Google for transcription, so use rehearsal material only.
 
+## Voice demo
+
+The server listens and speaks.
+The laptop microphone goes to Deepgram nova-3 speech to text.
+Pithos's lines come out of the laptop speaker in an Aura-2 voice.
+
+```mermaid
+flowchart LR
+    MIC[Laptop mic] --> DG[Deepgram nova-3] -- "text, lag" --> HUB[Hub] --> ENG[Cue engine]
+    HUB -- "next row is Pithos and the room is quiet" --> V[Pithos voice]
+    V -- cached line --> OUT[One 48 kHz output stream] --> SPK[Laptop speaker]
+    V -- templated line --> AURA[Aura-2 stream] --> OUT
+    OUT -- "real start and end" --> ENG
+    MUTE[Mute / End show] --> OUT
+```
+
+Set up once, from `pithos-cue-demo/`:
+
+```sh
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-voice.txt   # .venv/bin/python on macOS and Linux
+```
+
+Put `DEEPGRAM_API_KEY=...` in `.env` in the repo root. The file is gitignored. The key stays on the server.
+
+```sh
+.venv/Scripts/python -m cuemvp devices                          # list WASAPI devices
+.venv/Scripts/python -m cuemvp prepare                          # render the 18 fixed Pithos lines into voice-cache/
+.venv/Scripts/python -m cuemvp web --voice --mic "Microphone Array"
+.venv/Scripts/python -m cuemvp web --voice --stt-file rehearsal.wav   # stream a 16-bit WAV instead of the mic
+```
+
+In the browser:
+
+1. Pick the start scene.
+2. Tick "Pithos speaks its own lines".
+3. Click "Start Deepgram" and read the "Say this next" lines.
+
+The header shows two chips.
+"Speech to text" shows the connection state and the delay of the last final result.
+"Pithos voice" shows when Pithos speaks and how fast the line started.
+
+How it behaves:
+
+- Pithos speaks a line when the cursor reaches the row before it, and the room is quiet.
+  Quiet means a Deepgram `UtteranceEnd` (1 s without words) or 1.5 s without any text.
+- The 18 fixed lines play from `voice-cache/`. They start in under 10 ms.
+- The 5 templated lines (rows 69, 128, 185, 225 and 277) stream live from Aura-2. They start in about 150 to 350 ms.
+  Their slots use demo values: Name "Pithos", role "practitioner", numbers "Twelve, Seven, Three, Two".
+  An "(Or:)" line plays the first option.
+- The speaking gate opens and closes with the real audio.
+  Speech heard while Pithos speaks is shown as ignored.
+- Mute and End show stop the audio on the next 10 ms block.
+- If Deepgram drops, the listener buffers up to 20 s of audio and reconnects.
+  The director sees a note.
+- Cue sounds and slides still play in the browser.
+- `asr.segment` records `source` and `stt_lag_ms`.
+  `pithos.utterance` records `tts_ms` and `cache_hit`.
+
+The unit tests use fakes for Deepgram, the websocket and the audio devices.
+`tests/conftest.py` fails any test that opens a connection outside localhost.
+
 ## Layout
 
 ```
@@ -71,9 +134,10 @@ cuemvp/
   session.py        clock, one live run and offline runs
   feed.py           JSONL feed of speech, director commands and Pithos speech
   sim.py            noisy transcript generator
-tests/              pytest suite; fixtures/ replays PX12, PX17 and PX18
   server/           HTTP and event stream for the browser
   web/              index.html, style.css, app.js
+  voice/            Deepgram listener, Aura-2 client and cache, mixer, Pithos voice, devices
+tests/              pytest suite; fixtures/ replays PX12, PX17 and PX18
 ```
 
 ## Known limits

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import queue
 import threading
+import time
 from pathlib import Path
 
 from ..events import fmt_t
@@ -10,6 +11,9 @@ from ..model import Script
 from ..session import Session
 from .media import cue_info, index_media
 from .player import Player
+
+ROOM_QUIET_S = 1.5
+LISTENING = ("connecting", "live", "reconnecting")
 
 
 class Hub:
@@ -24,12 +28,27 @@ class Hub:
         self.generation = 0
         self.player = Player(self)
         self.session: Session | None = None
+        self.rig = None
+        self.voice_auto = False
+        self.spoken: set[int] = set()
+        self.last_words_at = float("-inf")
+        self.utterance_end_at = float("-inf")
+        self.stt = {"state": "off", "detail": "", "lag_ms": None}
+        self.tts = {"state": "idle", "detail": "", "tts_ms": None, "cache_hit": None}
         self.reset()
+
+    def attach_voice(self, rig) -> None:
+        with self.lock:
+            self.rig = rig
+            self.publish(self.state())
 
     def reset(self, scene: str = "foyer", speed: float = 1.0, kind: str = "live") -> None:
         with self.lock:
             self.generation += 1
             self.mode = "idle"
+            self.spoken = set()
+            if self.rig is not None:
+                self.rig.stop()
             if self.session is not None:
                 self.session.close()
             self.session = Session(self.script, scene, speed, self.sessions_root, kind)
@@ -72,7 +91,14 @@ class Hub:
                 "clock": fmt_t(now), "fired": sorted(tw.fired), "dropped": sorted(tw.dropped),
                 "scene": s.scene, "upcoming": s.upcoming(), "mode": self.mode,
                 "paused": s.orch.paused, "stopped": s.orch.stopped, "speaking": s.speaking(),
-                "next_cue": s.orch.next_pending()}
+                "next_cue": s.orch.next_pending(), "voice": self.voice_state()}
+
+    def voice_state(self) -> dict | None:
+        if self.rig is None:
+            return None
+        return {"input": self.rig.input_label, "output": self.rig.output_label, "tts_voice": self.rig.voice_name,
+                "listening": self.stt["state"] in LISTENING, "auto": self.voice_auto,
+                "stt": dict(self.stt), "tts": dict(self.tts)}
 
     def publish_entries(self, entries: list[Entry]) -> None:
         for e in entries:
@@ -83,29 +109,115 @@ class Hub:
     def tick(self) -> None:
         with self.lock:
             self.publish_entries(self.session.tick())
+            self.maybe_speak()
 
-    def say(self, text: str, final: bool = True, source: str = "mic") -> None:
+    def maybe_speak(self) -> None:
+        s = self.session
+        if (self.rig is None or not self.voice_auto or self.mode != "idle" or s.orch.paused or s.orch.stopped
+                or self.rig.busy or s.speaking() or not self.room_quiet()):
+            return
+        upcoming = s.upcoming(1)
+        if not upcoming or upcoming[0]["speaker"] != "Pithos" or upcoming[0]["idx"] in self.spoken:
+            return
+        row = upcoming[0]
+        self.spoken.add(row["idx"])
+        self.speak_row(row["idx"], row["text"])
+
+    def room_quiet(self) -> bool:
+        return self.utterance_end_at > self.last_words_at or time.monotonic() - self.last_words_at > ROOM_QUIET_S
+
+    def utterance_ended(self) -> None:
+        with self.lock:
+            self.utterance_end_at = time.monotonic()
+
+    def speak_row(self, idx: int, text: str) -> None:
+        if self.rig is None:
+            self.publish({"type": "pithos_speak", "idx": idx, "text": text})
+            return
+        self.tts.update(state="rendering", detail=f"row {idx}", tts_ms=None, cache_hit=None)
+        if not self.rig.say(idx, text):
+            self.tts.update(state="idle", detail=f"row {idx} not spoken: nothing to say or already speaking")
+            self.player.pithos_done.set()
+        self.publish(self.state())
+
+    def set_voice_auto(self, on: bool) -> None:
+        with self.lock:
+            self.voice_auto = on
+            self.publish(self.state())
+
+    def listen(self, on: bool) -> None:
+        if self.rig is None:
+            return
+        self.rig.listen(on)
+        with self.lock:
+            self.publish(self.state())
+
+    def heard(self, heard) -> None:
+        if heard.final:
+            with self.lock:
+                self.stt["lag_ms"] = heard.lag_ms
+        self.say(heard.text, heard.final, "deepgram", heard.lag_ms, heard.confidence)
+
+    def stt_status(self, state: str, detail: str) -> None:
+        with self.lock:
+            if self.stt["state"] == "live" and state == "reconnecting":
+                self.publish({"type": "note", "text": f"speech to text lost: {detail}"})
+            self.stt.update(state=state, detail=detail)
+            self.publish(self.state())
+
+    def pithos_started(self, line) -> None:
+        with self.lock:
+            self.tts.update(state="speaking", detail=f"row {line.row_idx}", tts_ms=line.tts_ms, cache_hit=line.cache_hit)
+        self.pithos(True, line.row_idx, line.text, line.tts_ms, line.cache_hit)
+
+    def pithos_ended(self, line, interrupted: bool) -> None:
+        with self.lock:
+            self.tts.update(state="idle", detail="interrupted" if interrupted else "")
+        if interrupted:
+            with self.lock:
+                self.publish({"type": "heard", "text": line.text, "final": True, "source": "pithos",
+                              "clock": fmt_t(self.session.clock.now()), "gated": False, "interrupted": True})
+                self.publish(self.state())
+            self.player.pithos_done.set()
+            return
+        self.pithos(False, line.row_idx, line.text)
+
+    def voice_error(self, line, reason: str) -> None:
+        with self.lock:
+            self.tts.update(state="error", detail=f"row {line.row_idx}: {reason}")
+            self.publish({"type": "note", "text": f"Pithos could not speak row {line.row_idx}: {reason}"})
+            self.publish(self.state())
+        self.player.pithos_done.set()
+
+    def say(self, text: str, final: bool = True, source: str = "mic", lag_ms: int | None = None,
+            confidence: float | None = None) -> None:
         text = text.strip()
         if not text:
             return
         with self.lock:
-            self.publish({"type": "heard", "text": text, "final": final, "source": source,
-                          "clock": fmt_t(self.session.clock.now()), "gated": self.session.speaking()})
-            self.publish_entries(self.session.say(text, final))
+            gated = self.session.speaking()
+            if not gated:
+                self.last_words_at = time.monotonic()
+            self.publish({"type": "heard", "text": text, "final": final, "source": source, "lag_ms": lag_ms,
+                          "clock": fmt_t(self.session.clock.now()), "gated": gated})
+            self.publish_entries(self.session.say(text, final, source, lag_ms, confidence))
             if final and self.session.note:
                 self.publish({"type": "note", "text": self.session.note})
 
     def director(self, action: str, cue_id: str | None = None, marker: str | None = None) -> None:
         with self.lock:
             cue = cue_id.strip().upper() if cue_id and cue_id.strip() else None
+            if action in ("mute", "stop") and self.rig is not None:
+                self.rig.stop()
             self.publish_entries(self.session.director(action, cue, marker))
 
-    def pithos(self, speaking: bool, row_idx: int | None, text: str) -> None:
+    def pithos(self, speaking: bool, row_idx: int | None, text: str, tts_ms: int | None = None,
+               cache_hit: bool | None = None) -> None:
         with self.lock:
             if not speaking:
                 self.publish({"type": "heard", "text": text, "final": True, "source": "pithos",
                               "clock": fmt_t(self.session.clock.now()), "gated": False})
-            self.publish_entries(self.session.pithos(speaking, row_idx, text))
+            self.publish_entries(self.session.pithos(speaking, row_idx, text, tts_ms, cache_hit))
             self.publish(self.state())
         if not speaking:
             self.player.pithos_done.set()
