@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .bus import EventBus
 from .cue_agent import CueAgent
-from .events import DirectorEvent, PithosSpeech, Utterance
+from .events import DirectorEvent, PithosSpeech, Utterance, fmt_t
 from .log import Entry
 from .model import Script
 from .observer_export import write_observer_transcript
@@ -90,6 +90,10 @@ class Session:
     def close(self) -> None:
         if self.writer is not None and not self.writer.discard_if_empty():
             write_observer_transcript(self.writer.directory, self.script)
+
+    def stamp(self, t: float | None = None) -> str:
+        """Clock text for t (default: now), counting from 00:00:00 at the session start."""
+        return fmt_t(self.clock.now() if t is None else t, self.clock.t0)
 
     def speaking(self) -> bool:
         return self.orch.speaking(self.clock.now())

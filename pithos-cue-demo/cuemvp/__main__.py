@@ -39,7 +39,7 @@ def run(args, parser: argparse.ArgumentParser) -> None:
     result = run_offline(script, events, rows.start, args.sessions)
     for entry in result.log:
         if entry.kind != "CURSOR":
-            print(format_entry(entry))
+            print(format_entry(entry, script.rows[rows.start].planned_t))
     print(f"Session written to {result.directory}")
 
 

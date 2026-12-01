@@ -16,8 +16,8 @@ class Entry:
     detail: str = ""
 
 
-def format_entry(e: Entry) -> str:
-    stamp = fmt_t(e.t)
+def format_entry(e: Entry, origin: float = 0.0) -> str:
+    stamp = fmt_t(e.t, origin)
     score = f" {e.score:.2f}" if e.score is not None else ""
     if e.kind == "CURSOR":
         return f"{stamp}  {'·':6} {e.detail}  [{e.via}{score}]"

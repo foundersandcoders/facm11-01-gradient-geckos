@@ -124,3 +124,33 @@ def test_an_empty_live_session_leaves_nothing_behind(tmp_path: Path) -> None:
 
     assert list(tmp_path.iterdir()) == []
     assert latest_session(tmp_path) is None
+
+
+def test_a_session_started_at_px12_shows_zero_on_the_director_clock(tmp_path: Path) -> None:
+    session = Session(SCRIPT, "anchor_3", sessions_root=tmp_path)
+    try:
+        assert session.clock.t0 == 2700.0  # anchor_3 sits 45 minutes into the full show
+        assert session.stamp(session.clock.t0) == "00:00:00"
+        assert session.stamp(session.clock.t0 + 3725) == "01:02:05"
+        assert session.stamp().startswith("00:00:0")
+    finally:
+        session.close()
+
+
+def test_the_director_clock_and_the_observer_window_agree_to_the_second() -> None:
+    from cuemvp.bus import EventBus
+    from cuemvp.events import fmt_t
+    from cuemvp.log import Entry, format_entry
+
+    sys.path.insert(0, str(ROOT))
+    try:
+        from pithos.observer_window import format_time
+    finally:
+        sys.path.remove(str(ROOT))
+
+    bus = EventBus("test", ORIGIN, STARTED)
+    for elapsed in (0.0, 0.4996, 0.9996, 12.5, 59.9994, 3599.9996, 3725.25):
+        t = ORIGIN + elapsed
+        exported = observer_lines([record(bus.session_ms(t), "marker.manual", marker="m")])[0]["t"]
+        assert fmt_t(t, ORIGIN) == format_time(exported), elapsed
+    assert format_entry(Entry(ORIGIN + 65, "MARKER", detail="laugh"), ORIGIN).startswith("00:01:05")

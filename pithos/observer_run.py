@@ -3,8 +3,9 @@
 This replaces the fake observer in tests/test_observer.py with a call to
 Claude. Each run costs money, so run it by hand, not as part of pytest.
 
-It needs an API key in the ANTHROPIC_API_KEY environment variable. The key is
-never written in the code or the repo. Run it from the project folder:
+It needs an API key, ANTHROPIC_API_KEY, either in the environment or in the
+.env file in the project folder (copy .env.demo to .env and fill it in). The
+key is never written in the code or committed. Run it from the project folder:
 
     python3.13 -m pithos.observer_run A \\
         shows/insert_human_here/observer_tests/round1_case_notes.jsonl \\
@@ -30,11 +31,34 @@ from pithos.observer_check import codes_for, run_check
 from pithos.observer_prompt import CODEBOOK_PATH, build_prompt, load_codebook
 from pithos.observer_window import build_window
 
+ENV_FILE = Path(__file__).parents[1] / ".env"  # the project folder's .env
+KEY_NAME = "ANTHROPIC_API_KEY"
+
 MODEL = "claude-opus-5-5"
 # Effort sets how long the model thinks before answering: low, medium, high,
 # xhigh or max. More effort can be more careful, but is slower and costs more.
 # This is the main setting to try once the test passes reliably.
 EFFORT = "medium"
+
+
+def read_env_file(path: Path) -> dict[str, str]:
+    """Read NAME=value lines from a .env file. Missing file: no values.
+
+    The cue demo reads DEEPGRAM_API_KEY from the same file the same way.
+    """
+    if not path.is_file():
+        return {}
+    values = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        name, sep, value = line.partition("=")  # "A=b" -> ("A", "=", "b")
+        if sep and not name.strip().startswith("#"):  # skip comments and lines without "="
+            values[name.strip()] = value.strip().strip("\"'")
+    return values
+
+
+def load_key(env_file: Path = ENV_FILE) -> str:
+    """Find the API key: the environment wins, then the .env file. "" if neither has it."""
+    return os.environ.get(KEY_NAME) or read_env_file(env_file).get(KEY_NAME, "")
 
 
 def answer_schema(codes: set[str]) -> dict:
@@ -64,9 +88,9 @@ def answer_schema(codes: set[str]) -> dict:
     }
 
 
-def ask_observer(prompt: str, window: str, codes: set[str]) -> tuple[str, object]:
+def ask_observer(prompt: str, window: str, codes: set[str], api_key: str) -> tuple[str, object]:
     """Send the prompt and the transcript to Claude. Return its answer and usage."""
-    client = anthropic.Anthropic()  # finds the key in ANTHROPIC_API_KEY by itself
+    client = anthropic.Anthropic(api_key=api_key)
 
     response = client.beta.messages.create(
         model=MODEL,
@@ -96,8 +120,10 @@ def ask_observer(prompt: str, window: str, codes: set[str]) -> tuple[str, object
 if __name__ == "__main__":
     if len(sys.argv) not in (3, 4):
         sys.exit("usage: python3.13 -m pithos.observer_run <A-D> <transcript.jsonl> [answer_key.yaml]")
-    if not os.environ.get("ANTHROPIC_API_KEY"):  # os.environ holds the environment variables
-        sys.exit("No API key found. Set it first:  export ANTHROPIC_API_KEY=...")
+    api_key = load_key()
+    if not api_key:
+        sys.exit(f"No API key found. Copy .env.demo to .env and set {KEY_NAME} in {ENV_FILE}, "
+                 f"or export {KEY_NAME}=...")
     dynamic_id = sys.argv[1].upper()
     transcript = Path(sys.argv[2])
     answer_key = Path(sys.argv[3]) if len(sys.argv) == 4 else None  # None: no check
@@ -107,9 +133,9 @@ if __name__ == "__main__":
     codes = codes_for(observer, codebook)
 
     try:
-        answer, usage = ask_observer(build_prompt(dynamic_id), build_window(transcript), codes)
+        answer, usage = ask_observer(build_prompt(dynamic_id), build_window(transcript), codes, api_key)
     except anthropic.AuthenticationError:
-        sys.exit("The API key was not accepted. Check the value of ANTHROPIC_API_KEY.")
+        sys.exit(f"The API key was not accepted. Check the value of {KEY_NAME}.")
     except anthropic.APIConnectionError:
         sys.exit("Could not reach the API. Check your internet connection.")
     except anthropic.APIStatusError as error:

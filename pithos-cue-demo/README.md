@@ -53,13 +53,14 @@ The server listens and speaks, not the browser.
    In Git Bash on Windows, write the path with forward slashes: `.venv/Scripts/python`.
 
 2. Add your Deepgram key.
-   Create a file named `.env` in the repo root (the folder above `pithos-cue-demo/`) with this line:
+   In the repo root (the folder above `pithos-cue-demo/`), copy `.env.demo` to `.env`:
 
-   ```text
-   DEEPGRAM_API_KEY=your-key-here
+   ```sh
+   cp .env.demo .env        # Windows PowerShell: Copy-Item .env.demo .env
    ```
 
-   The file is gitignored.
+   Then fill in `DEEPGRAM_API_KEY=` in `.env`. Add `ANTHROPIC_API_KEY=` too if you will run the observers.
+   `.env` is gitignored; `.env.demo` is the template and must never hold real keys.
    The key stays on the server and is never sent to the browser.
 
 3. Render Pithos's fixed lines into the voice cache. You do this once, and again after a script change.
@@ -119,8 +120,8 @@ python -m cuemvp observer-transcript       # rewrite the latest session's observ
 
 Every session that recorded something also gets `sessions/<session_id>/observer_transcript.jsonl`
 when it ends: the transcript in the form the observer agents in `../pithos/` read.
-To run one observer on it, go to the repo root and use the `pithos` environment,
-which needs `ANTHROPIC_API_KEY`:
+To run one observer on it, go to the repo root and use the `pithos` environment.
+It reads `ANTHROPIC_API_KEY` from the environment or from `.env` in the repo root (see step 2 above):
 
 ```sh
 python -m pithos.observer_window pithos-cue-demo/sessions/<session_id>/observer_transcript.jsonl  # what the observer sees
@@ -128,6 +129,10 @@ python -m pithos.observer_run A pithos-cue-demo/sessions/<session_id>/observer_t
 ```
 
 `observer_run` costs money on every call. Without an answer key it prints the flags and skips the PASS/FAIL check.
+
+The director clock, the log and the observer transcript all count from 00:00:00 at the moment the session
+starts, so a line's time on an observer card is the time the director saw. A session started at PX12 begins
+at 00:00:00, not at the scene's place in the full show.
 
 ### Run the tests
 
