@@ -7,7 +7,7 @@ const SOUND_CAP_S = {SX8: 10};
 let speaking = false, lastInterim = 0, interimLine = null;
 
 const synth = window.speechSynthesis;
-const clean = t => t.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim();
+const clean = t => t.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/[*_]/g, '').replace(/\s+/g, ' ').replace(/ ([.,!?;:])/g, '$1').trim();
 function pickVoice() {
   const vs = synth ? synth.getVoices().filter(v => /^en/i.test(v.lang)) : [];
   return vs.find(v => /UK English Female|Google UK|Daniel|Serena|Samantha/i.test(v.name)) || vs[0] || null;
@@ -126,10 +126,13 @@ function renderState(s) {
   if (cur) box.scrollTo({top: cur.offsetTop - box.clientHeight / 3, behavior: replaying ? 'auto' : 'smooth'});
   if (s.scene && $('scene').value !== s.scene && document.activeElement !== $('scene')) $('scene').value = s.scene;
   const nx = $('next'); nx.innerHTML = '';
+  const machineSpeaks = s.voice ? s.voice.auto : $('ttsLive').checked;
   for (const u of s.upcoming) {
-    const d = document.createElement('div'); d.className = 'l';
+    const pithos = u.speaker === 'Pithos';
+    const d = document.createElement('div'); d.className = 'l' + (pithos ? ' machine' + (machineSpeaks ? '' : ' off') : '');
     const t = clean(u.text); d.innerHTML = '<small></small><div></div>';
-    d.querySelector('small').textContent = (u.speaker || '') + (u.cues.length ? '  →  fires ' + u.cues.join(', ') : '');
+    const who = pithos ? (machineSpeaks ? '🔊 Pithos speaks this. Do not read it.' : '⚠ Pithos voice is off. Tick "Pithos speaks its own lines", or read this for Pithos.') : (u.speaker || '');
+    d.querySelector('small').textContent = who + (u.cues.length ? '  →  fires ' + u.cues.join(', ') : '');
     d.lastChild.textContent = t.length > 220 ? t.slice(0, 220) + '…' : t;
     nx.appendChild(d);
   }
