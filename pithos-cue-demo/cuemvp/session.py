@@ -106,16 +106,19 @@ class Session:
         self.orch.advance(event.t)
         return self.drain()
 
-    def say(self, text: str, final: bool = True) -> list[Entry]:
+    def say(self, text: str, final: bool = True, source: str = "mic", lag_ms: int | None = None,
+            confidence: float | None = None) -> list[Entry]:
         self.count += 1
-        return self.push(Utterance(round(self.clock.now(), 2), text, f"live{self.count}", final))
+        return self.push(Utterance(round(self.clock.now(), 2), text, f"live{self.count}", final,
+                                   source, lag_ms, confidence))
 
     def director(self, action: str = "fire", cue_id: str | None = None, marker: str | None = None,
                  reason: str | None = None) -> list[Entry]:
         return self.push(DirectorEvent(self.clock.now(), cue_id, action, marker, reason))
 
-    def pithos(self, speaking: bool, row_idx: int | None = None, text: str = "") -> list[Entry]:
-        return self.push(PithosSpeech(self.clock.now(), speaking, row_idx, text))
+    def pithos(self, speaking: bool, row_idx: int | None = None, text: str = "", tts_ms: int | None = None,
+               cache_hit: bool | None = None) -> list[Entry]:
+        return self.push(PithosSpeech(self.clock.now(), speaking, row_idx, text, tts_ms, cache_hit))
 
     def upcoming(self, n: int = 4) -> list[dict]:
         out = []

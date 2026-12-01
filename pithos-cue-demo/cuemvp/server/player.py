@@ -49,7 +49,7 @@ class Player:
         row = hub.script.rows[idx]
         self.pithos_done.clear()
         with hub.lock:
-            hub.publish({"type": "pithos_speak", "idx": idx, "text": row.text})
+            hub.speak_row(idx, row.text)
         started = time.monotonic()
         while (hub.generation == generation and not self.pithos_done.wait(0.1)
                and time.monotonic() - started < PITHOS_TIMEOUT_S):

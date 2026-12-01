@@ -86,10 +86,12 @@ class Orchestrator:
             "zone_id": "room",
             "start_ms": None,
             "end_ms": None,
-            "confidence": None,
+            "confidence": utt.confidence,
             "language": "en",
             "is_final": utt.final,
             "during_pithos": during,
+            "source": utt.source,
+            "stt_lag_ms": utt.lag_ms,
         })
         if during or self.paused or self.stopped:
             return
@@ -122,7 +124,8 @@ class Orchestrator:
             "text": spoken,
             "trigger_event_id": None,
             "generation_ms": None,
-            "tts_ms": None,
+            "tts_ms": started.tts_ms,
+            "cache_hit": started.cache_hit,
             "duration_ms": round((t - started.t) * 1000),
             "interrupted": interrupted,
         })

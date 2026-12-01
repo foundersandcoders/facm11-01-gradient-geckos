@@ -14,6 +14,8 @@
   <span class="chip">cursor <b id="cCursor">-</b></span>
   <span class="chip">cues <b id="cFired">0</b> fired</span>
   <span class="chip">mode <b id="cMode">idle</b></span>
+  <span class="chip voice" id="sttChip" hidden><i class="dot" id="sttDot"></i>speech to text <b id="cStt">off</b><span id="cLag"></span></span>
+  <span class="chip voice" id="ttsChip" hidden><i class="dot" id="ttsDot"></i>Pithos voice <b id="cTts">idle</b><span id="cTtsMs"></span></span>
 </header>
 
 <main>
@@ -37,7 +39,7 @@
         <button class="b" id="sendBtn">Send</button>
       </div>
       <div class="ctl">
-        <label><input type="checkbox" id="ttsLive"> Pithos speaks its own lines aloud (text-to-speech)</label>
+        <label><input type="checkbox" id="ttsLive"> <span id="ttsLiveText">Pithos speaks its own lines aloud (text-to-speech)</span></label>
         <label><input type="checkbox" id="sounds" checked> play cue sounds</label>
       </div>
       <h2 style="margin-top:12px">Simulated show</h2>

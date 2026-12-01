@@ -125,6 +125,10 @@ def make_handler(hub: Hub):
             elif path == "/api/play":
                 hub.play(body.get("noise", "low"), int(body.get("seed", 0)), float(body.get("speed", 10)),
                          scene, bool(body.get("tts", False)))
+            elif path == "/api/listen":
+                hub.listen(bool(body.get("on")))
+            elif path == "/api/voice":
+                hub.set_voice_auto(bool(body.get("auto")))
             elif path == "/api/pithos":
                 row = body.get("row")
                 hub.pithos(bool(body.get("speaking")), row if isinstance(row, int) else None, str(body.get("text", "")))
@@ -135,8 +139,14 @@ def make_handler(hub: Hub):
     return Handler
 
 
-def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | None = None) -> None:
+def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | None = None, voice=None) -> None:
     hub = Hub(load_script(), sessions_root)
+    if voice is not None:
+        from ..voice.rig import VoiceRig
+
+        rig = VoiceRig(voice, hub.script, hub)
+        hub.attach_voice(rig)
+        print(f"Voice: listening on {rig.input_label}, speaking on {rig.output_label} with {rig.voice_name}")
 
     def ticker() -> None:
         while True:
@@ -154,5 +164,7 @@ def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | Non
     except KeyboardInterrupt:
         pass
     finally:
+        if hub.rig is not None:
+            hub.rig.close()
         with hub.lock:
             hub.session.close()
