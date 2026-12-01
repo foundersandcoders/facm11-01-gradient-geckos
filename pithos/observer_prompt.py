@@ -14,7 +14,9 @@ from pathlib import Path  # handles file paths
 
 import yaml  # reads YAML files
 
-SHOW_FOLDER = Path("shows/insert_human_here")
+# __file__ is this script's own path; parents[1] is the folder two levels up,
+# the project folder. This way the script works from any folder, and in tests.
+SHOW_FOLDER = Path(__file__).parents[1] / "shows" / "insert_human_here"
 CODEBOOK_PATH = SHOW_FOLDER / "codebook.yaml"  # "/" joins two parts of a path
 TEMPLATE_PATH = SHOW_FOLDER / "observer_prompt.md"
 
