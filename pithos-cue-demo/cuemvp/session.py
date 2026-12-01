@@ -10,6 +10,7 @@ from .cue_agent import CueAgent
 from .events import DirectorEvent, PithosSpeech, Utterance
 from .log import Entry
 from .model import Script
+from .observer_export import write_observer_transcript
 from .orchestrator import Event, Orchestrator
 from .telemetry import SessionWriter, new_session_id
 
@@ -57,6 +58,8 @@ def run_offline(script: Script, events: list[Event], first_row: int, sessions_ro
     finally:
         if writer is not None:
             writer.close()
+    if writer is not None:
+        write_observer_transcript(writer.directory, script)
     return OfflineRun(log, dict(orch.twin.fired), frozenset(orch.twin.dropped),
                       writer.directory if writer else None)
 
@@ -85,8 +88,8 @@ class Session:
         return self.writer.directory if self.writer else None
 
     def close(self) -> None:
-        if self.writer is not None:
-            self.writer.discard_if_empty()
+        if self.writer is not None and not self.writer.discard_if_empty():
+            write_observer_transcript(self.writer.directory, self.script)
 
     def speaking(self) -> bool:
         return self.orch.speaking(self.clock.now())

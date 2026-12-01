@@ -11,6 +11,12 @@ never written in the code or the repo. Run it from the project folder:
         shows/insert_human_here/observer_tests/round1_case_notes.expected.yaml
 
 It prints the observer's answer, PASS or FAIL, and what the call cost in tokens.
+
+The answer key is optional. Leave it out to run an observer on a real show,
+for example the transcript the cue demo writes after each session:
+
+    python3.13 -m pithos.observer_run A \
+        pithos-cue-demo/sessions/<session>/observer_transcript.jsonl
 """
 
 import json
@@ -88,12 +94,13 @@ def ask_observer(prompt: str, window: str, codes: set[str]) -> tuple[str, object
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        sys.exit("usage: python3.13 -m pithos.observer_run <A-D> <transcript.jsonl> <answer_key.yaml>")
+    if len(sys.argv) not in (3, 4):
+        sys.exit("usage: python3.13 -m pithos.observer_run <A-D> <transcript.jsonl> [answer_key.yaml]")
     if not os.environ.get("ANTHROPIC_API_KEY"):  # os.environ holds the environment variables
         sys.exit("No API key found. Set it first:  export ANTHROPIC_API_KEY=...")
     dynamic_id = sys.argv[1].upper()
-    transcript, answer_key = Path(sys.argv[2]), Path(sys.argv[3])
+    transcript = Path(sys.argv[2])
+    answer_key = Path(sys.argv[3]) if len(sys.argv) == 4 else None  # None: no check
 
     codebook = load_codebook(CODEBOOK_PATH)
     observer = next(d["observer"] for d in codebook["dynamics"] if d["id"] == dynamic_id)
@@ -109,8 +116,9 @@ if __name__ == "__main__":
         sys.exit(f"The API returned an error ({error.status_code}): {error.message}")
 
     print(json.dumps(json.loads(answer), indent=2))  # the observer's flags, readable
-    problems = run_check(transcript, answer_key, answer, codebook)
-    print("\nFAIL" if problems else "\nPASS")
-    for problem in problems:
-        print(" -", problem)
+    if answer_key is not None:
+        problems = run_check(transcript, answer_key, answer, codebook)
+        print("\nFAIL" if problems else "\nPASS")
+        for problem in problems:
+            print(" -", problem)
     print(f"\ntokens: {usage.input_tokens} in, {usage.output_tokens} out  (model {MODEL}, effort {EFFORT})")

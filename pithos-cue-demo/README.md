@@ -112,7 +112,22 @@ python -m cuemvp run --pithos-speaks       # the system speaks Pithos's lines; i
 python -m cuemvp run --from anchor_3 --to tagging_in --feed tests/fixtures/pact_missed_time_is_up.jsonl
 python -m cuemvp build                     # rebuild data/script.json from assets/
 python -m cuemvp web --port 8800           # use another port if 8765 is busy
+python -m cuemvp observer-transcript       # rewrite the latest session's observer transcript
 ```
+
+### Run the observers on a session
+
+Every session that recorded something also gets `sessions/<session_id>/observer_transcript.jsonl`
+when it ends: the transcript in the form the observer agents in `../pithos/` read.
+To run one observer on it, go to the repo root and use the `pithos` environment,
+which needs `ANTHROPIC_API_KEY`:
+
+```sh
+python -m pithos.observer_window pithos-cue-demo/sessions/<session_id>/observer_transcript.jsonl  # what the observer sees
+python -m pithos.observer_run A pithos-cue-demo/sessions/<session_id>/observer_transcript.jsonl   # observer A, real model
+```
+
+`observer_run` costs money on every call. Without an answer key it prints the flags and skips the PASS/FAIL check.
 
 ### Run the tests
 
@@ -157,7 +172,15 @@ The unit tests never call Deepgram or open an audio device.
 - **Telemetry.** Every run writes `sessions/<session_id>/telemetry.jsonl` in the envelope from
   `assets/telemetry-and-observation-log.md` (schema 0.1), and `transcript.jsonl` with the final
   speech segments. A run never overwrites an earlier session. One `correlation_id` links a cue's
-  `cue.line_detected` and `cue.fired` records. `cue.dropped` is an addition to that schema.
+  `cue.line_detected` and `cue.fired` records. `cue.dropped` is an addition to that schema, and so is
+  `script.line_matched`, which says which speech segment the cue agent matched to which script row.
+- **Observer transcript.** `observer_export.py` turns the telemetry into
+  `observer_transcript.jsonl` (`{"t", "source", "location", "scripted", "text"}`). It writes
+  final speech as `speech` lines, Pithos's lines as scripted speech, and cues, scene changes,
+  markers and pause/resume/mute/stop as `sm` lines. It leaves out speech heard while Pithos was
+  speaking, because that is its echo. A segment is marked `scripted` when the cue agent matched it,
+  or when at least 80% of its words (and at least 3 words) appear in order in one script line.
+  Observers never flag scripted lines. `t` counts from the start of the session.
 - **Feeds.** `run --feed` replays a JSONL file of `{"t", "text", "final"}`, `{"t", "director",
   "cue", "marker", "reason"}` and `{"t", "pithos": "start" | "end", "row"}` items. `t` is in
   seconds from the start of the `--from` scene.
@@ -228,6 +251,7 @@ cuemvp/
   orchestrator.py   fires cues, applies skip rules, timers, the speaking gate and director commands
   bus.py            telemetry envelope on every record
   telemetry.py      session folder with telemetry.jsonl and transcript.jsonl
+  observer_export.py  telemetry.jsonl -> observer_transcript.jsonl for the observer agents
   session.py        clock, one live run and offline runs
   feed.py           JSONL feed of speech, director commands and Pithos speech
   sim.py            noisy transcript generator

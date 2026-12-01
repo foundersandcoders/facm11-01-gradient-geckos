@@ -7,6 +7,7 @@ from . import build_script
 from .feed import load_feed
 from .log import format_entry
 from .model import load_script
+from .observer_export import latest_session, write_observer_transcript
 from .paths import SESSIONS
 from .session import run_offline
 from .sim import NOISE, simulate
@@ -40,6 +41,17 @@ def run(args, parser: argparse.ArgumentParser) -> None:
         if entry.kind != "CURSOR":
             print(format_entry(entry))
     print(f"Session written to {result.directory}")
+
+
+def observer_transcript(args, parser: argparse.ArgumentParser) -> None:
+    session = args.session or latest_session(args.sessions)
+    if session is None:
+        parser.error(f"no session with telemetry in {args.sessions}")
+    if not (session / "telemetry.jsonl").is_file():
+        parser.error(f"no telemetry.jsonl in {session}")
+    path = write_observer_transcript(session, load_script())
+    count = sum(1 for _ in path.open(encoding="utf-8"))
+    print(f"{count} lines written to {path}")
 
 
 def voice_options(args, parser: argparse.ArgumentParser):
@@ -89,12 +101,18 @@ def main() -> None:
     prep = sub.add_parser("prepare", help="render Pithos's fixed lines with Aura-2 into the voice cache")
     prep.add_argument("--tts-voice", default=DEFAULT_TTS_VOICE)
     sub.add_parser("devices", help="list audio devices")
+    obs = sub.add_parser("observer-transcript",
+                         help="write a session's transcript in the format the observer agents read")
+    obs.add_argument("session", nargs="?", type=Path, help="session folder (default: the latest session)")
+    obs.add_argument("--sessions", type=Path, default=SESSIONS, help="folder for session telemetry")
     args = parser.parse_args()
 
     if args.cmd == "build":
         build_script.main()
     elif args.cmd == "run":
         run(args, parser)
+    elif args.cmd == "observer-transcript":
+        observer_transcript(args, parser)
     elif args.cmd == "prepare":
         prepare(args)
     elif args.cmd == "devices":
