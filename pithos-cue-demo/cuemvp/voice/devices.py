@@ -24,8 +24,9 @@ def find_device(kind: str, name: str | None, devices: list[dict], host_apis: lis
     else:
         matches = usable
     if not matches:
-        known = sorted({d["name"] for _, d in usable})
-        raise DeviceNotFoundError(f"no {kind} device matches {name!r}. Devices: {', '.join(known)}")
+        preferred_usable = [d for _, d in usable if host_apis[d["hostapi"]]["name"] == PREFERRED_HOST_API]
+        known = sorted({d["name"] for d in preferred_usable or [d for _, d in usable]})
+        raise DeviceNotFoundError(f"no {kind} device matches {name!r}. {kind.capitalize()} devices: {'; '.join(known)}")
     preferred = [(i, d) for i, d in matches if host_apis[d["hostapi"]]["name"] == PREFERRED_HOST_API]
     return (preferred or matches)[0][0]
 

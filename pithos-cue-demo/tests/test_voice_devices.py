@@ -26,5 +26,7 @@ def test_the_default_device_is_matched_to_its_wasapi_twin_despite_a_truncated_na
 
 
 def test_a_name_must_match_a_device_of_the_right_kind() -> None:
-    with pytest.raises(DeviceNotFoundError, match="no output device matches 'Microphone'"):
+    with pytest.raises(DeviceNotFoundError, match="no output device matches 'Microphone'") as error:
         find_device("output", "Microphone", DEVICES, HOST_APIS, 2)
+
+    assert str(error.value).endswith("Output devices: Speakers (2- Realtek(R) Audio)")

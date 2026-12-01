@@ -1,6 +1,19 @@
 # pithos
 A game master that runs the room, not the screen
 
+## Cue demo with Pithos's voice
+
+The cue demo follows the show script from speech, fires the sound and slide cues, and speaks Pithos's lines.
+It lives in `pithos-cue-demo/`.
+See [`pithos-cue-demo/README.md`](pithos-cue-demo/README.md), section "Run it", for the setup and run steps.
+
+Quick start, without setup:
+
+```sh
+cd pithos-cue-demo
+python -m cuemvp web
+```
+
 ## Run the simulated show
 
 This iteration runs without an LLM. From this directory, install the project

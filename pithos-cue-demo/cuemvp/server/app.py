@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import mimetypes
 import queue
+import sys
 import threading
 import time
 import webbrowser
@@ -139,14 +140,37 @@ def make_handler(hub: Hub):
     return Handler
 
 
+class PortInUseError(OSError):
+    pass
+
+
+class DemoServer(ThreadingHTTPServer):
+    allow_reuse_address = sys.platform != "win32"
+
+
+def bind(port: int, hub: Hub) -> DemoServer:
+    try:
+        return DemoServer(("127.0.0.1", port), make_handler(hub))
+    except OSError as exc:
+        raise PortInUseError(f"port {port} is in use. Stop the other demo server, or add --port 8800.") from exc
+
+
 def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | None = None, voice=None) -> None:
     hub = Hub(load_script(), sessions_root)
-    if voice is not None:
-        from ..voice.rig import VoiceRig
+    try:
+        server = bind(port, hub)
+        if voice is not None:
+            from ..voice.rig import VoiceRig
 
-        rig = VoiceRig(voice, hub.script, hub)
-        hub.attach_voice(rig)
-        print(f"Voice: listening on {rig.input_label}, speaking on {rig.output_label} with {rig.voice_name}")
+            rig = VoiceRig(voice, hub.script, hub)
+            hub.attach_voice(rig)
+            print(f"Voice: listening on {rig.input_label}, speaking on {rig.output_label} with {rig.voice_name}")
+    except BaseException:
+        if "server" in locals():
+            server.server_close()
+        with hub.lock:
+            hub.session.close()
+        raise
 
     def ticker() -> None:
         while True:
@@ -154,7 +178,6 @@ def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | Non
             time.sleep(0.05)
 
     threading.Thread(target=ticker, daemon=True).start()
-    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(hub))
     url = f"http://127.0.0.1:{port}/"
     print(f"Pithos cue demo at {url} (Ctrl+C to stop). Use Chrome or Edge for the microphone.")
     if open_browser:
@@ -164,6 +187,7 @@ def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | Non
     except KeyboardInterrupt:
         pass
     finally:
+        server.server_close()
         if hub.rig is not None:
             hub.rig.close()
         with hub.lock:

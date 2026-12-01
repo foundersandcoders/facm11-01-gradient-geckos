@@ -11,6 +11,8 @@ from .paths import SESSIONS
 from .session import run_offline
 from .sim import NOISE, simulate
 from .voice import DEFAULT_VOICE as DEFAULT_TTS_VOICE
+from .voice.devices import DeviceNotFoundError
+from .voice.keys import MissingKeyError
 
 
 def scene_rows(script, first: str | None, last: str | None) -> range:
@@ -100,9 +102,12 @@ def main() -> None:
 
         print(describe())
     else:
-        from .server import serve
+        from .server import PortInUseError, serve
 
-        serve(args.port, not args.no_open, args.sessions, voice_options(args, parser))
+        try:
+            serve(args.port, not args.no_open, args.sessions, voice_options(args, parser))
+        except (MissingKeyError, DeviceNotFoundError, PortInUseError) as exc:
+            parser.exit(2, f"cuemvp web could not start: {exc}\n")
 
 
 if __name__ == "__main__":

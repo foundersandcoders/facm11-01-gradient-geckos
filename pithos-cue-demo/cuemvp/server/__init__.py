@@ -1,3 +1,3 @@
-from .app import serve
+from .app import PortInUseError, serve
 
-__all__ = ["serve"]
+__all__ = ["PortInUseError", "serve"]

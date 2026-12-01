@@ -9,15 +9,132 @@ It follows the script from a transcript, moves a cursor through it, and fires th
 cues when the matching line is heard. Cues are printed and shown in the browser; nothing controls
 real equipment.
 
+## Run it
+
+There are two ways to run the demo.
+The browser demo needs only Python.
+The voice demo uses Deepgram for speech to text and Aura-2 for Pithos's voice.
+
+Run every command from the `pithos-cue-demo/` folder.
+On Windows the Python command is `python`.
+On macOS and Linux it is `python3`.
+
+### Browser demo (no setup)
+
 ```sh
 cd pithos-cue-demo
-python3 -m cuemvp web                       # browser demo at http://127.0.0.1:8765/
-python3 -m cuemvp run --noise med --seed 3  # simulated show, printed cue by cue
-python3 -m cuemvp run --pithos-speaks       # the system speaks Pithos's lines; its echo is ignored
-python3 -m cuemvp run --from anchor_3 --to tagging_in --feed tests/fixtures/pact_missed_time_is_up.jsonl
-python3 -m cuemvp build                     # rebuild data/script.json from assets/
-python3 -m pytest                           # run the tests
+python -m cuemvp web
 ```
+
+The demo opens in your browser at http://127.0.0.1:8765/.
+Use Chrome or Edge, because the microphone button uses the browser's speech recognition.
+
+1. Pick a start scene.
+2. Click "Start microphone" and read the performers' lines in "Say this next", or type them and press Enter.
+3. To hear Pithos, tick "Pithos speaks its own lines". It uses the browser's voice.
+   While the box is unticked, the "Say this next" panel shows a warning on each Pithos line.
+
+Press Ctrl+C in the terminal to stop the server.
+
+### Voice demo (Deepgram)
+
+This mode uses your laptop microphone and speaker.
+The server listens and speaks, not the browser.
+
+1. Create a virtual environment and install the voice packages. You do this once.
+
+   ```powershell
+   cd pithos-cue-demo
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements-voice.txt
+   ```
+
+   On macOS and Linux, use `python3 -m venv .venv` and `.venv/bin/python` instead of `.venv\Scripts\python`.
+   In Git Bash on Windows, write the path with forward slashes: `.venv/Scripts/python`.
+
+2. Add your Deepgram key.
+   Create a file named `.env` in the repo root (the folder above `pithos-cue-demo/`) with this line:
+
+   ```text
+   DEEPGRAM_API_KEY=your-key-here
+   ```
+
+   The file is gitignored.
+   The key stays on the server and is never sent to the browser.
+
+3. Render Pithos's fixed lines into the voice cache. You do this once, and again after a script change.
+
+   ```powershell
+   .venv\Scripts\python -m cuemvp prepare
+   ```
+
+   This renders 18 lines into `voice-cache/` and takes about a minute.
+   The 5 templated lines are rendered live during the show.
+
+4. Find your microphone name.
+
+   ```powershell
+   .venv\Scripts\python -m cuemvp devices
+   ```
+
+   On a laptop the built-in microphone is usually "Microphone Array".
+   Without `--mic`, the demo uses the Windows default input, which can be a webcam microphone.
+
+5. Start the demo.
+
+   ```powershell
+   .venv\Scripts\python -m cuemvp web --voice --mic "Microphone Array"
+   ```
+
+   The terminal prints the microphone and speaker it uses.
+
+6. In the browser:
+   1. Pick a start scene.
+   2. Click "Start Deepgram".
+   3. Read the performers' lines in "Say this next".
+      Lines marked "🔊 Pithos speaks this. Do not read it." are spoken by the laptop.
+      "Pithos speaks its own lines" is ticked from the start.
+      Untick it if you want to read Pithos's lines yourself.
+
+7. Press Ctrl+C in the terminal to stop the server.
+
+To test without speaking, stream a 16-bit WAV file instead of the microphone:
+
+```powershell
+.venv\Scripts\python -m cuemvp web --voice --stt-file rehearsal.wav
+```
+
+### Other commands
+
+```sh
+python -m cuemvp run --noise med --seed 3  # simulated show, printed cue by cue
+python -m cuemvp run --pithos-speaks       # the system speaks Pithos's lines; its echo is ignored
+python -m cuemvp run --from anchor_3 --to tagging_in --feed tests/fixtures/pact_missed_time_is_up.jsonl
+python -m cuemvp build                     # rebuild data/script.json from assets/
+python -m cuemvp web --port 8800           # use another port if 8765 is busy
+```
+
+### Run the tests
+
+```powershell
+.venv\Scripts\python -m pytest
+```
+
+The voice tests need the packages in `requirements-voice.txt`.
+Without them, pytest skips the voice tests and runs the rest.
+The unit tests never call Deepgram or open an audio device.
+
+### Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| `could not start: DEEPGRAM_API_KEY is not set` | Add the key to `.env` in the repo root (step 2). |
+| `could not start: no input device matches '...'` | The message lists the input devices. Use part of one name with `--mic`. |
+| The app asks you to read Pithos's lines | Tick "Pithos speaks its own lines". |
+| Pithos does not speak after the line before it | Pithos waits until the room is quiet: 1 s after the last word on Deepgram, or 1.5 s without any text. Check that the cursor reached the row before the Pithos line. If not, read that line again or press Go. |
+| "Speech to text" chip shows `reconnecting` | The network to Deepgram dropped. Audio is buffered for up to 20 s while it reconnects. |
+| `could not start: port 8765 is in use` | Another demo server is running. Stop it with Ctrl+C in its terminal, or add `--port 8800`. |
+| No sound from cue sounds | Cue sounds play in the browser. Check that "play cue sounds" is ticked and the browser tab is not muted. |
 
 ## How it works
 
@@ -73,27 +190,7 @@ flowchart LR
     MUTE[Mute / End show] --> OUT
 ```
 
-Set up once, from `pithos-cue-demo/`:
-
-```sh
-python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements-voice.txt   # .venv/bin/python on macOS and Linux
-```
-
-Put `DEEPGRAM_API_KEY=...` in `.env` in the repo root. The file is gitignored. The key stays on the server.
-
-```sh
-.venv/Scripts/python -m cuemvp devices                          # list WASAPI devices
-.venv/Scripts/python -m cuemvp prepare                          # render the 18 fixed Pithos lines into voice-cache/
-.venv/Scripts/python -m cuemvp web --voice --mic "Microphone Array"
-.venv/Scripts/python -m cuemvp web --voice --stt-file rehearsal.wav   # stream a 16-bit WAV instead of the mic
-```
-
-In the browser:
-
-1. Pick the start scene.
-2. Tick "Pithos speaks its own lines".
-3. Click "Start Deepgram" and read the "Say this next" lines.
+To set it up and run it, see "Voice demo (Deepgram)" under "Run it".
 
 The header shows two chips.
 "Speech to text" shows the connection state and the delay of the last final result.
