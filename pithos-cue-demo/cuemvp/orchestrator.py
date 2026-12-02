@@ -97,6 +97,11 @@ class Orchestrator:
             return
         match = self.agent.observe(utt, self.twin)
         if match:
+            self.bus.publish(t, "cue_agent", "script.line_matched", {
+                "segment_id": segment_id,
+                "row_idx": match.idx,
+                "match_score": match.score,
+            })
             self.reach(match.idx, t, "fuzzy", match.score, fire_row_cues=True, match=match, segment_id=segment_id)
 
     def on_pithos(self, t: float, event: PithosSpeech) -> None:

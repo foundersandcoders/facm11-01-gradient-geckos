@@ -35,6 +35,11 @@ class PithosSpeech:
     cache_hit: bool | None = None
 
 
-def fmt_t(t: float) -> str:
-    total = round(t) + 15 * 3600 + 50 * 60
+def fmt_t(t: float, origin: float = 0.0) -> str:
+    """Show clock time t as HH:MM:SS since origin, the moment the session started.
+
+    It rounds to milliseconds and then drops the fraction, as the telemetry and
+    the observer window do, so the director clock and the observer cards agree.
+    """
+    total = max(0, round((t - origin) * 1000)) // 1000
     return f"{total // 3600:02d}:{total % 3600 // 60:02d}:{total % 60:02d}"

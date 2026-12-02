@@ -5,7 +5,6 @@ import threading
 import time
 from pathlib import Path
 
-from ..events import fmt_t
 from ..log import Entry, format_entry
 from ..model import Script
 from ..session import Session
@@ -81,7 +80,7 @@ class Hub:
             q.put(message)
 
     def entry_message(self, e: Entry) -> dict:
-        return {"type": "log", "kind": e.kind, "cue": e.cue_id, "text": format_entry(e),
+        return {"type": "log", "kind": e.kind, "cue": e.cue_id, "text": format_entry(e, self.session.clock.t0),
                 "info": cue_info(self.script, self.media, e.cue_id) if e.cue_id else None}
 
     def state(self) -> dict:
@@ -89,7 +88,7 @@ class Hub:
         drift = tw.drift(tw.cursor) if tw.cursor >= 0 else None
         now = s.clock.now()
         return {"type": "state", "cursor": tw.cursor, "drift": None if drift is None else round(drift, 1),
-                "clock": fmt_t(now), "fired": sorted(tw.fired), "dropped": sorted(tw.dropped),
+                "clock": s.stamp(now), "fired": sorted(tw.fired), "dropped": sorted(tw.dropped),
                 "scene": s.scene, "upcoming": s.upcoming(), "mode": self.mode,
                 "paused": s.orch.paused, "stopped": s.orch.stopped, "speaking": s.speaking(),
                 "next_cue": s.orch.next_pending(), "voice": self.voice_state()}
@@ -177,7 +176,7 @@ class Hub:
         if interrupted:
             with self.lock:
                 self.publish({"type": "heard", "text": line.text, "final": True, "source": "pithos",
-                              "clock": fmt_t(self.session.clock.now()), "gated": False, "interrupted": True})
+                              "clock": self.session.stamp(), "gated": False, "interrupted": True})
                 self.publish(self.state())
             self.player.pithos_done.set()
             return
@@ -200,7 +199,7 @@ class Hub:
             if not gated:
                 self.last_words_at = time.monotonic()
             self.publish({"type": "heard", "text": text, "final": final, "source": source, "lag_ms": lag_ms,
-                          "clock": fmt_t(self.session.clock.now()), "gated": gated})
+                          "clock": self.session.stamp(), "gated": gated})
             self.publish_entries(self.session.say(text, final, source, lag_ms, confidence))
             if final and self.session.note:
                 self.publish({"type": "note", "text": self.session.note})
@@ -217,7 +216,7 @@ class Hub:
         with self.lock:
             if not speaking:
                 self.publish({"type": "heard", "text": text, "final": True, "source": "pithos",
-                              "clock": fmt_t(self.session.clock.now()), "gated": False})
+                              "clock": self.session.stamp(), "gated": False})
             self.publish_entries(self.session.pithos(speaking, row_idx, text, tts_ms, cache_hit))
             self.publish(self.state())
         if not speaking:
