@@ -19,6 +19,18 @@ Run every command from the `pithos-cue-demo/` folder.
 On Windows the Python command is `python`.
 On macOS and Linux it is `python3`.
 
+The commands use your normal Python. To use a virtual environment instead, create it once in
+`pithos-cue-demo/` and activate it in each new terminal. The commands below then work unchanged:
+
+| Shell | Create once | Activate |
+| --- | --- | --- |
+| Windows PowerShell | `python -m venv .venv` | `.venv\Scripts\Activate.ps1` |
+| Git Bash on Windows | `python -m venv .venv` | `source .venv/Scripts/activate` |
+| macOS and Linux | `python3 -m venv .venv` | `source .venv/bin/activate` |
+
+Without activating, write the venv's Python in place of `python`: `.venv\Scripts\python`
+(`.venv/Scripts/python` in Git Bash, `.venv/bin/python` on macOS and Linux).
+
 ### Browser demo (no setup)
 
 ```sh
@@ -41,16 +53,12 @@ Press Ctrl+C in the terminal to stop the server.
 This mode uses your laptop microphone and speaker.
 The server listens and speaks, not the browser.
 
-1. Create a virtual environment and install the voice packages. You do this once.
+1. Install the voice packages. You do this once (in your venv, if you use one; see "Run it").
 
    ```powershell
    cd pithos-cue-demo
-   python -m venv .venv
-   .venv\Scripts\python -m pip install -r requirements-voice.txt
+   python -m pip install -r requirements-voice.txt
    ```
-
-   On macOS and Linux, use `python3 -m venv .venv` and `.venv/bin/python` instead of `.venv\Scripts\python`.
-   In Git Bash on Windows, write the path with forward slashes: `.venv/Scripts/python`.
 
 2. Add your Deepgram key.
    In the repo root (the folder above `pithos-cue-demo/`), copy `.env.demo` to `.env`:
@@ -66,7 +74,7 @@ The server listens and speaks, not the browser.
 3. Render Pithos's fixed lines into the voice cache. You do this once, and again after a script change.
 
    ```powershell
-   .venv\Scripts\python -m cuemvp prepare
+   python -m cuemvp prepare
    ```
 
    This renders 18 lines into `voice-cache/` and takes about a minute.
@@ -75,7 +83,7 @@ The server listens and speaks, not the browser.
 4. Find your microphone name.
 
    ```powershell
-   .venv\Scripts\python -m cuemvp devices
+   python -m cuemvp devices
    ```
 
    On a laptop the built-in microphone is usually "Microphone Array".
@@ -84,7 +92,7 @@ The server listens and speaks, not the browser.
 5. Start the demo.
 
    ```powershell
-   .venv\Scripts\python -m cuemvp web --voice --mic "Microphone Array"
+   python -m cuemvp web --voice --mic "Microphone Array"
    ```
 
    The terminal prints the microphone and speaker it uses.
@@ -102,7 +110,7 @@ The server listens and speaks, not the browser.
 To test without speaking, stream a 16-bit WAV file instead of the microphone:
 
 ```powershell
-.venv\Scripts\python -m cuemvp web --voice --stt-file rehearsal.wav
+python -m cuemvp web --voice --stt-file rehearsal.wav
 ```
 
 ### Other commands
@@ -120,10 +128,13 @@ python -m cuemvp observer-transcript       # rewrite the latest session's observ
 
 Every session that recorded something also gets `sessions/<session_id>/observer_transcript.jsonl`
 when it ends: the transcript in the form the observer agents in `../pithos/` read.
-To run one observer on it, go to the repo root and use the `pithos` environment.
-It reads `ANTHROPIC_API_KEY` from the environment or from `.env` in the repo root (see step 2 above):
+`python -m cuemvp observer-transcript` prints the path of the latest one.
+To run one observer on it, go to the repo root.
+It reads `ANTHROPIC_API_KEY` from the environment or from `.env` in the repo root (see step 2 above).
+Install the observers' packages once, then run them. The observers are `A` to `D`:
 
 ```sh
+python -m pip install -e .   # once: installs anthropic and PyYAML
 python -m pithos.observer_window pithos-cue-demo/sessions/<session_id>/observer_transcript.jsonl  # what the observer sees
 python -m pithos.observer_run A pithos-cue-demo/sessions/<session_id>/observer_transcript.jsonl   # observer A, real model
 ```
@@ -137,7 +148,7 @@ at 00:00:00, not at the scene's place in the full show.
 ### Run the tests
 
 ```powershell
-.venv\Scripts\python -m pytest
+python -m pytest
 ```
 
 The voice tests need the packages in `requirements-voice.txt`.
