@@ -261,8 +261,37 @@ The recommendation was for `speak` and `fire_cue` to take a target room.
 
 Decision: deferred along with the multi-laptop stretch goal. Status: Deferred.
 
+## Round 6: two codebases
+
+Decided on 2026-12-01 in issue #27, after a review of both projects.
+
+### Q25. What happens to `pithos/` and `pithos-cue-demo/`
+
+There were two Python projects: the `pithos/` show runner (build plan steps 0–3, plus the observers) and `pithos-cue-demo/` (the cue engine, voice and browser app). Each had its own `pyproject.toml`, event format and logs.
+
+Options:
+
+- (a) Merge them into a new "pithos V2" folder
+- (b) Make one depend on the other
+- (c) Use the cue demo as the show runner, keep the observers in `pithos/`, and connect them with a small exporter
+
+Recommended: (c). Starting a third folder two weeks before the show was too risky, and the observers only need a transcript file, not the show runner.
+
+Decision: **(c)**. Status: Decided.
+
+- The cue demo is the show runner for the 15 Dec demo. It already runs the full English script and has the director controls and replay.
+- The `pithos/` runner (`runner.py`, `show.py`, `io/`, `shows/demo`) is frozen but not deleted. It stays useful in the talk as "where we started".
+- `pithos/` keeps the observers.
+- The bridge is an exporter, built in PR #30: every cue-demo session writes `sessions/<id>/observer_transcript.jsonl` in the format the observers read, with the cast's lines marked `scripted`.
+- Time is shown as `00:00:00`, counting from the start of the session, in the cue demo's log, the director clock and the observer window. This way, line references on the observer cards match what the audience saw.
+- Keys: both projects read their keys from the repo-root `.env` (`DEEPGRAM_API_KEY` for the cue demo, `ANTHROPIC_API_KEY` for the observers). `.env.demo` is the empty template.
+- Packaging is deferred. We keep two `pyproject.toml` files and two `tests/` folders. Whether the cue demo imports the observers or runs them as a subprocess is still open (see #7).
+- On-stage timing and cost of the observers are not a priority. They stay on Opus 5.5.
+- A live LLM goes into the live cue path: the game master (#20) runs during the show, inside the cue demo, not in `pithos/runner.py`. So the canon log (#21) and the actor page (#23) stay in scope, and the console (#22) keeps `--approve`.
+
 ## Still open
 
 - The user hasn't explicitly confirmed the full plan in [design.md](design.md).
 - The actor-override rule (Q20) is a placeholder.
 - The choice of Deepgram (Q16b) was never directly answered.
+- How the game master (#20) connects to the cue demo, and whether Q21 ("the show runner takes over") still holds now that the cue demo is the show runner. The open questions are on #20.
