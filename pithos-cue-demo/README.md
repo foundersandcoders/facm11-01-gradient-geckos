@@ -149,6 +149,52 @@ Every call costs money. The world description and the goal of each beat (scene) 
 `cuemvp/data/gm_world.md` and `cuemvp/data/gm_beats.json`. The tests use a fake game master
 (`tests/fake_gm.py`) and never call the API.
 
+#### Run without the game master
+
+The game master is off unless you add `--gm`. Leave it out and the demo runs with the deterministic cue
+engine only, as described in the rest of this README: there are no API calls, and you need neither
+`ANTHROPIC_API_KEY` nor `requirements-gm.txt`. `PITHOS_GM_MODEL` does not turn it on; it only picks the
+model when `--gm` is given. If the game master misbehaves in a rehearsal or a show, restart without `--gm`.
+
+#### Check that the game master is being used
+
+A `GM` line in the log appears only when the game master proposes something, or when a call fails. Most
+calls decide to do nothing, so a quiet log does not mean it is off. The session telemetry records every call:
+
+1. Find the session folder. `run` prints it at the end (`Session written to .../sessions/sim-...`).
+   For `web`, it is the newest `live-...` folder in `sessions/`, complete once you stop the server or start
+   a new session. To print the newest folder's name:
+
+   ```sh
+   ls -t sessions | head -1                                   # macOS, Linux and Git Bash
+   (Get-ChildItem sessions | Sort-Object LastWriteTime)[-1].Name  # Windows PowerShell
+   ```
+
+2. Print the game master's events from that folder's `telemetry.jsonl`. Each line shows the seconds since
+   the session start, the event type and its details:
+
+   ```sh
+   python -c "import json,sys; [print(r['t_session_ms']//1000, r['event_type'], r['payload']) for r in map(json.loads, open(sys.argv[1], encoding='utf-8')) if r['event_type'].startswith('gm.')]" sessions/<session>/telemetry.jsonl
+   ```
+
+   ```text
+   2 gm.decision {'turn': 1, 'reason': 'events', 'model': 'claude-opus-5-5', 'latency_ms': 2140, 'actions': ['record_canon'], 'input_tokens': 1450, 'output_tokens': 96, 'cache_read_input_tokens': 0, 'cache_creation_input_tokens': 1210}
+   2 gm.canon_recorded {'fact': 'Techno has fired Junior Techno.', 'index': 1}
+   2 gm.action {'tool': 'record_canon', 'args': {...}, 'accepted': True, 'reason': None}
+   12 gm.decision {'turn': 2, 'reason': 'events', 'model': 'claude-opus-5-5', 'latency_ms': 1830, 'actions': [], 'input_tokens': 310, 'output_tokens': 41, 'cache_read_input_tokens': 1210, 'cache_creation_input_tokens': 0}
+   ```
+
+3. The LLM is in use if there is a `gm.decision` line for each call, with the model's name, token counts
+   above zero (`input_tokens`, `output_tokens`) and a `latency_ms` of roughly 1000 to 5000: a real round
+   trip to the API. From the second call on, `cache_read_input_tokens` above zero means the prompt cache
+   is working. Each `gm.call_failed` line says why
+   a call failed in its `detail`, for example `AuthenticationError` for a wrong key or `APIConnectionError`
+   for no network. No `gm.` lines at all means the game master was not running: check for `--gm`.
+
+To watch the API requests as they happen, set `ANTHROPIC_LOG=info` before the command
+(`$env:ANTHROPIC_LOG="info"` in PowerShell). Requests and tokens also show on the usage page of the
+Anthropic Console.
+
 ### Other commands
 
 ```sh
