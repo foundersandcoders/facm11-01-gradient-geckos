@@ -269,7 +269,8 @@ def test_claude_game_master_sends_tools_and_parses_tool_calls() -> None:
         SimpleNamespace(type="text", text="I will log it."),
         tool_use("record_canon", {"fact": "Poet set a condition."}),
         tool_use("fire_cue", {"cue_id": "SX18"}),
-    ])
+    ], usage=SimpleNamespace(input_tokens=125, output_tokens=17,
+                             cache_read_input_tokens=80, cache_creation_input_tokens=12))
     client = FakeClient(response)
     gm = ClaudeGameMaster(load_world(), GMConfig(), client=client)
     turn = ScriptedGM()
@@ -288,6 +289,10 @@ def test_claude_game_master_sends_tools_and_parses_tool_calls() -> None:
     assert sent["fallbacks"] == "default"
     assert "Insert Human Here" in sent["system"][0]["text"]
     assert "00:00:01" in sent["messages"][0]["content"]
+    assert gm.usage.input_tokens == 125
+    assert gm.usage.output_tokens == 17
+    assert gm.usage.cache_read_input_tokens == 80
+    assert gm.usage.cache_creation_input_tokens == 12
 
 
 def test_claude_game_master_raises_on_refusal_so_the_driver_skips_the_turn() -> None:

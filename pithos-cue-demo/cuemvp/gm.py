@@ -63,6 +63,14 @@ class Action:
 
 
 @dataclass(frozen=True)
+class GMUsage:
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cache_read_input_tokens: int = 0
+    cache_creation_input_tokens: int = 0
+
+
+@dataclass(frozen=True)
 class Turn:
     """Everything the game master sees on one call. Immutable, so a worker thread can read it."""
     reason: str  # "events" or "heartbeat"
@@ -173,6 +181,7 @@ class ClaudeGameMaster:
 
     def __init__(self, world: str, config: GMConfig, api_key: str | None = None, client: Any = None):
         self.config = config
+        self.usage = GMUsage()
         self.system = [{"type": "text", "text": SYSTEM + world, "cache_control": {"type": "ephemeral"}}]
         if client is None:
             import anthropic
@@ -198,6 +207,13 @@ class ClaudeGameMaster:
             raise RuntimeError("the model declined the request")
         if response.stop_reason == "max_tokens":
             raise RuntimeError("the answer was cut off: raise max_tokens")
+        usage = getattr(response, "usage", None)
+        self.usage = GMUsage(
+            input_tokens=getattr(usage, "input_tokens", 0) or 0,
+            output_tokens=getattr(usage, "output_tokens", 0) or 0,
+            cache_read_input_tokens=getattr(usage, "cache_read_input_tokens", 0) or 0,
+            cache_creation_input_tokens=getattr(usage, "cache_creation_input_tokens", 0) or 0,
+        )
         return parse_actions(response.content)
 
 
@@ -231,6 +247,7 @@ class _Call:
     done: threading.Event = field(default_factory=threading.Event)
     actions: list[Action] | None = None
     error: str | None = None
+    usage: GMUsage | None = None
 
 
 class GMDriver:
@@ -320,6 +337,7 @@ class GMDriver:
     def run(self, call: _Call) -> None:
         try:
             call.actions = list(self.gm.decide(call.turn))
+            call.usage = getattr(self.gm, "usage", None)
         except Exception as exc:  # any failure is logged and skipped: the show goes on
             call.error = f"{type(exc).__name__}: {exc}"
         finally:
@@ -337,9 +355,17 @@ class GMDriver:
                 return
             self.last_ok_t, self.alerted = t, False
             actions = call.actions or []
-            self.publish(t, "gm.decision", {"turn": self.turns, "reason": call.turn.reason,
-                                            "model": self.config.model, "latency_ms": latency_ms,
-                                            "actions": [a.tool for a in actions]})
+            payload = {"turn": self.turns, "reason": call.turn.reason,
+                       "model": self.config.model, "latency_ms": latency_ms,
+                       "actions": [a.tool for a in actions]}
+            if call.usage is not None:
+                payload.update({
+                    "input_tokens": call.usage.input_tokens,
+                    "output_tokens": call.usage.output_tokens,
+                    "cache_read_input_tokens": call.usage.cache_read_input_tokens,
+                    "cache_creation_input_tokens": call.usage.cache_creation_input_tokens,
+                })
+            self.publish(t, "gm.decision", payload)
             self.spoke = False
             for action in actions:
                 self.apply(t, action)
