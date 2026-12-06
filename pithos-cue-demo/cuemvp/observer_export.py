@@ -99,7 +99,9 @@ def _line_for(record: dict[str, Any], matched: set[str], wording: ScriptWording 
             return None
         if payload.get("interrupted"):
             text += " (cut off)"
-        return {"t": t, "source": "speech", "location": ROOM, "scripted": True, "text": text}
+        # A line with no script row is improvised (the game master's), not scripted.
+        return {"t": t, "source": "speech", "location": ROOM, "scripted": payload.get("row_idx") is not None,
+                "text": text}
 
     if kind == "cue.fired":
         return _sm(t, _cue_text(payload, script))

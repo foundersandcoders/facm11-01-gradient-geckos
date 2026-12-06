@@ -1,6 +1,7 @@
 # Pithos cue demo
 
-A small demo of what Pithos can do with the script using plain, deterministic code. There is no LLM.
+A small demo of what Pithos can do with the script using plain, deterministic code. The only LLM is
+the optional game master (see "Game master (LLM)").
 It reads `../assets/` and writes telemetry to `sessions/` only. Python 3.10+. The core uses the
 standard library only. The tests need `pytest`. The optional voice mode (see "Voice demo") uses
 Deepgram and the packages in `requirements-voice.txt`.
@@ -112,6 +113,41 @@ To test without speaking, stream a 16-bit WAV file instead of the microphone:
 ```powershell
 python -m cuemvp web --voice --stt-file rehearsal.wav
 ```
+
+### Game master (LLM)
+
+The game master (`cuemvp/gm.py`, issue #20) is an LLM that runs alongside the deterministic cue engine.
+It reads the events on the session's event bus and proposes four actions: `speak` (Pithos says a short
+unscripted line), `fire_cue`, `advance_beat` and `record_canon` (remember a story fact for later turns).
+The cue engine carries out each proposal or refuses it, and the director always wins: nothing it does
+works while the show is paused or stopped, it cannot fire a cue that has fired or been skipped, and it
+cannot fire the director's own cues. The script runs by itself whatever the game master does.
+Every proposal shows in the log as a `GM` line and in the telemetry as a `gm.*` event.
+
+It is called on each batch of new events and every 10 seconds of show time, from the first line heard.
+A call has 8 seconds; a slow or failed call is logged and skipped. After 30 seconds without a good
+answer the director gets a note on the console.
+
+1. Install the Anthropic package once (in your venv, if you use one):
+
+   ```sh
+   python -m pip install -r requirements-gm.txt
+   ```
+
+2. Put `ANTHROPIC_API_KEY=` in `.env` in the repo root (see "Voice demo", step 2), or set it in the environment.
+
+3. Add `--gm` to `web` or `run`:
+
+   ```sh
+   python -m cuemvp web --gm                                    # browser demo with the game master
+   python -m cuemvp web --voice --mic "Microphone Array" --gm   # voice demo with the game master
+   python -m cuemvp run --from anchor_3 --to tagging_in --feed tests/fixtures/pact_subsection.jsonl --gm
+   ```
+
+The model is `claude-opus-5-5`. Use `--gm-model claude-sonnet-5-5` or set `PITHOS_GM_MODEL` to try another.
+Every call costs money. The world description and the goal of each beat (scene) are in
+`cuemvp/data/gm_world.md` and `cuemvp/data/gm_beats.json`. The tests use a fake game master
+(`tests/fake_gm.py`) and never call the API.
 
 ### Other commands
 

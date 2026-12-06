@@ -8,6 +8,7 @@ from pathlib import Path
 from .bus import EventBus
 from .cue_agent import CueAgent
 from .events import DirectorEvent, PithosSpeech, Utterance, fmt_t
+from .gm import Beats, GameMaster, GMConfig, GMDriver, load_beats, offline_speaker
 from .log import Entry
 from .model import Script
 from .observer_export import write_observer_transcript
@@ -48,13 +49,34 @@ class OfflineRun:
     directory: Path | None
 
 
+def run_with_gm(orch: Orchestrator, driver: GMDriver, events: list[Event], start: float,
+                tick: float = 0.5, tail: float = 15.0) -> list[Entry]:
+    """Replay events on a simulated clock, stepping the game master every tick of show time."""
+    for e in events:
+        orch.feed(e)
+    end = max((e.t for e in events), default=start) + tail
+    t = start
+    while t <= end:
+        orch.advance(t)
+        driver.step(t)
+        t = round(t + tick, 6)
+    orch.advance(float("inf"))
+    return orch.log
+
+
 def run_offline(script: Script, events: list[Event], first_row: int, sessions_root: Path | None,
-                started: datetime | None = None) -> OfflineRun:
+                started: datetime | None = None, gm: GameMaster | None = None,
+                gm_config: GMConfig | None = None, beats: Beats | None = None) -> OfflineRun:
     origin = script.rows[first_row].planned_t
     bus, writer = open_bus("sim", origin, sessions_root, started)
     try:
         orch = Orchestrator(script, CueAgent(script), start_idx=script.first_spoken(first_row), bus=bus)
-        log = orch.run(events)
+        if gm is None:
+            log = orch.run(events)
+        else:
+            driver = GMDriver(orch, gm, gm_config or GMConfig(), beats or load_beats(), offline_speaker(orch),
+                              sync=True)
+            log = run_with_gm(orch, driver, events, origin)
     finally:
         if writer is not None:
             writer.close()
