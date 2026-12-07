@@ -155,8 +155,9 @@ def bind(port: int, hub: Hub) -> DemoServer:
         raise PortInUseError(f"port {port} is in use. Stop the other demo server, or add --port 8800.") from exc
 
 
-def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | None = None, voice=None) -> None:
-    hub = Hub(load_script(), sessions_root)
+def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | None = None, voice=None,
+          gm=None, gm_config=None) -> None:
+    hub = Hub(load_script(), sessions_root, gm, gm_config)
     try:
         server = bind(port, hub)
         if voice is not None:
@@ -180,6 +181,8 @@ def serve(port: int = 8765, open_browser: bool = True, sessions_root: Path | Non
     threading.Thread(target=ticker, daemon=True).start()
     url = f"http://127.0.0.1:{port}/"
     print(f"Pithos cue demo at {url} (Ctrl+C to stop). Use Chrome or Edge for the microphone.")
+    if gm is not None:
+        print(f"Game master: {hub.gm_config.model}, starts when the show does")
     if open_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:

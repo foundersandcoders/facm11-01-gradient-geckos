@@ -1,0 +1,8 @@
+{
+  "default": "Follow the script. Stay quiet unless something in the room needs Pithos.",
+  "beats": {
+    "anchor_3": "The offer. Mephisto sets out the terms of the pact to Techno: sixty per cent off, in return for the case notes and five years' exclusive access to the data. Pithos reminds the room that the Faust-Bot is still collecting data.",
+    "anchor_4": "The signature. Techno says what she wants from technology; Mephisto offers her a Double in return for her data. It ends when Techno fires Junior Techno.",
+    "tagging_in": "Tagging in. Anyone in the room can warn, negotiate, plead or set a condition before the signature, for up to three minutes. Pithos logs every objection and every condition as canon. When the Theatre Director says 'Time is up', Pithos says: 'Objections logged. Effect on the contract: none.'"
+  }
+}

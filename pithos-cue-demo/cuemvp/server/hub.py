@@ -5,6 +5,7 @@ import threading
 import time
 from pathlib import Path
 
+from ..gm import Beats, GameMaster, GMConfig, GMDriver, load_beats
 from ..log import Entry, format_entry
 from ..model import Script
 from ..session import Session
@@ -16,8 +17,12 @@ LISTENING = ("connecting", "live", "reconnecting")
 
 
 class Hub:
-    def __init__(self, script: Script, sessions_root: Path | None = None):
+    def __init__(self, script: Script, sessions_root: Path | None = None, gm: GameMaster | None = None,
+                 gm_config: GMConfig | None = None, beats: Beats | None = None):
         self.script = script
+        self.gm, self.gm_config = gm, gm_config or GMConfig()
+        self.beats = beats or (load_beats() if gm is not None else None)
+        self.driver: GMDriver | None = None
         self.sessions_root = sessions_root
         self.lock = threading.RLock()
         self.subscribers: list[queue.Queue] = []
@@ -51,7 +56,12 @@ class Hub:
                 self.rig.stop()
             if self.session is not None:
                 self.session.close()
+            if self.driver is not None:
+                self.driver.close()
             self.session = Session(self.script, scene, speed, self.sessions_root, kind)
+            if self.gm is not None:
+                self.driver = GMDriver(self.session.orch, self.gm, self.gm_config, self.beats,
+                                       self.gm_speak, self.gm_alert)
             self.chat = []
             self.publish({"type": "reset"})
             self.publish(self.state())
@@ -109,7 +119,29 @@ class Hub:
     def tick(self) -> None:
         with self.lock:
             self.publish_entries(self.session.tick())
+            if self.driver is not None:
+                self.driver.step(self.session.clock.now())
+                self.publish_entries(self.session.drain())
             self.maybe_speak()
+
+    def gm_speak(self, t: float, text: str) -> str | None:
+        """Speak a game master line through the same path as Pithos's scripted lines."""
+        if self.mode != "idle":
+            return "a simulated show is playing"
+        if self.rig is None:
+            self.publish({"type": "pithos_speak", "idx": None, "text": text})
+            return None
+        if self.rig.busy:
+            return "the speaker is busy"
+        self.tts.update(state="rendering", detail="game master line", tts_ms=None, cache_hit=None)
+        if not self.rig.say(None, text):
+            self.tts.update(state="idle", detail="game master line not spoken")
+            return "the voice could not speak the line"
+        self.publish(self.state())
+        return None
+
+    def gm_alert(self, text: str) -> None:
+        self.publish({"type": "note", "text": text})
 
     def maybe_speak(self) -> None:
         s = self.session

@@ -23,6 +23,26 @@ def scene_rows(script, first: str | None, last: str | None) -> range:
     return range(lo, hi + 1)
 
 
+def game_master(args, parser: argparse.ArgumentParser):
+    """The real game master when --gm is given, else None. Fails early on a missing key or package."""
+    if not args.gm:
+        return None, None
+    from .gm import ClaudeGameMaster, GMConfig, load_world
+
+    config = GMConfig.from_env(args.gm_model)
+    try:
+        return ClaudeGameMaster(load_world(), config), config
+    except ImportError:
+        parser.exit(2, "--gm needs the anthropic package: python -m pip install -r requirements-gm.txt\n")
+    except MissingKeyError as exc:
+        parser.exit(2, f"--gm could not start: {exc}\n")
+
+
+def add_gm_options(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--gm", action="store_true", help="run the LLM game master (needs ANTHROPIC_API_KEY)")
+    p.add_argument("--gm-model", help="game master model (default: $PITHOS_GM_MODEL or claude-opus-5-5)")
+
+
 def run(args, parser: argparse.ArgumentParser) -> None:
     script = load_script()
     rows = scene_rows(script, args.first, args.last)
@@ -36,9 +56,10 @@ def run(args, parser: argparse.ArgumentParser) -> None:
     else:
         events = simulate(script, noise=args.noise, seed=args.seed, rows=rows,
                           pithos_speaks=args.pithos_speaks).events
-    result = run_offline(script, events, rows.start, args.sessions)
+    gm, gm_config = game_master(args, parser)
+    result = run_offline(script, events, rows.start, args.sessions, gm=gm, gm_config=gm_config)
     for entry in result.log:
-        if entry.kind != "CURSOR":
+        if entry.kind != "CURSOR" or entry.via == "gm":
             print(format_entry(entry, script.rows[rows.start].planned_t))
     print(f"Session written to {result.directory}")
 
@@ -88,6 +109,7 @@ def main() -> None:
                      help="the system speaks Pithos's lines, with an echo the speaking gate must ignore")
     sim.add_argument("--feed", type=Path, help="replay a JSONL feed of transcripts and director commands")
     sim.add_argument("--sessions", type=Path, default=SESSIONS, help="folder for session telemetry")
+    add_gm_options(sim)
     web = sub.add_parser("web", help="browser demo")
     web.add_argument("--port", type=int, default=8765)
     web.add_argument("--no-open", action="store_true")
@@ -98,6 +120,7 @@ def main() -> None:
     web.add_argument("--speaker", help="part of the output device name, for example 'Speakers'")
     web.add_argument("--stt-file", type=Path, help="stream a 16-bit WAV file instead of the microphone")
     web.add_argument("--tts-voice", default=DEFAULT_TTS_VOICE, help="Aura-2 voice model")
+    add_gm_options(web)
     prep = sub.add_parser("prepare", help="render Pithos's fixed lines with Aura-2 into the voice cache")
     prep.add_argument("--tts-voice", default=DEFAULT_TTS_VOICE)
     sub.add_parser("devices", help="list audio devices")
@@ -123,7 +146,8 @@ def main() -> None:
         from .server import PortInUseError, serve
 
         try:
-            serve(args.port, not args.no_open, args.sessions, voice_options(args, parser))
+            gm, gm_config = game_master(args, parser)
+            serve(args.port, not args.no_open, args.sessions, voice_options(args, parser), gm, gm_config)
         except (MissingKeyError, DeviceNotFoundError, PortInUseError) as exc:
             parser.exit(2, f"cuemvp web could not start: {exc}\n")
 
