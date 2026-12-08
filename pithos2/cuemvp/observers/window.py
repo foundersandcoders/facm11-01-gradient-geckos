@@ -1,8 +1,8 @@
 """Show a transcript the way an observer receives it.
 
-Run it from the project folder, giving a transcript file:
+Run it from the pithos2 folder, giving a transcript file:
 
-    python3.13 -m pithos.observer_window shows/insert_human_here/observer_tests/round1_case_notes.jsonl
+    python -m cuemvp.observers.window cuemvp/data/observers/observer_tests/round1_case_notes.jsonl
 
 Each event becomes one numbered line, for example:
 
@@ -13,20 +13,13 @@ import json  # reads JSON, one event per line in a .jsonl file
 import sys
 from pathlib import Path
 
-
-def format_time(seconds: float) -> str:
-    """Turn seconds since the start into hours:minutes:seconds, e.g. 00:32:32."""
-    total = int(seconds)
-    hours = total // 3600  # // divides and drops the remainder
-    minutes = (total % 3600) // 60  # % gives the remainder
-    secs = total % 60
-    return f"{hours:02}:{minutes:02}:{secs:02}"  # :02 pads to two digits
+from ..events import fmt_t  # the same clock the director sees, so times agree
 
 
 def format_line(number: int, event: dict) -> str:
     """Turn one event into one transcript line for the observer."""
     script_mark = " (script)" if event.get("scripted") else ""
-    time = format_time(event["t"])
+    time = fmt_t(event["t"])  # t is seconds since the session started
     return f"[{number}] {time} {event['source']} {event['location']}{script_mark}: {event['text']}"
 
 
@@ -43,5 +36,5 @@ def build_window(path: Path, first_new_line: int = 1) -> str:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("usage: python3.13 -m pithos.observer_window <transcript.jsonl>")
+        sys.exit("usage: python -m cuemvp.observers.window <transcript.jsonl>")
     print(build_window(Path(sys.argv[1])))

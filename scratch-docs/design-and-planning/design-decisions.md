@@ -277,7 +277,7 @@ Options:
 
 Recommended: (c). Starting a third folder two weeks before the show was too risky, and the observers only need a transcript file, not the show runner.
 
-Decision: **(c)**. Status: Decided.
+Decision: **(c)**. Status: Decided, then partly reversed on 2026-12-08 by Q26: the observers moved into the cue demo.
 
 - The cue demo is the show runner for the 15 Dec demo. It already runs the full English script and has the director controls and replay.
 - The `pithos/` runner (`runner.py`, `show.py`, `io/`, `shows/demo`) is frozen but not deleted. It stays useful in the talk as "where we started".
@@ -288,6 +288,25 @@ Decision: **(c)**. Status: Decided.
 - Packaging is deferred. We keep two `pyproject.toml` files and two `tests/` folders. Whether the cue demo imports the observers or runs them as a subprocess is still open (see #7).
 - On-stage timing and cost of the observers are not a priority. They stay on Opus 5.5.
 - A live LLM goes into the live cue path: the game master (#20) runs during the show, inside the cue demo, not in `pithos/runner.py`. So the canon log (#21) and the actor page (#23) stay in scope, and the console (#22) keeps `--approve`.
+
+## Round 7: one codebase for the observers
+
+Decided on 2026-12-08 by the whole team, in a grilling session while mobbing. This reverses part of Q25.
+
+### Q26. Do the observers move into the cue demo?
+
+Q25 kept the observers in `pithos/` and only connected them to the cue demo through a transcript file, mainly because a big move was too risky two weeks before the 15 Dec show. The demo is now being rescheduled, and the team puts completeness and correctness before the date. Keeping the observers in a second package meant two copies of the key loading and the time format, two dependency sets, and a test that had to reach into the other folder.
+
+Decision: **move the observers into the cue demo, in one folder.** Status: Decided.
+
+- `pithos-cue-demo/` is renamed `pithos2/`. That is its name for now; it becomes `pithos/` in a later rename.
+- The package stays `cuemvp`, so imports and `python -m cuemvp …` do not change. It is installable: `pithos2/pyproject.toml` names it `cuemvp` (not `pithos`, which the frozen runner's `pyproject.toml` already uses), needs Python 3.10+, and depends on `PyYAML` and `anthropic`, with `voice` and `test` extras in place of `requirements-voice.txt` and `requirements-gm.txt`.
+- The observers are `cuemvp/observers/` (`window`, `prompt`, `check`, `run`); their codebook, prompt template and test cases are `cuemvp/data/observers/`. `cuemvp/observer_export.py` stays where it is. The old `pithos/observer_*.py` and their tests are deleted, with no shim.
+- One copy of each shared helper: `cuemvp/env.py` reads keys for the voice mode, the game master and the observers, and the observer window formats time with `cuemvp.events.fmt_t`.
+- `pithos2/` holds everything the demo needs: `assets/`, `.env.demo` and `.env` moved into it. Everyone moves their local `.env` from the repo root to `pithos2/.env`.
+- The first runner (`pithos/` without the observers, `shows/demo/`, the root `tests/` and the root `pyproject.toml`) stays frozen and unchanged. Renaming `cuemvp` and the folder to `pithos` waits until it is retired.
+- This settles import versus subprocess for #7: the cue demo can import the observers.
+- The move changes no behaviour. Saving observer results per session is a separate issue.
 
 ## Still open
 

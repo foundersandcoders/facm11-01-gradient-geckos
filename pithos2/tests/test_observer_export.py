@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 from helpers import FIXTURES, SCRIPT, STARTED, of_type, orchestrator_at, read_jsonl
@@ -9,7 +8,8 @@ from helpers import FIXTURES, SCRIPT, STARTED, of_type, orchestrator_at, read_js
 from cuemvp.events import Utterance
 from cuemvp.feed import load_feed
 from cuemvp.observer_export import OBSERVER_TRANSCRIPT, ScriptWording, latest_session, observer_lines
-from cuemvp.paths import ROOT
+from cuemvp.observers.window import build_window
+from cuemvp.paths import OBSERVER_DATA
 from cuemvp.session import Session, run_offline
 
 FIRST_ROW = SCRIPT.first_row("anchor_3")
@@ -70,7 +70,7 @@ def test_each_kind_of_record_becomes_the_right_observer_line() -> None:
 
 def test_script_wording_catches_cast_lines_but_not_participants() -> None:
     wording = ScriptWording(SCRIPT)
-    observer_tests = ROOT / "shows" / "insert_human_here" / "observer_tests" / "round1_case_notes.jsonl"
+    observer_tests = OBSERVER_DATA / "observer_tests" / "round1_case_notes.jsonl"
     speech = [e for e in read_jsonl(observer_tests) if e["source"] == "speech"]
 
     assert [wording.follows(e["text"]) for e in speech] == [bool(e.get("scripted")) for e in speech]
@@ -98,11 +98,6 @@ def test_a_replayed_session_writes_a_transcript_the_observers_can_read(tmp_path:
     assert {"PX12: slide 14.", "PX18: slide 20."} <= {line["text"] for line in lines if line["source"] == "sm"}
     assert [line["t"] for line in lines] == sorted(line["t"] for line in lines)
 
-    sys.path.insert(0, str(ROOT))
-    try:
-        from pithos.observer_window import build_window
-    finally:
-        sys.path.remove(str(ROOT))
     window = build_window(directory / OBSERVER_TRANSCRIPT)
     assert f"room: {AD_LIB}" in window
     assert "speech room (script): Prompt, prompt!" in window
@@ -137,20 +132,14 @@ def test_a_session_started_at_px12_shows_zero_on_the_director_clock(tmp_path: Pa
         session.close()
 
 
-def test_the_director_clock_and_the_observer_window_agree_to_the_second() -> None:
+def test_exported_times_show_the_same_second_as_the_director_clock() -> None:
     from cuemvp.bus import EventBus
     from cuemvp.events import fmt_t
     from cuemvp.log import Entry, format_entry
-
-    sys.path.insert(0, str(ROOT))
-    try:
-        from pithos.observer_window import format_time
-    finally:
-        sys.path.remove(str(ROOT))
 
     bus = EventBus("test", ORIGIN, STARTED)
     for elapsed in (0.0, 0.4996, 0.9996, 12.5, 59.9994, 3599.9996, 3725.25):
         t = ORIGIN + elapsed
         exported = observer_lines([record(bus.session_ms(t), "marker.manual", marker="m")])[0]["t"]
-        assert fmt_t(t, ORIGIN) == format_time(exported), elapsed
+        assert fmt_t(t, ORIGIN) == fmt_t(exported), elapsed  # the observer window formats with fmt_t too
     assert format_entry(Entry(ORIGIN + 65, "MARKER", detail="laugh"), ORIGIN).startswith("00:01:05")

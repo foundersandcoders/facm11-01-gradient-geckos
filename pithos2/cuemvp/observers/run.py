@@ -1,37 +1,36 @@
 """Run one observer on a test transcript with a real model, then check it.
 
-This replaces the fake observer in tests/test_observer.py with a call to
+This replaces the fake observer in tests/test_observers.py with a call to
 Claude. Each run costs money, so run it by hand, not as part of pytest.
 
 It needs an API key, ANTHROPIC_API_KEY, either in the environment or in the
-.env file in the project folder (copy .env.demo to .env and fill it in). The
-key is never written in the code or committed. Run it from the project folder:
+.env file in the pithos2 folder (copy .env.demo to .env and fill it in). The
+key is never written in the code or committed. Run it from the pithos2 folder:
 
-    python3.13 -m pithos.observer_run A \\
-        shows/insert_human_here/observer_tests/round1_case_notes.jsonl \\
-        shows/insert_human_here/observer_tests/round1_case_notes.expected.yaml
+    python -m cuemvp.observers.run A \\
+        cuemvp/data/observers/observer_tests/round1_case_notes.jsonl \\
+        cuemvp/data/observers/observer_tests/round1_case_notes.expected.yaml
 
 It prints the observer's answer, PASS or FAIL, and what the call cost in tokens.
 
 The answer key is optional. Leave it out to run an observer on a real show,
 for example the transcript the cue demo writes after each session:
 
-    python3.13 -m pithos.observer_run A \
-        pithos-cue-demo/sessions/<session>/observer_transcript.jsonl
+    python -m cuemvp.observers.run A sessions/<session>/observer_transcript.jsonl
 """
 
 import json
-import os
 import sys
 from pathlib import Path
 
 import anthropic  # the official Python library for calling Claude
 
-from pithos.observer_check import codes_for, run_check
-from pithos.observer_prompt import CODEBOOK_PATH, build_prompt, load_codebook
-from pithos.observer_window import build_window
+from .. import env
+from ..paths import ENV_FILE  # pithos2/.env
+from .check import codes_for, run_check
+from .prompt import CODEBOOK_PATH, build_prompt, load_codebook
+from .window import build_window
 
-ENV_FILE = Path(__file__).parents[1] / ".env"  # the project folder's .env
 KEY_NAME = "ANTHROPIC_API_KEY"
 
 MODEL = "claude-opus-5-5"
@@ -41,24 +40,9 @@ MODEL = "claude-opus-5-5"
 EFFORT = "medium"
 
 
-def read_env_file(path: Path) -> dict[str, str]:
-    """Read NAME=value lines from a .env file. Missing file: no values.
-
-    The cue demo reads DEEPGRAM_API_KEY from the same file the same way.
-    """
-    if not path.is_file():
-        return {}
-    values = {}
-    for line in path.read_text(encoding="utf-8-sig").splitlines():
-        name, sep, value = line.partition("=")  # "A=b" -> ("A", "=", "b")
-        if sep and not name.strip().startswith("#"):  # skip comments and lines without "="
-            values[name.strip()] = value.strip().strip("\"'")
-    return values
-
-
 def load_key(env_file: Path = ENV_FILE) -> str:
     """Find the API key: the environment wins, then the .env file. "" if neither has it."""
-    return os.environ.get(KEY_NAME) or read_env_file(env_file).get(KEY_NAME, "")
+    return env.load_key(KEY_NAME, env_file)
 
 
 def answer_schema(codes: set[str]) -> dict:
@@ -119,7 +103,7 @@ def ask_observer(prompt: str, window: str, codes: set[str], api_key: str) -> tup
 
 if __name__ == "__main__":
     if len(sys.argv) not in (3, 4):
-        sys.exit("usage: python3.13 -m pithos.observer_run <A-D> <transcript.jsonl> [answer_key.yaml]")
+        sys.exit("usage: python -m cuemvp.observers.run <A-D> <transcript.jsonl> [answer_key.yaml]")
     api_key = load_key()
     if not api_key:
         sys.exit(f"No API key found. Copy .env.demo to .env and set {KEY_NAME} in {ENV_FILE}, "

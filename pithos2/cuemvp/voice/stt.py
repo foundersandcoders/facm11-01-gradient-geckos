@@ -239,14 +239,15 @@ class DeepgramListener:
                     self.on_status("live", "")
                     if await self.session(socket):
                         return
-            except (OSError, TimeoutError, websockets.WebSocketException) as exc:
+            # asyncio.TimeoutError is TimeoutError from Python 3.11; on 3.10 it must be named too.
+            except (OSError, TimeoutError, asyncio.TimeoutError, websockets.WebSocketException) as exc:
                 detail = f"{type(exc).__name__}: {exc}"
             if self.stopping.is_set():
                 return
             delay = self.backoff_s[min(failures, len(self.backoff_s) - 1)]
             failures += 1
             self.on_status("reconnecting", f"{detail}; retry in {delay:g}s, audio is buffered")
-            with contextlib.suppress(TimeoutError):
+            with contextlib.suppress(TimeoutError, asyncio.TimeoutError):
                 await asyncio.wait_for(self.stopping.wait(), delay)
 
     async def session(self, socket) -> bool:

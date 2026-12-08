@@ -28,7 +28,8 @@ from .bus import Record
 from .events import PithosSpeech, fmt_t
 from .log import Entry
 from .orchestrator import Orchestrator
-from .paths import DATA, ROOT
+from .env import load_key
+from .paths import DATA, ENV_FILE
 
 DEFAULT_MODEL = "claude-opus-5-5"
 MODEL_ENV = "PITHOS_GM_MODEL"
@@ -166,10 +167,10 @@ def parse_actions(content: list[Any]) -> list[Action]:
     return actions
 
 
-def anthropic_key(env_file: Path = ROOT / ".env") -> str:
-    from .voice.keys import MissingKeyError, read_env_file
+def anthropic_key(env_file: Path = ENV_FILE) -> str:
+    from .voice.keys import MissingKeyError
 
-    key = os.environ.get(KEY_NAME) or read_env_file(env_file).get(KEY_NAME, "")
+    key = load_key(KEY_NAME, env_file)
     if not key:
         raise MissingKeyError(f"{KEY_NAME} is not set. Put it in {env_file} or in the environment.")
     return key

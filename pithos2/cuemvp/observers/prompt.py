@@ -1,12 +1,12 @@
 """Build one observer's system prompt from the template and the codebook.
 
-Run it from the project folder, giving the dynamic's letter:
+Run it from the pithos2 folder, giving the dynamic's letter:
 
-    python3.13 -m pithos.observer_prompt A
+    python -m cuemvp.observers.prompt A
 
 It prints observer A's full prompt. To save it to a file instead:
 
-    python3.13 -m pithos.observer_prompt A > observer_A.md
+    python -m cuemvp.observers.prompt A > observer_A.md
 """
 
 import sys  # gives access to the words typed after the command (sys.argv)
@@ -14,11 +14,10 @@ from pathlib import Path  # handles file paths
 
 import yaml  # reads YAML files
 
-# __file__ is this script's own path; parents[1] is the folder two levels up,
-# the project folder. This way the script works from any folder, and in tests.
-SHOW_FOLDER = Path(__file__).parents[1] / "shows" / "insert_human_here"
-CODEBOOK_PATH = SHOW_FOLDER / "codebook.yaml"  # "/" joins two parts of a path
-TEMPLATE_PATH = SHOW_FOLDER / "observer_prompt.md"
+from ..paths import OBSERVER_DATA  # cuemvp/data/observers, found from this file's own path
+
+CODEBOOK_PATH = OBSERVER_DATA / "codebook.yaml"  # "/" joins two parts of a path
+TEMPLATE_PATH = OBSERVER_DATA / "observer_prompt.md"
 
 
 def load_codebook(path: Path) -> dict:
@@ -94,5 +93,5 @@ def build_prompt(dynamic_id: str) -> str:
 # not when another file imports build_prompt from it.
 if __name__ == "__main__":
     if len(sys.argv) != 2:  # sys.argv[0] is the script itself, [1] the letter
-        sys.exit("usage: python3.13 -m pithos.observer_prompt A")
+        sys.exit("usage: python -m cuemvp.observers.prompt A")
     print(build_prompt(sys.argv[1].upper()))
