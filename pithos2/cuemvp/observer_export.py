@@ -1,6 +1,6 @@
 """Turn a session's telemetry into the transcript the observer agents read.
 
-The observers in ../pithos (observer_window, observer_run) read a JSONL file
+The observers in cuemvp.observers (window, run) read a JSONL file
 with one event per line: {"t", "source", "location", "text"} and, for lines
 the harness matched to the script, "scripted": true. This module writes that
 file, observer_transcript.jsonl, next to telemetry.jsonl in the session folder.

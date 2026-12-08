@@ -1,20 +1,29 @@
 # pithos
 A game master that runs the room, not the screen
 
-## Cue demo with Pithos's voice
+## Pithos: cue demo and observers (`pithos2/`)
 
 The cue demo follows the show script from speech, fires the sound and slide cues, and speaks Pithos's lines.
-It lives in `pithos-cue-demo/`.
-See [`pithos-cue-demo/README.md`](pithos-cue-demo/README.md), section "Run it", for the setup and run steps.
+The four observer agents read a finished session's transcript and flag one human-AI dynamic each.
+Both live in `pithos2/`, together with the show's assets and your `.env`.
+See [`pithos2/README.md`](pithos2/README.md) for the setup and run steps.
 
 Quick start, without setup:
 
 ```sh
-cd pithos-cue-demo
+cd pithos2
 python -m cuemvp web
 ```
 
-## Run the simulated show
+`pithos2/` is the working codebase. It becomes `pithos/` in a later rename; see Q26 in
+[`scratch-docs/design-and-planning/design-decisions.md`](scratch-docs/design-and-planning/design-decisions.md).
+
+## The first runner (frozen)
+
+The `pithos/` package in this folder is where the project started: a show runner without an LLM.
+It is kept as it was and no longer developed; the observers moved to `pithos2/`.
+
+### Run the simulated show
 
 This iteration runs without an LLM. From this directory, install the project
 and its test dependencies, then run:
@@ -32,7 +41,7 @@ Each beat's goal and every default cue is printed with its speaker, and each
 event and deadline decision is written to `show.jsonl`. A run currently
 overwrites that log file.
 
-## Enter actor events interactively
+### Enter actor events interactively
 
 Run the show with a text prompt instead of the scripted simulation input:
 

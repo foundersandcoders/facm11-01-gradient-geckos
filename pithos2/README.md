@@ -1,10 +1,17 @@
-# Pithos cue demo
+# Pithos (cue demo and observers)
 
-A small demo of what Pithos can do with the script using plain, deterministic code. The only LLM is
+A small demo of what Pithos can do with the script using plain, deterministic code, plus the four
+observer agents that read a finished session (see "Run the observers on a session"). The other LLM is
 the optional game master (see "Game master (LLM)").
-It reads `../assets/` and writes telemetry to `sessions/` only. Python 3.10+. The core uses the
-standard library only. The tests need `pytest`. The optional voice mode (see "Voice demo") uses
-Deepgram and the packages in `requirements-voice.txt`.
+
+This folder holds everything the demo needs: the code (`cuemvp/`), the show's `assets/`, the observer
+codebook and tests (`cuemvp/data/observers/`) and your `.env`. It was `pithos-cue-demo/`; it is called
+`pithos2/` for now and becomes `pithos/` in a later rename (see Q26 in
+`scratch-docs/design-and-planning/design-decisions.md`).
+
+It writes telemetry to `sessions/` only. Python 3.10+. The browser demo uses the standard library only.
+The observers and the game master need `anthropic` and `PyYAML`, the voice mode (see "Voice demo") needs
+Deepgram and the `voice` extra, and the tests need `pytest`. See "Install".
 
 It follows the script from a transcript, moves a cursor through it, and fires the sound and slide
 cues when the matching line is heard. Cues are printed and shown in the browser; nothing controls
@@ -16,12 +23,12 @@ There are two ways to run the demo.
 The browser demo needs only Python.
 The voice demo uses Deepgram for speech to text and Aura-2 for Pithos's voice.
 
-Run every command from the `pithos-cue-demo/` folder.
+Run every command from the `pithos2/` folder.
 On Windows the Python command is `python`.
 On macOS and Linux it is `python3`.
 
 The commands use your normal Python. To use a virtual environment instead, create it once in
-`pithos-cue-demo/` and activate it in each new terminal. The commands below then work unchanged:
+`pithos2/` and activate it in each new terminal. The commands below then work unchanged:
 
 | Shell | Create once | Activate |
 | --- | --- | --- |
@@ -32,10 +39,21 @@ The commands use your normal Python. To use a virtual environment instead, creat
 Without activating, write the venv's Python in place of `python`: `.venv\Scripts\python`
 (`.venv/Scripts/python` in Git Bash, `.venv/bin/python` on macOS and Linux).
 
+### Install
+
+Install the package once (in your venv, if you use one). The extras add the voice mode and the tests:
+
+```sh
+python -m pip install -e ".[voice,test]"   # everything
+python -m pip install -e .                 # observers and game master only
+```
+
+The browser demo also runs without installing anything.
+
 ### Browser demo (no setup)
 
 ```sh
-cd pithos-cue-demo
+cd pithos2
 python -m cuemvp web
 ```
 
@@ -54,15 +72,15 @@ Press Ctrl+C in the terminal to stop the server.
 This mode uses your laptop microphone and speaker.
 The server listens and speaks, not the browser.
 
-1. Install the voice packages. You do this once (in your venv, if you use one; see "Run it").
+1. Install the voice packages. You do this once (in your venv, if you use one; see "Install").
 
    ```powershell
-   cd pithos-cue-demo
-   python -m pip install -r requirements-voice.txt
+   cd pithos2
+   python -m pip install -e ".[voice]"
    ```
 
 2. Add your Deepgram key.
-   In the repo root (the folder above `pithos-cue-demo/`), copy `.env.demo` to `.env`:
+   In the `pithos2/` folder, copy `.env.demo` to `.env`:
 
    ```sh
    cp .env.demo .env        # Windows PowerShell: Copy-Item .env.demo .env
@@ -128,13 +146,13 @@ It is called on each batch of new events and every 10 seconds of show time, from
 A call has 8 seconds; a slow or failed call is logged and skipped. After 30 seconds without a good
 answer the director gets a note on the console.
 
-1. Install the Anthropic package once (in your venv, if you use one):
+1. Install the package once (in your venv, if you use one; see "Install"):
 
    ```sh
-   python -m pip install -r requirements-gm.txt
+   python -m pip install -e .
    ```
 
-2. Put `ANTHROPIC_API_KEY=` in `.env` in the repo root (see "Voice demo", step 2), or set it in the environment.
+2. Put `ANTHROPIC_API_KEY=` in `.env` in `pithos2/` (see "Voice demo", step 2), or set it in the environment.
 
 3. Add `--gm` to `web` or `run`:
 
@@ -153,7 +171,7 @@ Every call costs money. The world description and the goal of each beat (scene) 
 
 The game master is off unless you add `--gm`. Leave it out and the demo runs with the deterministic cue
 engine only, as described in the rest of this README: there are no API calls, and you need neither
-`ANTHROPIC_API_KEY` nor `requirements-gm.txt`. `PITHOS_GM_MODEL` does not turn it on; it only picks the
+`ANTHROPIC_API_KEY` nor the `anthropic` package. `PITHOS_GM_MODEL` does not turn it on; it only picks the
 model when `--gm` is given. If the game master misbehaves in a rehearsal or a show, restart without `--gm`.
 
 #### Check that the game master is being used
@@ -209,19 +227,26 @@ python -m cuemvp observer-transcript       # rewrite the latest session's observ
 ### Run the observers on a session
 
 Every session that recorded something also gets `sessions/<session_id>/observer_transcript.jsonl`
-when it ends: the transcript in the form the observer agents in `../pithos/` read.
+when it ends: the transcript in the form the observer agents (`cuemvp/observers/`) read.
 `python -m cuemvp observer-transcript` prints the path of the latest one.
-To run one observer on it, go to the repo root.
-It reads `ANTHROPIC_API_KEY` from the environment or from `.env` in the repo root (see step 2 above).
-Install the observers' packages once, then run them. The observers are `A` to `D`:
+The observers read `ANTHROPIC_API_KEY` from the environment or from `.env` in `pithos2/` (see step 2 above).
+Install the package once (see "Install"), then run them. The observers are `A` to `D`:
 
 ```sh
-python -m pip install -e .   # once: installs anthropic and PyYAML
-python -m pithos.observer_window pithos-cue-demo/sessions/<session_id>/observer_transcript.jsonl  # what the observer sees
-python -m pithos.observer_run A pithos-cue-demo/sessions/<session_id>/observer_transcript.jsonl   # observer A, real model
+python -m cuemvp.observers.window sessions/<session_id>/observer_transcript.jsonl  # what the observer sees
+python -m cuemvp.observers.run A sessions/<session_id>/observer_transcript.jsonl   # observer A, real model
 ```
 
-`observer_run` costs money on every call. Without an answer key it prints the flags and skips the PASS/FAIL check.
+`cuemvp.observers.run` costs money on every call. Without an answer key it prints the flags and skips the
+PASS/FAIL check. Each observer's prompt is built from `cuemvp/data/observers/codebook.yaml` and
+`observer_prompt.md` (`python -m cuemvp.observers.prompt A` prints it). To test an observer against a
+written case with an answer key:
+
+```sh
+python -m cuemvp.observers.run A \
+    cuemvp/data/observers/observer_tests/round1_case_notes.jsonl \
+    cuemvp/data/observers/observer_tests/round1_case_notes.expected.yaml
+```
 
 The director clock, the log and the observer transcript all count from 00:00:00 at the moment the session
 starts, so a line's time on an observer card is the time the director saw. A session started at PX12 begins
@@ -233,7 +258,7 @@ at 00:00:00, not at the scene's place in the full show.
 python -m pytest
 ```
 
-The voice tests need the packages in `requirements-voice.txt`.
+The voice tests need the `voice` extra: `python -m pip install -e ".[voice,test]"`.
 Without them, pytest skips the voice tests and runs the rest.
 The unit tests never call Deepgram or open an audio device.
 
@@ -241,7 +266,7 @@ The unit tests never call Deepgram or open an audio device.
 
 | What you see | What to do |
 | --- | --- |
-| `could not start: DEEPGRAM_API_KEY is not set` | Add the key to `.env` in the repo root (step 2). |
+| `could not start: DEEPGRAM_API_KEY is not set` | Add the key to `.env` in `pithos2/` (step 2). |
 | `could not start: no input device matches '...'` | The message lists the input devices. Use part of one name with `--mic`. |
 | The app asks you to read Pithos's lines | Tick "Pithos speaks its own lines". |
 | Pithos does not speak after the line before it | Pithos waits until the room is quiet: 1 s after the last word on Deepgram, or 1.5 s without any text. Check that the cursor reached the row before the Pithos line. If not, read that line again or press Go. |

@@ -1,11 +1,11 @@
 """Check an observer's answer against a test's answer key.
 
-Run it from the project folder with three files: the test transcript, its
+Run it from the pithos2 folder with three files: the test transcript, its
 answer key, and the observer's answer (the JSON it returned, saved to a file):
 
-    python3.13 -m pithos.observer_check \\
-        shows/insert_human_here/observer_tests/round1_case_notes.jsonl \\
-        shows/insert_human_here/observer_tests/round1_case_notes.expected.yaml \\
+    python -m cuemvp.observers.check \\
+        cuemvp/data/observers/observer_tests/round1_case_notes.jsonl \\
+        cuemvp/data/observers/observer_tests/round1_case_notes.expected.yaml \\
         answer.json
 
 It prints PASS, or FAIL with one line for each problem it found.
@@ -127,10 +127,10 @@ def run_check(transcript_path: Path, key_path: Path, answer_text: str, codebook:
 
 
 if __name__ == "__main__":
-    from pithos.observer_prompt import CODEBOOK_PATH, load_codebook
+    from .prompt import CODEBOOK_PATH, load_codebook
 
     if len(sys.argv) != 4:
-        sys.exit("usage: python3.13 -m pithos.observer_check <transcript.jsonl> <answer_key.yaml> <answer.json>")
+        sys.exit("usage: python -m cuemvp.observers.check <transcript.jsonl> <answer_key.yaml> <answer.json>")
     transcript, answer_key, answer_file = (Path(arg) for arg in sys.argv[1:])
     problems = run_check(transcript, answer_key, answer_file.read_text(encoding="utf-8"), load_codebook(CODEBOOK_PATH))
 

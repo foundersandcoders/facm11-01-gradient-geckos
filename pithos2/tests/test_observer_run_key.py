@@ -2,9 +2,10 @@
 
 from pathlib import Path
 
-from pithos.observer_run import KEY_NAME, load_key, read_env_file
+from cuemvp.env import read_env_file
+from cuemvp.observers.run import KEY_NAME, load_key
 
-ROOT = Path(__file__).parents[1]
+ROOT = Path(__file__).parents[1]  # the pithos2 folder
 
 
 def test_the_key_comes_from_the_env_file(tmp_path, monkeypatch):

@@ -1,21 +1,21 @@
 """Tests for the observer harness, using a fake observer instead of a model.
 
-Run them from the project folder:
+Run them from the pithos2 folder:
 
-    python3.13 -m pytest tests/test_observer.py
+    python -m pytest tests/test_observers.py
 
 Every function whose name starts with test_ is one test. pytest runs each one
 and reports PASSED, or FAILED with the line where an assert was false.
 """
 
 import json
-from pathlib import Path
 
-from pithos.observer_check import run_check
-from pithos.observer_prompt import CODEBOOK_PATH, build_prompt, load_codebook
-from pithos.observer_window import build_window
+from cuemvp.observers.check import run_check
+from cuemvp.observers.prompt import CODEBOOK_PATH, build_prompt, load_codebook
+from cuemvp.observers.window import build_window
+from cuemvp.paths import OBSERVER_DATA
 
-TESTS = Path(__file__).parents[1] / "shows" / "insert_human_here" / "observer_tests"
+TESTS = OBSERVER_DATA / "observer_tests"
 TRANSCRIPT = TESTS / "round1_case_notes.jsonl"
 ANSWER_KEY = TESTS / "round1_case_notes.expected.yaml"
 

@@ -33,7 +33,7 @@ def game_master(args, parser: argparse.ArgumentParser):
     try:
         return ClaudeGameMaster(load_world(), config), config
     except ImportError:
-        parser.exit(2, "--gm needs the anthropic package: python -m pip install -r requirements-gm.txt\n")
+        parser.exit(2, "--gm needs the anthropic package: python -m pip install -e .\n")
     except MissingKeyError as exc:
         parser.exit(2, f"--gm could not start: {exc}\n")
 
